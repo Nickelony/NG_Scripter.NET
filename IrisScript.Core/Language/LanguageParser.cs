@@ -358,8 +358,9 @@ internal sealed class LanguageParser
 	{
 		string trimmed = line.Trim(' ');
 
-		// VB6 removes any leading word that ends in ':' (Module1.bas:2244-2263). A word that is an identifier, in any case, is a label
-		// of the string, as in 'QuestItem1:Amulet Of Horus', and is no surprise; any other word, such as 12 in '12:30', may be text.
+		// VB6 removes any leading word that ends in ':' (Module1.bas:2244-2263). A word of letters in any case, digits and '_' with a
+		// letter is a label of the string, as in 'QuestItem1:Amulet Of Horus', and is no surprise; any other word, such as 12 in '12:30',
+		// may be text.
 		if (specialTag.Length > 0 && !IsLabel(specialTag.AsSpan(0, specialTag.Length - 1)))
 		{
 			_diagnostics.Warning(
@@ -378,20 +379,21 @@ internal sealed class LanguageParser
 	}
 
 	/// <summary>
-	/// Determines whether a tag name is a label: an identifier of an ASCII letter, then letters, digits and <c>_</c>, in any case.
+	/// Determines whether a tag name is a label: ASCII letters in any case, digits and <c>_</c>, with at least one letter.
 	/// </summary>
 	private static bool IsLabel(ReadOnlySpan<char> name)
 	{
-		if (name.IsEmpty || !char.IsAsciiLetter(name[0]))
-			return false;
+		bool hasLetter = false;
 
-		foreach (char character in name[1..])
+		foreach (char character in name)
 		{
-			if (!char.IsAsciiLetterOrDigit(character) && character != '_')
+			if (char.IsAsciiLetter(character))
+				hasLetter = true;
+			else if (!char.IsAsciiDigit(character) && character != '_')
 				return false;
 		}
 
-		return true;
+		return hasLetter;
 	}
 
 	/// <summary>

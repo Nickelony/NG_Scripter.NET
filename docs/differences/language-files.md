@@ -146,12 +146,13 @@ to misread:
   which VB6 removes from the written text (`Module1.bas:2244-2263`). The warning names the fix: a dummy tag in
   front, as in `T:12:30`.
 
-A label is an identifier of any case: an ASCII letter, then letters, digits and `_`, as in `QuestItem1:Amulet Of Horus`.
+A label is ASCII letters in any case, digits and `_`, with at least one letter, as in `QuestItem1:Amulet Of Horus`;
+the earlier rule was the same with upper-case letters only, so nothing that passed before warns now.
 The language files of a new TRNG or TR4 project label strings this way, and the game shows the text after the
 label, so removing a label is the use of the syntax and earns no warning. This holds for `Note: text` too: the text
 before the first `:` is removed whatever it holds, so the rule that never flags such a file is no warning for any
-identifier. A tag of digits only, an empty tag or a tag with another character is more likely prose or data, such as a
-time or a ratio, so those keep the warning.
+such word, `_X:`, `1ST:` and `2nd:` included. A tag of digits only, an empty tag or a tag with another character is
+more likely prose or data, such as a time or a ratio, so those keep the warning.
 
 ## PD-64: the default main language
 

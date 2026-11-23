@@ -96,10 +96,6 @@ public sealed class LanguageParserTests
 	[DataRow("NOTE:", "The line 'NOTE:' counts as an empty string, which takes an index of its own")]
 	[DataRow("[Bracketed Note]", "The line '[Bracketed Note]' is not a section header, so it counts as a string")]
 	[DataRow(
-		"2nd:text",
-		"'2nd:' at the start of '2nd:text' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:2nd:text'"
-	)]
-	[DataRow(
 		"Re-Do:text",
 		"'Re-Do:' at the start of 'Re-Do:text' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:Re-Do:text'"
 	)]
@@ -115,7 +111,7 @@ public sealed class LanguageParserTests
 	{
 		// PD-59: VB6 counts a line of spaces and a tag alone as an empty string (Module1.bas:2012), a bracketed line other than a header as
 		// a string (:2015-2018), and removes any leading word that ends in ':' as a tag (:2244-2263), all without a word. The port warns
-		// about a tag that is no identifier: digits first, an empty tag, or a character other than a letter, a digit and '_'.
+		// about a tag with no letter (12), an empty tag, or a character other than a letter, a digit and '_'.
 		(LanguageParser? parser, CompilerLog? logger) = CreateParser(out DiagnosticSink diagnostics);
 
 		LanguageData? data = parser.Parse("English.txt", $"[Strings]\nA\n{line}\nB\n");
@@ -133,6 +129,9 @@ public sealed class LanguageParserTests
 	[DataRow("Note: text")]
 	[DataRow("QuestItem1:Amulet Of Horus")]
 	[DataRow("a:b")]
+	[DataRow("2nd:text")]
+	[DataRow("_X:text")]
+	[DataRow("1ST:text")]
 	[DataRow("Plain text")]
 	[DataRow("Plain text: with a colon after a space")]
 	public void LabelOrPlainText_DoesNotWarn(string line)
