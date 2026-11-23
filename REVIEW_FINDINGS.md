@@ -510,3 +510,33 @@ The reviewer checked the range in four ways:
 
 Verified. The three fixes are correct and complete, they change no diagnostic and no output, and no new finding was made.
 The branch is ready for the owner's review.
+
+## 2026-11-23 (seventh review): string labels, 2a04f48..cfea3ac
+
+The review covered the two commits that stop the PD-59 tag warning for a string label such as `QuestItem1:`.
+
+The reviewer checked the range in five ways:
+
+- The build with `-p:StanzaRepoRoot=none` is clean, and 2434 tests pass on net8.0 and on net10.0, with 9 skipped.
+  `Run-Parity.ps1` passes 51 of 51 and `Run-Tr4Parity.ps1` 19 of 19 on each framework, with `StanzaRepoRoot=none` in the
+  environment.
+- `IsLabel` (`LanguageParser.cs:384-397`) is the old `IsUpperCaseTag` with `char.IsAsciiLetter` in place of
+  `char.IsAsciiLetterUpper`, so every tag the old rule accepted is still accepted, and nothing that passed before warns now.
+  The tag is still cut by `LanguageFileLines.FindTagEnd` in `LanguageEscapeCodec.ExtractSpecialTag`, which the range does not
+  touch, so the `.dat` output is unchanged. The message of `IRIS4013` and the frozen table are unchanged. One warning moves: a
+  line that is a lower-case or mixed-case label alone, such as `Note:`, now gets the empty-string warning (`IRIS4014`) that
+  `NOTE:` already got, instead of `IRIS4013`. It still warns, and the PD-59 page already lists a tag alone as an empty string.
+- The language service has no copy of the rule. `IrisScriptAnalysis.From` takes the diagnostics of a compiler run, and
+  `LanguageDocumentParser` reads lines through the kernel `LanguageFileLines` and reports no diagnostic, so the editor shows the
+  same warning as the compiler. No other copy of the old upper-case rule is left in the code or the docs.
+- Mutation, each restored afterwards: upper case only fails five rows of the label tests; accepting a tag with no letter fails
+  `12:30` and `:Hello`; accepting `-` fails `Re-Do:text`. Accepting any Unicode letter fails nothing (finding 1).
+- The diffs and the commit messages were searched for references to game engine sources. There is no hit. The only outside
+  material named is the stock TRLE language file, whose label syntax the test quotes, and the repository already names TRLE.
+
+| Id | Severity | Summary | Status |
+| --- | --- | --- | --- |
+| 1 | nit | The ASCII part of the rule is not pinned. Changing `char.IsAsciiLetter` to `char.IsLetter` (`LanguageParser.cs:390`) passes all 72 `LanguageParserTests`, so a French line that starts with `Elan:` written with an E acute would lose that word without a warning and no test would fail. The summary of `IsLabel` and the PD-59 page both say ASCII. A row with a non-ASCII letter in `LineThatReadsAsSomethingElse_Warns` (`LanguageParserTests.cs:93-108`) would hold it. This gap predates the range: the old rule was not pinned against it either. | Open. |
+
+Verified, with one nit. The rule is correct and minimal, it has one owner, and the tests pin it except for the ASCII limit.
+The branch is ready for the owner to merge into develop; finding 1 can follow or ride along.
