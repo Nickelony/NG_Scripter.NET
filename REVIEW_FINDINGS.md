@@ -632,3 +632,65 @@ All nine findings are fixed on the same branch.
   message table matches both forms.
 - 7, 8, 9: the README sentence now reads "The same header gives the same bytes from either place", the two paragraphs are
   re-wrapped, and `EnvironmentInputs` has no default values.
+
+### Verification of the fixes (Opus)
+
+An independent check of `bb38fdf..4ca2424` (`42a39c8`, `4ca2424`).
+
+How it was checked:
+
+- With `StanzaRepoRoot=none`, `dotnet build IrisScript.slnx` is clean (0 warnings). `dotnet test IrisScript.slnx` passes 2456
+  tests on net8.0 and on net10.0, with 9 skipped (four more than at the review).
+- The review's mutations were run again: M4 (the overlay ignored for the engine path) now fails
+  `EngineFolderFileOfTheOverlay_WinsOverTheDefault_AndTheDefaultIsReadOnceTheBufferIsGone`, and M3 (the
+  `Same(DefaultObjectsHeaderPath)` clause dropped) now fails `EnvironmentIsNotCurrent_ForAnotherDefaultPath`.
+- Mutations of the three new tests that the author did not mutate, each reverted afterwards (the tree is clean):
+  - C1: the console host passes `--objects-header` as written. `Parse_RelativeObjectsHeader_BecomesAFullPathAtParseTime` fails.
+  - I1: the "names it once" clause of `ObjectsHCatalog.cs:49` dropped. `DefaultThatIsTheEnginePath_GivesTheWarningThatNamesItOnce`
+    fails.
+  - I2: that clause compares with `Ordinal`. Nothing fails (new finding N2).
+  - T1: the old clause for a missing engine header restored in `ReadsAsMissing`. `Take_KeepsTheKnownPaths_WhileTheEngineHeaderIsMissingAndTheDefaultIsRead`
+    fails.
+  - T2: `Take` resolves again on every check. That test and `Take_KeepsTheKnownPaths_WhileEveryInputExists` fail.
+  - T3: the engine header's stamp (`EnvironmentStamp.cs:66`) dropped. `EnvironmentRereads_WhenAnEngineFolderFileAppearsAfterTheDefaultWasUsed`
+    fails, so the stamp slot that the new design relies on is pinned.
+  - T4: a missing default does not count in `ReadsAsMissing`. Nothing fails, but the mutant is equivalent for `IsCurrent`: the
+    default's own slot already changes from present to missing, so the stamps differ whether or not the paths are resolved again.
+- A throwaway probe test (deleted afterwards) checked the staleness of the cache while the default header is read:
+  - The default's content changes on disk, its overlay text changes, or it is deleted: the cache reloads each time.
+  - The default path option changes: the cache reloads and reads the new file.
+  - The engine folder is renamed away: the environment stays current, and a fresh load reads the same default, so that is right.
+    A new folder with an `Objects.h` at the old path, or the folder moved back with one, makes the cache reload the engine file.
+  - On a case-sensitive folder (`TestWorkspace.CreateCaseSensitive`), an `objects.h` that appears is not seen, while a fresh load
+    reads it. Touching `objects.h` changes nothing. Touching the default makes the cache reload the engine file. With the old clause
+    restored, the cache reloads at once, so this is the documented cost of the fix.
+  - On a case-sensitive folder, a case-only rename of the engine folder (`Engine` to `ENGINE`) followed by a new `Objects.h` is not
+    seen either, while a fresh load reads it (new finding N1).
+
+| Id | Verdict |
+| --- | --- |
+| 1 | Fixed. The new test fails under M4. |
+| 2 | Fixed. The test has an engine `Objects.h` and fails under M3. It also checks a second default path. |
+| 3 | Fixed. `files[3]` and its clause are gone, and the comment at `EnvironmentStamp.cs:64-65` is correct. The case that the dropped slot named (a default that appears while neither file exists) is still seen, because `files[1]` then stamps the missing engine path, which counts and resolves the paths again. |
+| 4 | Fixed. While the default is read, `ReadsAsMissing` no longer counts the engine header, and T1 shows that the test pins it. The trade-off is the case-sensitive limitation, see N1. |
+| 5 | Fixed. The remark says to pass a full path, and the console host makes the path full at parse time. The private `FullPathOrSelf` of `CommandLineParser.cs:39` duplicates `PathUtilities.FullPathOrSelf`, but `IrisScript.Core` grants its internals only to the compiler, the language service and the tests, which an architecture test pins, so the copy is justified. |
+| 6 | Fixed for the case the test covers. The comparison that ignores case is not pinned (N2). |
+| 7 | Fixed. |
+| 8 | Fixed. Both paragraphs are re-wrapped; line 181 of `docs/LANGUAGE-SERVICE.md` is still a little wider than its neighbours. |
+| 9 | Fixed. |
+
+New findings:
+
+| Id | Severity | Summary |
+| --- | --- | --- |
+| N1 | low | The documented case-sensitive limitation (`docs/LANGUAGE-SERVICE.md:187-188`) is broader than the bullet says, and its advice does not work as written. Since the engine candidate counts as known missing, the cache keeps the engine path that the load resolved. On a file system that tells cases apart, any engine `Objects.h` that this exact path does not name is missed: a file under another case, and also a file in an engine folder that was renamed by case only (the probe renamed `Engine` to `ENGINE` and then added `Objects.h`). Failure scenario: a host on such a file system adds `objects.h` and then, as the bullet says, touches it. The language service keeps the default header's slots, while a compile reads the engine file. Touching the new file does nothing, because no stamp names it. Touching the default header, or any other input, works. Fix: say "an engine `Objects.h` that the resolved path of the load does not name, such as one under another case or in a folder renamed by case", and "touch another input, such as the default header, or pass the engine file's text through the overlay". The limitation itself is acceptable: the compile is unaffected, TombIDE runs on Windows, and the gain is the fast path for every TombIDE project. |
+| N2 | nit | Mutation I2 survives: no test pins that `ObjectsHCatalog.cs:49` ignores case. The case is real on Windows: a default that names the engine path in another case (`c:\engine\OBJECTS.H`) keeps that case for the segment that does not exist, so `Ordinal` would print both names. Fix: add a `DataRow` to `DefaultThatIsTheEnginePath_GivesTheWarningThatNamesItOnce` with the default in upper case. |
+
+Observation, not a finding: with a relative default path, a host that changes its current folder after the load no longer gets a
+reload while the default is read, because the check no longer resolves the paths again; the other path options already behaved
+this way while every input existed. The remark now says to pass a full path, and the console host does.
+
+Verdict: all nine findings are fixed, and the fixes introduce no bug in the normal (case-insensitive) case. The stamp change cannot
+leave the cache stale when an engine `Objects.h` appears on disk or in the overlay, when the default's content changes or it is
+deleted, when the default path option changes, or when the engine folder is renamed. The one stale case is the case-sensitive one,
+which is documented but too narrowly (N1). N2 is a missing pin.
