@@ -19,8 +19,8 @@ internal readonly record struct EnvironmentInputs(
 	string ConstantsFile,
 	string ObjectsH,
 	string PluginFolder,
-	string EngineObjectsH = "",
-	string DefaultObjectsH = ""
+	string EngineObjectsH,
+	string DefaultObjectsH
 )
 {
 	/// <summary>Resolves the inputs of the options to the casing they have on disk.</summary>

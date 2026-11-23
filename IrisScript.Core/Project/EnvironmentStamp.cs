@@ -61,10 +61,9 @@ internal sealed class EnvironmentStamp : IEquatable<EnvironmentStamp>
 		files.Add(StampOf(inputs.ConstantsFile, overlay));
 		files.Add(StampOf(inputs.ObjectsH, overlay));
 
-		// The file that is read is the engine folder's or the default, so both are stamped: a file of the engine folder that appears
-		// takes over from the default, and a default that appears takes over from none.
+		// The engine folder's file is stamped on its own, because the file that is read may be the default: the engine file that
+		// appears while the default is read changes this stamp, and the default itself is stamped as the file that is read.
 		files.Add(StampOf(inputs.EngineObjectsH, overlay));
-		files.Add(StampOf(inputs.DefaultObjectsH, overlay));
 
 		if (inputs.PluginFolder.Length > 0)
 			files.AddRange(PluginScripts(inputs.PluginFolder, overlay));
@@ -74,13 +73,13 @@ internal sealed class EnvironmentStamp : IEquatable<EnvironmentStamp>
 
 	/// <summary>Tells whether the constants file, <c>Objects.h</c> or the plugin folder that the options name is missing.</summary>
 	/// <remarks>
-	/// A missing engine <c>Objects.h</c> counts although a default header is read, because a file of another case may have appeared.
+	/// The engine <c>Objects.h</c> is known missing while the default header is read, which is the normal state of a project that
+	/// ships none, so it does not count: only its appearance changes the stamp, and the next load resolves the paths again. When
+	/// no default is read, the file that is read is the engine's, and a missing one counts.
 	/// </remarks>
 	private bool ReadsAsMissing(VirtualFileSystem? overlay) =>
 		_files[0].Length == Missing
 		|| (Inputs.ObjectsH.Length > 0 && _files[1].Length == Missing)
-		|| (Inputs.EngineObjectsH.Length > 0 && _files[2].Length == Missing)
-		|| (Inputs.DefaultObjectsH.Length > 0 && _files[3].Length == Missing)
 		|| (Inputs.PluginFolder.Length > 0 && !VirtualFileSystem.DirectoryExists(Inputs.PluginFolder, overlay));
 
 	public bool Equals(EnvironmentStamp? other) => other is not null && _files.SequenceEqual(other._files);

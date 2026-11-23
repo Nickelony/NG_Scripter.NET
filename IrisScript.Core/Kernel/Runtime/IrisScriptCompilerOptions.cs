@@ -26,11 +26,10 @@ public sealed record IrisScriptCompilerOptions
 	/// <see langword="null"/> for no fallback.
 	/// </summary>
 	/// <remarks>
-	/// An <c>Objects.h</c> in the engine folder always wins, because a project or a plugin may extend the stock header, so this
-	/// file is read only while the engine folder lacks one. A host that ships the stock header, such as an IDE whose projects
-	/// start without it, passes its path here instead of copying the header into the project. The run reports every finding about
-	/// the file it read with that file's path, and reports a missing header only when neither file exists, naming both paths.
-	/// A blank path counts as <see langword="null"/>. A dialect without the NG layer reads no <c>Objects.h</c> and ignores it.
+	/// An <c>Objects.h</c> in the engine folder always wins, because a project or a plugin may extend the stock header.
+	/// A host that ships the stock header passes its full path here instead of copying it into the project, because a relative
+	/// path resolves against the current folder of the process. A blank path counts as <see langword="null"/>, and a dialect
+	/// without the NG layer ignores it. A missing header is reported only when neither file exists, naming both paths.
 	/// </remarks>
 	public string? DefaultObjectsHeaderPath { get; init; }
 

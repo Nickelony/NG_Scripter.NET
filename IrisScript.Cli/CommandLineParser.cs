@@ -31,8 +31,24 @@ internal static class CommandLineParser
 		{
 			ConstantsFilePath = constantsPath ?? defaults.ConstantsFilePath,
 			PluginDirectory = pluginDirectory ?? defaults.PluginDirectory,
-			DefaultObjectsHeaderPath = objectsHeaderPath,
+			DefaultObjectsHeaderPath = FullPathOrSelf(objectsHeaderPath),
 		};
+	}
+
+	/// <summary>Makes a path a full path against the current folder, or keeps a blank or invalid path as written, for the compile to report.</summary>
+	private static string? FullPathOrSelf(string? path)
+	{
+		if (string.IsNullOrWhiteSpace(path))
+			return path;
+
+		try
+		{
+			return Path.GetFullPath(path);
+		}
+		catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+		{
+			return path;
+		}
 	}
 
 	/// <summary>

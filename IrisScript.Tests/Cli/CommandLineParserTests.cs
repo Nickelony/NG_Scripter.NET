@@ -41,9 +41,20 @@ public sealed class CommandLineParserTests
 	[DataRow("--OBJECTS-HEADER")]
 	public void Parse_ObjectsHeaderOption_SetsTheDefaultObjectsHeaderPath(string option)
 	{
-		CommandLineParseResult.Compile result = ParseCompile([@"C:\Engine", option, @"C:\Shared\Objects.h"]);
+		string path = Path.Combine(Path.GetTempPath(), "Shared", "Objects.h");
 
-		Assert.AreEqual(@"C:\Shared\Objects.h", result.Options.DefaultObjectsHeaderPath);
+		CommandLineParseResult.Compile result = ParseCompile([@"C:\Engine", option, path]);
+
+		Assert.AreEqual(path, result.Options.DefaultObjectsHeaderPath);
+	}
+
+	[TestMethod]
+	[TestCategory("Fast")]
+	public void Parse_RelativeObjectsHeader_BecomesAFullPathAtParseTime()
+	{
+		CommandLineParseResult.Compile result = ParseCompile([@"C:\Engine", "--objects-header", Path.Combine("shared", "Objects.h")]);
+
+		Assert.AreEqual(Path.GetFullPath(Path.Combine("shared", "Objects.h")), result.Options.DefaultObjectsHeaderPath);
 	}
 
 	[TestMethod]

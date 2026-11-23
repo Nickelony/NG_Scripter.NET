@@ -122,6 +122,28 @@ public sealed class EnvironmentPathsTests
 		Assert.AreEqual(known, stamp.Inputs);
 	}
 
+	// A project that ships no Objects.h and reads the default header is the normal state of an IDE project, so a check that the cache
+	// runs on each request keeps the paths of the load there, and only the engine file that appears makes the next load resolve again.
+	[TestMethod]
+	public void Take_KeepsTheKnownPaths_WhileTheEngineHeaderIsMissingAndTheDefaultIsRead()
+	{
+		string root = Path.Combine(TestWorkspace.TempRoot, "stamp-" + Guid.NewGuid().ToString("N"));
+		string defaultHeader = Path.Combine(TestWorkspace.TempRoot, "shared-" + Guid.NewGuid().ToString("N"), "Objects.h");
+		string pluginScript = Path.Combine(root, "Plugins", "Plugin_Test.script");
+
+		IrisScriptCompilerOptions options = LanguageServiceFixtures.OptionsFor(root) with { DefaultObjectsHeaderPath = defaultHeader };
+		var overlay = new VirtualFileSystem(new Dictionary<string, string> { [defaultHeader] = UnitRun.ObjectsHText, [pluginScript] = LanguageServiceFixtures.PluginScript });
+
+		EnvironmentInputs fresh = EnvironmentInputs.Resolve(options, overlay: overlay);
+
+		Assert.AreEqual(defaultHeader, fresh.ObjectsH);
+
+		// A path that a second resolution would replace shows whether the check resolved again.
+		EnvironmentInputs marked = fresh with { EngineObjectsH = Path.Combine(root, "marker", "Objects.h") };
+
+		Assert.AreEqual(marked, EnvironmentStamp.Take(options, overlay, marked).Inputs);
+	}
+
 	private static (IrisScriptCompilerOptions Options, VirtualFileSystem Overlay, EnvironmentInputs Fresh) StampFixture()
 	{
 		string root = Path.Combine(TestWorkspace.TempRoot, "stamp-" + Guid.NewGuid().ToString("N"));

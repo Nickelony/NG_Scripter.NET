@@ -45,7 +45,8 @@ internal sealed partial class ObjectsHCatalog
 			// The log line of a diagnostic without a line names no file, so the message keeps the path.
 			if (!VirtualFileSystem.FileExists(objectsHPath, overlay))
 			{
-				string message = string.IsNullOrEmpty(defaultObjectsHPath)
+				// The default that is the file just looked for adds nothing, so the message names it once.
+				string message = string.IsNullOrEmpty(defaultObjectsHPath) || string.Equals(defaultObjectsHPath, objectsHPath, StringComparison.OrdinalIgnoreCase)
 					? $"Objects.h was not found: {objectsHPath}"
 					: $"Objects.h was not found: {objectsHPath}; the default Objects.h was not found either: {defaultObjectsHPath}";
 

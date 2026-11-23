@@ -158,9 +158,44 @@ public sealed class DefaultObjectsHeaderTests
 	}
 
 	[TestMethod]
-	public void EnvironmentIsNotCurrent_ForAnotherDefaultPath()
+	public void EngineFolderFileOfTheOverlay_WinsOverTheDefault_AndTheDefaultIsReadOnceTheBufferIsGone()
 	{
 		using TestWorkspace workspace = TestWorkspace.Create();
+		using TestWorkspace shared = TestWorkspace.CreateEmpty().WithTextFile("Objects.h", DefaultHeader);
+
+		var cache = new IrisScriptEnvironmentCache();
+		IrisScriptCompilerOptions options = workspace.CreateOptions() with { DefaultObjectsHeaderPath = shared.PathOf("Objects.h") };
+		var overlay = new VirtualFileSystem(new Dictionary<string, string> { [workspace.PathOf("Objects.h")] = EngineHeader });
+
+		IrisScriptEnvironment buffered = cache.GetEnvironment(options, overlay);
+
+		Assert.IsFalse(File.Exists(workspace.PathOf("Objects.h")), "The engine header exists only as an unsaved buffer.");
+		Assert.AreSequenceEqual(["ENGINE_SLOT"], buffered.Moveables.Select(slot => slot.Name));
+
+		IrisScriptEnvironment saved = cache.GetEnvironment(options);
+
+		Assert.AreNotSame(buffered, saved);
+		Assert.AreSequenceEqual(["DEFAULT_SLOT"], saved.Moveables.Select(slot => slot.Name));
+	}
+
+	[TestMethod]
+	public void DefaultThatIsTheEnginePath_GivesTheWarningThatNamesItOnce()
+	{
+		using TestWorkspace workspace = TestWorkspace.CreateCompilable();
+
+		string enginePath = workspace.PathOf("Objects.h");
+		TestCompileResult result = workspace.Compile(workspace.CreateOptions() with { DefaultObjectsHeaderPath = enginePath });
+
+		CompilerDiagnostic warning = result.Diagnostics.Single(diagnostic => diagnostic.Code == DiagnosticIds.ObjectsHNotFound);
+
+		Assert.AreEqual($"Objects.h was not found: {enginePath}", warning.Message);
+	}
+
+	[TestMethod]
+	public void EnvironmentIsNotCurrent_ForAnotherDefaultPath()
+	{
+		// The engine header exists, so only the comparison of the default paths can tell the two options apart.
+		using TestWorkspace workspace = TestWorkspace.Create().WithObjectsH(EngineHeader);
 		using TestWorkspace shared = TestWorkspace.CreateEmpty().WithTextFile("Objects.h", DefaultHeader);
 
 		IrisScriptCompilerOptions options = workspace.CreateOptions() with { DefaultObjectsHeaderPath = shared.PathOf("Objects.h") };
@@ -168,5 +203,6 @@ public sealed class DefaultObjectsHeaderTests
 
 		Assert.IsTrue(environment.IsCurrent(options));
 		Assert.IsFalse(environment.IsCurrent(options with { DefaultObjectsHeaderPath = null }));
+		Assert.IsFalse(environment.IsCurrent(options with { DefaultObjectsHeaderPath = workspace.PathOf("Other.h") }));
 	}
 }
