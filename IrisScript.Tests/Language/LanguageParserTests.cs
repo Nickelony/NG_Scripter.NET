@@ -100,6 +100,10 @@ public sealed class LanguageParserTests
 		"'Re-Do:' at the start of 'Re-Do:text' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:Re-Do:text'"
 	)]
 	[DataRow(
+		"\u00C9lan:text",
+		"'\u00C9lan:' at the start of '\u00C9lan:text' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:\u00C9lan:text'"
+	)]
+	[DataRow(
 		"12:30",
 		"'12:' at the start of '12:30' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:12:30'"
 	)]
