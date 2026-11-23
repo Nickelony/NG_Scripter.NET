@@ -36,6 +36,23 @@ public sealed class CommandLineParserTests
 
 	[TestMethod]
 	[TestCategory("Fast")]
+	[DataRow("--objects-header")]
+	[DataRow("-oh")]
+	[DataRow("--OBJECTS-HEADER")]
+	public void Parse_ObjectsHeaderOption_SetsTheDefaultObjectsHeaderPath(string option)
+	{
+		CommandLineParseResult.Compile result = ParseCompile([@"C:\Engine", option, @"C:\Shared\Objects.h"]);
+
+		Assert.AreEqual(@"C:\Shared\Objects.h", result.Options.DefaultObjectsHeaderPath);
+	}
+
+	[TestMethod]
+	[TestCategory("Fast")]
+	public void Parse_WithoutTheObjectsHeaderOption_LeavesTheDefaultObjectsHeaderPathUnset() =>
+		Assert.IsNull(ParseCompile([@"C:\Engine"]).Options.DefaultObjectsHeaderPath);
+
+	[TestMethod]
+	[TestCategory("Fast")]
 	public void Parse_ShortAliases_MapToCompilerOptions()
 	{
 		CommandLineParseResult.Compile result = ParseCompile([
@@ -104,6 +121,7 @@ public sealed class CommandLineParserTests
 	[TestCategory("Fast")]
 	[DataRow("--plugin-folder", "--plugin-folder belongs to the NG layer, which the TR4 dialect lacks; remove it")]
 	[DataRow("--constants", "--constants belongs to the NG layer, which the TR4 dialect lacks; remove it")]
+	[DataRow("--objects-header", "--objects-header belongs to the NG layer, which the TR4 dialect lacks; remove it")]
 	[DataRow("--main-language", "--main-language has no effect, because a TR4 compile publishes every language; remove it")]
 	public void Parse_NgSwitchWithAClassicDialect_ReturnsError(string option, string message) =>
 		Assert.AreEqual(message, ParseError([@"C:\Engine", "--dialect", "tr4", option, "value"]));
@@ -135,6 +153,7 @@ public sealed class CommandLineParserTests
 	[DataRow("--script-folder", "-sf", "Missing path after script folder option")]
 	[DataRow("--plugin-folder", "-pf", "Missing path after plugin folder option")]
 	[DataRow("--constants", "-c", "Missing path after constants option")]
+	[DataRow("--objects-header", "-oh", "Missing path after objects header option")]
 	[DataRow("--dialect", "-d", "Missing dialect value after dialect option")]
 	public void Parse_MissingOptionValue_ReturnsError(string longForm, string shortForm, string message)
 	{

@@ -94,8 +94,8 @@ internal sealed class CliApplication
 			Options:
 			  --dialect <name>            Compile for trng (default), tr4 or tr5.
 			  -d                          tr4 and tr5 take the classic commands alone, read no constants file, Objects.h or plugin,
-			                              and publish the .dat of every language, so --plugin-folder, --constants and
-			                              --main-language are errors with them.
+			                              and publish the .dat of every language, so --plugin-folder, --constants,
+			                              --objects-header and --main-language are errors with them.
 
 			  --script-folder <path>      Path to the script folder.
 			  -sf
@@ -109,6 +109,10 @@ internal sealed class CliApplication
 
 			  --constants <path>          Path to scripter_constants.txt.
 			  -c                          Defaults to the compiler directory if omitted.
+
+			  --objects-header <path>     Path to an Objects.h to read when <engine-folder> has none.
+			  -oh                         An Objects.h in <engine-folder> always wins. Without either file the slot and static
+			                              names are unknown and the compile warns.
 
 			  --wait                      Wait for a key press before exiting.
 			  -w

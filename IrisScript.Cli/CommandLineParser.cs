@@ -21,7 +21,8 @@ internal static class CommandLineParser
 		string? scriptDirectory = null,
 		string? pluginDirectory = null,
 		string? constantsPath = null,
-		string? mainLanguage = null
+		string? mainLanguage = null,
+		string? objectsHeaderPath = null
 	)
 	{
 		var defaults = IrisScriptCompilerOptions.CreateDefaults(dialect, engineDirectoryPath, scriptDirectory, mainLanguage);
@@ -30,6 +31,7 @@ internal static class CommandLineParser
 		{
 			ConstantsFilePath = constantsPath ?? defaults.ConstantsFilePath,
 			PluginDirectory = pluginDirectory ?? defaults.PluginDirectory,
+			DefaultObjectsHeaderPath = objectsHeaderPath,
 		};
 	}
 
@@ -165,6 +167,14 @@ internal static class CommandLineParser
 					switches = switches with { ConstantsPath = constantsPath };
 					break;
 
+				case "--objects-header"
+				or "-oh":
+					if (cursor.TakeValue() is not { } objectsHeaderPath)
+						return new CommandLineParseResult.Error("Missing path after objects header option");
+
+					switches = switches with { ObjectsHeaderPath = objectsHeaderPath };
+					break;
+
 				// A word that is no switch continues the path it follows, which then names script.txt; otherwise, the word is an unknown option.
 				default:
 					if (pathPieces.Count == 0 || lastPieceIndex != cursor.Position - 1)
@@ -220,7 +230,8 @@ internal static class CommandLineParser
 			scriptDirectory,
 			pluginDirectory: switches.PluginDirectory,
 			constantsPath: switches.ConstantsPath,
-			mainLanguage: switches.MainLanguage
+			mainLanguage: switches.MainLanguage,
+			objectsHeaderPath: switches.ObjectsHeaderPath
 		);
 
 		// NG Center's command-line compile waits for a key at the end unless -NoWait is given (Principale.frm:6790, Module1.bas:8978).
@@ -258,6 +269,9 @@ internal static class CommandLineParser
 		if (switches.ConstantsPath is not null)
 			return $"--constants {ngLayer}";
 
+		if (switches.ObjectsHeaderPath is not null)
+			return $"--objects-header {ngLayer}";
+
 		// The main language is a publishing rule: a dialect without the language switch publishes every language.
 		return switches.MainLanguage is not null ? $"--main-language has no effect, because a {dialect} compile publishes every language; remove it" : null;
 	}
@@ -286,6 +300,8 @@ internal static class CommandLineParser
 		internal string? PluginDirectory { get; init; }
 
 		internal string? ConstantsPath { get; init; }
+
+		internal string? ObjectsHeaderPath { get; init; }
 
 		internal IrisScriptDialect Dialect { get; init; } = IrisScriptDialect.Trng;
 

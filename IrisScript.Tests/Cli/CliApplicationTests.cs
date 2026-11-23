@@ -175,6 +175,25 @@ public sealed class CliApplicationTests
 
 	[TestMethod]
 	[TestCategory("IO")]
+	public void Run_ObjectsHeaderOption_ReadsTheHeaderAndDrawsNoMissingObjectsHWarning()
+	{
+		using var workspace = TestWorkspace.CreateCompilable(TestWorkspace.ExtensionSectionsContent + TestScripts.LanguageAndLevel + "Enemy= SKELETON,1,2,3,4\n");
+		using TestWorkspace shared = TestWorkspace.CreateEmpty().WithStockObjectsH();
+		var console = new CapturedConsole();
+
+		CliRunResult result = console.CreateApplication().Run([workspace.RootPath, "--quiet", "--main-language", "English", "--objects-header", shared.PathOf("Objects.h")]);
+
+		Assert.AreEqual(0, result.ExitCode, console.AllText);
+		Assert.IsEmpty(console.LinesIn(ConsoleColor.Yellow), console.AllText);
+		Assert.IsFalse(File.Exists(workspace.PathOf("Objects.h")));
+	}
+
+	[TestMethod]
+	[TestCategory("Fast")]
+	public void HelpText_ListsTheObjectsHeaderOption() => Assert.Contains("--objects-header <path>", CliApplication.HelpText);
+
+	[TestMethod]
+	[TestCategory("IO")]
 	public void Run_FailingWorkspace_PrintsCompilationFailedOnce()
 	{
 		using var workspace = TestWorkspace.CreateCompilable(TestScripts.Language + "[Level]\nName= Missing Name\nLevel= data\\test,0\n");
