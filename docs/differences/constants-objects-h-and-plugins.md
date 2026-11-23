@@ -42,7 +42,9 @@ and the slot names come from `enum object_types` wherever it sits in the file.
 | `SLOT_REAL, // a note, with a comma` and `SLOT_NEXT,` on the next line | VB6 reads `//anote` as item 1 and `withacommaSLOT_NEXT` as item 2, because it ends an item at every comma and drops spaces, tabs and line breaks (`:9052-9068`) | `SLOT_NEXT` is slot 1 |
 | An `enum floor_types` above `enum object_types` | The floor types are the slot names, because VB6 takes the first `enum` in the file (`:9036`, `10138`) | The `object_types` names |
 
-Slot and static names come from `Objects.h`, so without it they stay unknown in both. The stock `Objects.h`
+Slot and static names come from `Objects.h`, so without it they stay unknown in both. The port also takes an optional default
+header (`IrisScriptCompilerOptions.DefaultObjectsHeaderPath`, `--objects-header`), read only when the engine folder has none; it is an
+addition for hosts, and without it the behavior is as above. The stock `Objects.h`
 has no comment inside an enum and lists `object_types` first, so it reads the same in both. The items of an
 enum otherwise follow VB6, warnings aside (PD-81).
 

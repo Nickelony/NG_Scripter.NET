@@ -124,8 +124,14 @@ file, and with 130 when Ctrl+C cancels it before the publication starts.
 [The architecture guide](docs/ARCHITECTURE.md#hosts) says which lines go to standard error
 and what Ctrl+C stops.
 
+A host that ships the stock `Objects.h` passes its path as `IrisScriptCompilerOptions.DefaultObjectsHeaderPath`, or to the
+console host as `--objects-header <path>` (`-oh`), instead of copying the file into each project.
+The compile reads that file only when the engine folder has no `Objects.h`, because a project or a plugin may extend the one it holds.
+It warns that `Objects.h` is missing only when neither file exists.
+The compiled bytes do not depend on which of the two files a compile read.
+
 The console host compiles the TRNG dialect unless `--dialect tr4` or `--dialect tr5` (`-d trng|tr4|tr5`) says otherwise, and those two
-dialects reject the switches of the NG layer (`--plugin-folder` and `--constants`) and `--main-language`, because they publish every language:
+dialects reject the switches of the NG layer (`--plugin-folder`, `--constants` and `--objects-header`) and `--main-language`, because they publish every language:
 
 ```powershell
 irisc.exe C:\Project\Engine --dialect tr4 --script-folder C:\Project\Script

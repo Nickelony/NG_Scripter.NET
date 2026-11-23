@@ -148,7 +148,8 @@ inputs ([The project environment](ARCHITECTURE.md#the-project-environment)), whi
 loader recorded in the order the service reports it:
 
 - The constants file of the options, for the reference data and the NG command definitions.
-- `Objects.h` of the engine folder, for the slot and static names.
+- `Objects.h` of the engine folder, for the slot and static names, or the file of `IrisScriptCompilerOptions.DefaultObjectsHeaderPath`
+  when the engine folder has none. The file in the engine folder wins, and the diagnostics of the read name the file that was read.
 - The plugin scripts that the compiler's discovery finds in the plugin folder, with their remarks, so a plugin
   constant completes where it resolves.
 
@@ -177,7 +178,8 @@ generated script of 8,800 lines it took about 42 ms against 36 ms, because the l
 `IrisScriptEnvironmentCache` keeps the environment across requests and reads it again only when `IsCurrent`
 fails. It fails when a path of the options differs, compared without regard to case, or when the constants file,
 `Objects.h` or a plugin script changed its size or last write time on disk or its text in the overlay, or appeared
-or went, or when a plugin folder became unreadable or readable again. A check stats the inputs through the resolved paths of the load, which took about half a
+or went, or when a plugin folder became unreadable or readable again. The engine folder's `Objects.h` and the default header
+both count, so a file that appears in the engine folder takes over from the default header. A check stats the inputs through the resolved paths of the load, which took about half a
 millisecond on the test machine, and resolves the paths again only when an input reads as missing, where a read parses every input.
 
 - A file replaced by one of the same size and last write time, as a copy that keeps the time does, is not seen on
