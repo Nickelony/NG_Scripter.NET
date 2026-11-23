@@ -1,0 +1,13 @@
+[Language]
+File= 0, ENGLISH.TXT
+
+[Level]
+Name= The First Level
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\ONE, 110
+
+[Level]
+Name= The First Level
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Horizon= ENABLED
+Level= DATA\TWO, 111

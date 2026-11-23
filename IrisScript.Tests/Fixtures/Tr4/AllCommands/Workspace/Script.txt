@@ -1,0 +1,126 @@
+[PSXExtensions]
+Level= .PSX
+Cut= .CUT
+FMV= .FMV
+
+[PCExtensions]
+Level= .TR4
+Cut= .TR4
+FMV= .BIK
+
+[Language]
+File= 0, ENGLISH.TXT
+
+[Options]
+DemoDisc= DISABLED
+Title= ENABLED
+LoadSave= DISABLED
+PlayAnyLevel= ENABLED
+FlyCheat= ENABLED
+InputTimeOut= $4650
+Security= $A5
+
+[Title]
+LoadCamera= 84246, -533, 78233, 81622, -1514, 78208, 40
+Level= DATA\TITLE, 104
+
+[Level]
+Name= Uzi
+YoungLara= ENABLED
+Weather= ENABLED
+Horizon= ENABLED
+Lightning= ENABLED
+StarField= ENABLED
+Train= ENABLED
+Pulse= ENABLED
+ColAddHorizon= ENABLED
+Timer= ENABLED
+RemoveAmulet= ENABLED
+NoLevel= ENABLED
+LoadCamera= 0, 0, 0, 0, 0, 0, 0
+Level= DATA\SWITCHES, 0
+
+[Level]
+Name= Pistols
+YoungLara= DISABLED
+Horizon= DISABLED
+Lightning= disabled
+StarField= Enabled
+Train= DISABLED
+LoadCamera= -2147483647, 2147483647, -1, 1, 255, -255, 255
+Level= DATA\DISABLED, 255
+
+[Level]
+Name= Flares
+Layer1= 0, 0, 0, 0
+Layer2= 255, 255, 255, 16
+Fog= 1, 2, 3
+UVRotate= -16
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\LAYERS, 110
+
+[Level]
+Name= Compass
+Layer1= 128, 64, 32, -16
+Layer2= 1, 128, 254, 8
+Fog= 255, 255, 255
+UVRotate= 16
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\LAYERS2, 111
+
+[Level]
+Name= Shovel
+Cut= 31
+ResidentCut= 1, 0
+ResidentCut= 2, 255
+ResidentCut= 3, 7
+ResidentCut= 4, 128
+FMV= 0, 0
+FMV= 127, 1
+FMV= 63, 0
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\CUTS, 112
+
+[Level]
+Name= Sun Disk
+ResetHUB= 0
+Mirror= 255, 2147483647
+LensFlare= 0, 0, 0, 0, 0, 0
+AnimatingMIP= 1, 0
+AnimatingMIP= 16, 15
+AnimatingMIP= 5, 7
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\MISC, 113
+
+[Level]
+Name= Golden Star
+Key= 1,Uzi,$0000,$0180,$0000,$0000,$0000,$0002
+Key= 12,Pistols,$FFFF,$7FFF,$8000,$C000,$4000,$0008
+Puzzle= 1,Flares,0,0,0,0,0,0
+Puzzle= 12,Compass,1,2,3,4,5,6
+Pickup= 1,Shovel,32767,-32768,65535,0,1,2
+Pickup= 4,Sun Disk,0,0,0,0,0,0
+Examine= 1,Crowbar,0,0,0,0,0,0
+Examine= 3,Binoculars,$0000,$0180,$0000,$0000,$0000,$0002
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\ITEMS, 114
+
+[Level]
+Name= Crowbar
+Legend= Sun Disk
+KeyCombo= 1,1,Uzi,0,0,0,0,0,0
+KeyCombo= 1,2,Pistols,0,0,0,0,0,0
+KeyCombo= 8,2,Flares,1,2,3,4,5,6
+PuzzleCombo= 1,1,Compass,0,0,0,0,0,0
+PuzzleCombo= 8,2,Shovel,0,0,0,0,0,0
+PickupCombo= 1,1,Sun Disk,0,0,0,0,0,0
+PickupCombo= 4,2,Golden Star,0,0,0,0,0,0
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\COMBOS, 115
+
+[Level]
+Name= Binoculars
+Mirror= 0, 0
+LoadCamera= 100, 200, 300, 400, 500, 600, 10
+Legend= Crowbar
+Level= DATA\LAST, 116

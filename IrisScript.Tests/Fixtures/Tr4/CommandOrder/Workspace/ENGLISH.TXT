@@ -1,0 +1,6 @@
+[Strings]
+Order
+Key Two
+Pick One
+[PSXStrings]
+[PCStrings]

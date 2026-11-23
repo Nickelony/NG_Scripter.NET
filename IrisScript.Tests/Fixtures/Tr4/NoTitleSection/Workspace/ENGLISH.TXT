@@ -1,0 +1,14 @@
+[Strings]
+Title
+The First Level
+Silver Key
+Welcome to the first level
+Exit
+
+[PSXStrings]
+PSX Yes
+PSX No
+
+[PCStrings]
+PC Setup
+PC Quit

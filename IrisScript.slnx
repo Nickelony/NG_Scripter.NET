@@ -1,0 +1,7 @@
+<Solution>
+	<Project Path="IrisScript.Cli/IrisScript.Cli.csproj" />
+	<Project Path="IrisScript.Compiler/IrisScript.Compiler.csproj" />
+	<Project Path="IrisScript.Core/IrisScript.Core.csproj" />
+	<Project Path="IrisScript.LanguageService/IrisScript.LanguageService.csproj" />
+	<Project Path="IrisScript.Tests/IrisScript.Tests.csproj" />
+</Solution>

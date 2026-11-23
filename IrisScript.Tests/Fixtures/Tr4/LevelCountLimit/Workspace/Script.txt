@@ -1,0 +1,1271 @@
+[Language]
+File= 0, ENGLISH.TXT
+
+[Title]
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\TITLE, 104
+
+[Level]
+Name= L1
+LoadCamera= 1, 2, 3, 4, 5, 6, 1
+Level= DATA\L1, 101
+
+[Level]
+Name= L2
+LoadCamera= 2, 2, 3, 4, 5, 6, 2
+Level= DATA\L2, 102
+
+[Level]
+Name= L3
+LoadCamera= 3, 2, 3, 4, 5, 6, 3
+Level= DATA\L3, 103
+
+[Level]
+Name= L4
+LoadCamera= 4, 2, 3, 4, 5, 6, 4
+Level= DATA\L4, 104
+
+[Level]
+Name= L5
+LoadCamera= 5, 2, 3, 4, 5, 6, 5
+Level= DATA\L5, 105
+
+[Level]
+Name= L6
+LoadCamera= 6, 2, 3, 4, 5, 6, 6
+Level= DATA\L6, 106
+
+[Level]
+Name= L7
+LoadCamera= 7, 2, 3, 4, 5, 6, 7
+Level= DATA\L7, 107
+
+[Level]
+Name= L8
+LoadCamera= 8, 2, 3, 4, 5, 6, 8
+Level= DATA\L8, 108
+
+[Level]
+Name= L9
+LoadCamera= 9, 2, 3, 4, 5, 6, 9
+Level= DATA\L9, 109
+
+[Level]
+Name= L10
+LoadCamera= 10, 2, 3, 4, 5, 6, 10
+Level= DATA\L10, 110
+
+[Level]
+Name= L11
+LoadCamera= 11, 2, 3, 4, 5, 6, 11
+Level= DATA\L11, 111
+
+[Level]
+Name= L12
+LoadCamera= 12, 2, 3, 4, 5, 6, 12
+Level= DATA\L12, 112
+
+[Level]
+Name= L13
+LoadCamera= 13, 2, 3, 4, 5, 6, 13
+Level= DATA\L13, 113
+
+[Level]
+Name= L14
+LoadCamera= 14, 2, 3, 4, 5, 6, 14
+Level= DATA\L14, 114
+
+[Level]
+Name= L15
+LoadCamera= 15, 2, 3, 4, 5, 6, 15
+Level= DATA\L15, 115
+
+[Level]
+Name= L16
+LoadCamera= 16, 2, 3, 4, 5, 6, 16
+Level= DATA\L16, 116
+
+[Level]
+Name= L17
+LoadCamera= 17, 2, 3, 4, 5, 6, 17
+Level= DATA\L17, 117
+
+[Level]
+Name= L18
+LoadCamera= 18, 2, 3, 4, 5, 6, 18
+Level= DATA\L18, 118
+
+[Level]
+Name= L19
+LoadCamera= 19, 2, 3, 4, 5, 6, 19
+Level= DATA\L19, 119
+
+[Level]
+Name= L20
+LoadCamera= 20, 2, 3, 4, 5, 6, 20
+Level= DATA\L20, 120
+
+[Level]
+Name= L21
+LoadCamera= 21, 2, 3, 4, 5, 6, 21
+Level= DATA\L21, 121
+
+[Level]
+Name= L22
+LoadCamera= 22, 2, 3, 4, 5, 6, 22
+Level= DATA\L22, 122
+
+[Level]
+Name= L23
+LoadCamera= 23, 2, 3, 4, 5, 6, 23
+Level= DATA\L23, 123
+
+[Level]
+Name= L24
+LoadCamera= 24, 2, 3, 4, 5, 6, 24
+Level= DATA\L24, 124
+
+[Level]
+Name= L25
+LoadCamera= 25, 2, 3, 4, 5, 6, 25
+Level= DATA\L25, 125
+
+[Level]
+Name= L26
+LoadCamera= 26, 2, 3, 4, 5, 6, 26
+Level= DATA\L26, 126
+
+[Level]
+Name= L27
+LoadCamera= 27, 2, 3, 4, 5, 6, 27
+Level= DATA\L27, 127
+
+[Level]
+Name= L28
+LoadCamera= 28, 2, 3, 4, 5, 6, 28
+Level= DATA\L28, 128
+
+[Level]
+Name= L29
+LoadCamera= 29, 2, 3, 4, 5, 6, 29
+Level= DATA\L29, 129
+
+[Level]
+Name= L30
+LoadCamera= 30, 2, 3, 4, 5, 6, 30
+Level= DATA\L30, 130
+
+[Level]
+Name= L31
+LoadCamera= 31, 2, 3, 4, 5, 6, 31
+Level= DATA\L31, 131
+
+[Level]
+Name= L32
+LoadCamera= 32, 2, 3, 4, 5, 6, 32
+Level= DATA\L32, 132
+
+[Level]
+Name= L33
+LoadCamera= 33, 2, 3, 4, 5, 6, 33
+Level= DATA\L33, 133
+
+[Level]
+Name= L34
+LoadCamera= 34, 2, 3, 4, 5, 6, 34
+Level= DATA\L34, 134
+
+[Level]
+Name= L35
+LoadCamera= 35, 2, 3, 4, 5, 6, 35
+Level= DATA\L35, 135
+
+[Level]
+Name= L36
+LoadCamera= 36, 2, 3, 4, 5, 6, 36
+Level= DATA\L36, 136
+
+[Level]
+Name= L37
+LoadCamera= 37, 2, 3, 4, 5, 6, 37
+Level= DATA\L37, 137
+
+[Level]
+Name= L38
+LoadCamera= 38, 2, 3, 4, 5, 6, 38
+Level= DATA\L38, 138
+
+[Level]
+Name= L39
+LoadCamera= 39, 2, 3, 4, 5, 6, 39
+Level= DATA\L39, 139
+
+[Level]
+Name= L40
+LoadCamera= 40, 2, 3, 4, 5, 6, 40
+Level= DATA\L40, 140
+
+[Level]
+Name= L41
+LoadCamera= 41, 2, 3, 4, 5, 6, 41
+Level= DATA\L41, 141
+
+[Level]
+Name= L42
+LoadCamera= 42, 2, 3, 4, 5, 6, 42
+Level= DATA\L42, 142
+
+[Level]
+Name= L43
+LoadCamera= 43, 2, 3, 4, 5, 6, 43
+Level= DATA\L43, 143
+
+[Level]
+Name= L44
+LoadCamera= 44, 2, 3, 4, 5, 6, 44
+Level= DATA\L44, 144
+
+[Level]
+Name= L45
+LoadCamera= 45, 2, 3, 4, 5, 6, 45
+Level= DATA\L45, 145
+
+[Level]
+Name= L46
+LoadCamera= 46, 2, 3, 4, 5, 6, 46
+Level= DATA\L46, 146
+
+[Level]
+Name= L47
+LoadCamera= 47, 2, 3, 4, 5, 6, 47
+Level= DATA\L47, 147
+
+[Level]
+Name= L48
+LoadCamera= 48, 2, 3, 4, 5, 6, 48
+Level= DATA\L48, 148
+
+[Level]
+Name= L49
+LoadCamera= 49, 2, 3, 4, 5, 6, 49
+Level= DATA\L49, 149
+
+[Level]
+Name= L50
+LoadCamera= 50, 2, 3, 4, 5, 6, 50
+Level= DATA\L50, 150
+
+[Level]
+Name= L51
+LoadCamera= 51, 2, 3, 4, 5, 6, 51
+Level= DATA\L51, 151
+
+[Level]
+Name= L52
+LoadCamera= 52, 2, 3, 4, 5, 6, 52
+Level= DATA\L52, 152
+
+[Level]
+Name= L53
+LoadCamera= 53, 2, 3, 4, 5, 6, 53
+Level= DATA\L53, 153
+
+[Level]
+Name= L54
+LoadCamera= 54, 2, 3, 4, 5, 6, 54
+Level= DATA\L54, 154
+
+[Level]
+Name= L55
+LoadCamera= 55, 2, 3, 4, 5, 6, 55
+Level= DATA\L55, 155
+
+[Level]
+Name= L56
+LoadCamera= 56, 2, 3, 4, 5, 6, 56
+Level= DATA\L56, 156
+
+[Level]
+Name= L57
+LoadCamera= 57, 2, 3, 4, 5, 6, 57
+Level= DATA\L57, 157
+
+[Level]
+Name= L58
+LoadCamera= 58, 2, 3, 4, 5, 6, 58
+Level= DATA\L58, 158
+
+[Level]
+Name= L59
+LoadCamera= 59, 2, 3, 4, 5, 6, 59
+Level= DATA\L59, 159
+
+[Level]
+Name= L60
+LoadCamera= 60, 2, 3, 4, 5, 6, 0
+Level= DATA\L60, 160
+
+[Level]
+Name= L61
+LoadCamera= 61, 2, 3, 4, 5, 6, 1
+Level= DATA\L61, 161
+
+[Level]
+Name= L62
+LoadCamera= 62, 2, 3, 4, 5, 6, 2
+Level= DATA\L62, 162
+
+[Level]
+Name= L63
+LoadCamera= 63, 2, 3, 4, 5, 6, 3
+Level= DATA\L63, 163
+
+[Level]
+Name= L64
+LoadCamera= 64, 2, 3, 4, 5, 6, 4
+Level= DATA\L64, 164
+
+[Level]
+Name= L65
+LoadCamera= 65, 2, 3, 4, 5, 6, 5
+Level= DATA\L65, 165
+
+[Level]
+Name= L66
+LoadCamera= 66, 2, 3, 4, 5, 6, 6
+Level= DATA\L66, 166
+
+[Level]
+Name= L67
+LoadCamera= 67, 2, 3, 4, 5, 6, 7
+Level= DATA\L67, 167
+
+[Level]
+Name= L68
+LoadCamera= 68, 2, 3, 4, 5, 6, 8
+Level= DATA\L68, 168
+
+[Level]
+Name= L69
+LoadCamera= 69, 2, 3, 4, 5, 6, 9
+Level= DATA\L69, 169
+
+[Level]
+Name= L70
+LoadCamera= 70, 2, 3, 4, 5, 6, 10
+Level= DATA\L70, 170
+
+[Level]
+Name= L71
+LoadCamera= 71, 2, 3, 4, 5, 6, 11
+Level= DATA\L71, 171
+
+[Level]
+Name= L72
+LoadCamera= 72, 2, 3, 4, 5, 6, 12
+Level= DATA\L72, 172
+
+[Level]
+Name= L73
+LoadCamera= 73, 2, 3, 4, 5, 6, 13
+Level= DATA\L73, 173
+
+[Level]
+Name= L74
+LoadCamera= 74, 2, 3, 4, 5, 6, 14
+Level= DATA\L74, 174
+
+[Level]
+Name= L75
+LoadCamera= 75, 2, 3, 4, 5, 6, 15
+Level= DATA\L75, 175
+
+[Level]
+Name= L76
+LoadCamera= 76, 2, 3, 4, 5, 6, 16
+Level= DATA\L76, 176
+
+[Level]
+Name= L77
+LoadCamera= 77, 2, 3, 4, 5, 6, 17
+Level= DATA\L77, 177
+
+[Level]
+Name= L78
+LoadCamera= 78, 2, 3, 4, 5, 6, 18
+Level= DATA\L78, 178
+
+[Level]
+Name= L79
+LoadCamera= 79, 2, 3, 4, 5, 6, 19
+Level= DATA\L79, 179
+
+[Level]
+Name= L80
+LoadCamera= 80, 2, 3, 4, 5, 6, 20
+Level= DATA\L80, 180
+
+[Level]
+Name= L81
+LoadCamera= 81, 2, 3, 4, 5, 6, 21
+Level= DATA\L81, 181
+
+[Level]
+Name= L82
+LoadCamera= 82, 2, 3, 4, 5, 6, 22
+Level= DATA\L82, 182
+
+[Level]
+Name= L83
+LoadCamera= 83, 2, 3, 4, 5, 6, 23
+Level= DATA\L83, 183
+
+[Level]
+Name= L84
+LoadCamera= 84, 2, 3, 4, 5, 6, 24
+Level= DATA\L84, 184
+
+[Level]
+Name= L85
+LoadCamera= 85, 2, 3, 4, 5, 6, 25
+Level= DATA\L85, 185
+
+[Level]
+Name= L86
+LoadCamera= 86, 2, 3, 4, 5, 6, 26
+Level= DATA\L86, 186
+
+[Level]
+Name= L87
+LoadCamera= 87, 2, 3, 4, 5, 6, 27
+Level= DATA\L87, 187
+
+[Level]
+Name= L88
+LoadCamera= 88, 2, 3, 4, 5, 6, 28
+Level= DATA\L88, 188
+
+[Level]
+Name= L89
+LoadCamera= 89, 2, 3, 4, 5, 6, 29
+Level= DATA\L89, 189
+
+[Level]
+Name= L90
+LoadCamera= 90, 2, 3, 4, 5, 6, 30
+Level= DATA\L90, 190
+
+[Level]
+Name= L91
+LoadCamera= 91, 2, 3, 4, 5, 6, 31
+Level= DATA\L91, 191
+
+[Level]
+Name= L92
+LoadCamera= 92, 2, 3, 4, 5, 6, 32
+Level= DATA\L92, 192
+
+[Level]
+Name= L93
+LoadCamera= 93, 2, 3, 4, 5, 6, 33
+Level= DATA\L93, 193
+
+[Level]
+Name= L94
+LoadCamera= 94, 2, 3, 4, 5, 6, 34
+Level= DATA\L94, 194
+
+[Level]
+Name= L95
+LoadCamera= 95, 2, 3, 4, 5, 6, 35
+Level= DATA\L95, 195
+
+[Level]
+Name= L96
+LoadCamera= 96, 2, 3, 4, 5, 6, 36
+Level= DATA\L96, 196
+
+[Level]
+Name= L97
+LoadCamera= 97, 2, 3, 4, 5, 6, 37
+Level= DATA\L97, 197
+
+[Level]
+Name= L98
+LoadCamera= 98, 2, 3, 4, 5, 6, 38
+Level= DATA\L98, 198
+
+[Level]
+Name= L99
+LoadCamera= 99, 2, 3, 4, 5, 6, 39
+Level= DATA\L99, 199
+
+[Level]
+Name= L100
+LoadCamera= 100, 2, 3, 4, 5, 6, 40
+Level= DATA\L100, 100
+
+[Level]
+Name= L101
+LoadCamera= 101, 2, 3, 4, 5, 6, 41
+Level= DATA\L101, 101
+
+[Level]
+Name= L102
+LoadCamera= 102, 2, 3, 4, 5, 6, 42
+Level= DATA\L102, 102
+
+[Level]
+Name= L103
+LoadCamera= 103, 2, 3, 4, 5, 6, 43
+Level= DATA\L103, 103
+
+[Level]
+Name= L104
+LoadCamera= 104, 2, 3, 4, 5, 6, 44
+Level= DATA\L104, 104
+
+[Level]
+Name= L105
+LoadCamera= 105, 2, 3, 4, 5, 6, 45
+Level= DATA\L105, 105
+
+[Level]
+Name= L106
+LoadCamera= 106, 2, 3, 4, 5, 6, 46
+Level= DATA\L106, 106
+
+[Level]
+Name= L107
+LoadCamera= 107, 2, 3, 4, 5, 6, 47
+Level= DATA\L107, 107
+
+[Level]
+Name= L108
+LoadCamera= 108, 2, 3, 4, 5, 6, 48
+Level= DATA\L108, 108
+
+[Level]
+Name= L109
+LoadCamera= 109, 2, 3, 4, 5, 6, 49
+Level= DATA\L109, 109
+
+[Level]
+Name= L110
+LoadCamera= 110, 2, 3, 4, 5, 6, 50
+Level= DATA\L110, 110
+
+[Level]
+Name= L111
+LoadCamera= 111, 2, 3, 4, 5, 6, 51
+Level= DATA\L111, 111
+
+[Level]
+Name= L112
+LoadCamera= 112, 2, 3, 4, 5, 6, 52
+Level= DATA\L112, 112
+
+[Level]
+Name= L113
+LoadCamera= 113, 2, 3, 4, 5, 6, 53
+Level= DATA\L113, 113
+
+[Level]
+Name= L114
+LoadCamera= 114, 2, 3, 4, 5, 6, 54
+Level= DATA\L114, 114
+
+[Level]
+Name= L115
+LoadCamera= 115, 2, 3, 4, 5, 6, 55
+Level= DATA\L115, 115
+
+[Level]
+Name= L116
+LoadCamera= 116, 2, 3, 4, 5, 6, 56
+Level= DATA\L116, 116
+
+[Level]
+Name= L117
+LoadCamera= 117, 2, 3, 4, 5, 6, 57
+Level= DATA\L117, 117
+
+[Level]
+Name= L118
+LoadCamera= 118, 2, 3, 4, 5, 6, 58
+Level= DATA\L118, 118
+
+[Level]
+Name= L119
+LoadCamera= 119, 2, 3, 4, 5, 6, 59
+Level= DATA\L119, 119
+
+[Level]
+Name= L120
+LoadCamera= 120, 2, 3, 4, 5, 6, 0
+Level= DATA\L120, 120
+
+[Level]
+Name= L121
+LoadCamera= 121, 2, 3, 4, 5, 6, 1
+Level= DATA\L121, 121
+
+[Level]
+Name= L122
+LoadCamera= 122, 2, 3, 4, 5, 6, 2
+Level= DATA\L122, 122
+
+[Level]
+Name= L123
+LoadCamera= 123, 2, 3, 4, 5, 6, 3
+Level= DATA\L123, 123
+
+[Level]
+Name= L124
+LoadCamera= 124, 2, 3, 4, 5, 6, 4
+Level= DATA\L124, 124
+
+[Level]
+Name= L125
+LoadCamera= 125, 2, 3, 4, 5, 6, 5
+Level= DATA\L125, 125
+
+[Level]
+Name= L126
+LoadCamera= 126, 2, 3, 4, 5, 6, 6
+Level= DATA\L126, 126
+
+[Level]
+Name= L127
+LoadCamera= 127, 2, 3, 4, 5, 6, 7
+Level= DATA\L127, 127
+
+[Level]
+Name= L128
+LoadCamera= 128, 2, 3, 4, 5, 6, 8
+Level= DATA\L128, 128
+
+[Level]
+Name= L129
+LoadCamera= 129, 2, 3, 4, 5, 6, 9
+Level= DATA\L129, 129
+
+[Level]
+Name= L130
+LoadCamera= 130, 2, 3, 4, 5, 6, 10
+Level= DATA\L130, 130
+
+[Level]
+Name= L131
+LoadCamera= 131, 2, 3, 4, 5, 6, 11
+Level= DATA\L131, 131
+
+[Level]
+Name= L132
+LoadCamera= 132, 2, 3, 4, 5, 6, 12
+Level= DATA\L132, 132
+
+[Level]
+Name= L133
+LoadCamera= 133, 2, 3, 4, 5, 6, 13
+Level= DATA\L133, 133
+
+[Level]
+Name= L134
+LoadCamera= 134, 2, 3, 4, 5, 6, 14
+Level= DATA\L134, 134
+
+[Level]
+Name= L135
+LoadCamera= 135, 2, 3, 4, 5, 6, 15
+Level= DATA\L135, 135
+
+[Level]
+Name= L136
+LoadCamera= 136, 2, 3, 4, 5, 6, 16
+Level= DATA\L136, 136
+
+[Level]
+Name= L137
+LoadCamera= 137, 2, 3, 4, 5, 6, 17
+Level= DATA\L137, 137
+
+[Level]
+Name= L138
+LoadCamera= 138, 2, 3, 4, 5, 6, 18
+Level= DATA\L138, 138
+
+[Level]
+Name= L139
+LoadCamera= 139, 2, 3, 4, 5, 6, 19
+Level= DATA\L139, 139
+
+[Level]
+Name= L140
+LoadCamera= 140, 2, 3, 4, 5, 6, 20
+Level= DATA\L140, 140
+
+[Level]
+Name= L141
+LoadCamera= 141, 2, 3, 4, 5, 6, 21
+Level= DATA\L141, 141
+
+[Level]
+Name= L142
+LoadCamera= 142, 2, 3, 4, 5, 6, 22
+Level= DATA\L142, 142
+
+[Level]
+Name= L143
+LoadCamera= 143, 2, 3, 4, 5, 6, 23
+Level= DATA\L143, 143
+
+[Level]
+Name= L144
+LoadCamera= 144, 2, 3, 4, 5, 6, 24
+Level= DATA\L144, 144
+
+[Level]
+Name= L145
+LoadCamera= 145, 2, 3, 4, 5, 6, 25
+Level= DATA\L145, 145
+
+[Level]
+Name= L146
+LoadCamera= 146, 2, 3, 4, 5, 6, 26
+Level= DATA\L146, 146
+
+[Level]
+Name= L147
+LoadCamera= 147, 2, 3, 4, 5, 6, 27
+Level= DATA\L147, 147
+
+[Level]
+Name= L148
+LoadCamera= 148, 2, 3, 4, 5, 6, 28
+Level= DATA\L148, 148
+
+[Level]
+Name= L149
+LoadCamera= 149, 2, 3, 4, 5, 6, 29
+Level= DATA\L149, 149
+
+[Level]
+Name= L150
+LoadCamera= 150, 2, 3, 4, 5, 6, 30
+Level= DATA\L150, 150
+
+[Level]
+Name= L151
+LoadCamera= 151, 2, 3, 4, 5, 6, 31
+Level= DATA\L151, 151
+
+[Level]
+Name= L152
+LoadCamera= 152, 2, 3, 4, 5, 6, 32
+Level= DATA\L152, 152
+
+[Level]
+Name= L153
+LoadCamera= 153, 2, 3, 4, 5, 6, 33
+Level= DATA\L153, 153
+
+[Level]
+Name= L154
+LoadCamera= 154, 2, 3, 4, 5, 6, 34
+Level= DATA\L154, 154
+
+[Level]
+Name= L155
+LoadCamera= 155, 2, 3, 4, 5, 6, 35
+Level= DATA\L155, 155
+
+[Level]
+Name= L156
+LoadCamera= 156, 2, 3, 4, 5, 6, 36
+Level= DATA\L156, 156
+
+[Level]
+Name= L157
+LoadCamera= 157, 2, 3, 4, 5, 6, 37
+Level= DATA\L157, 157
+
+[Level]
+Name= L158
+LoadCamera= 158, 2, 3, 4, 5, 6, 38
+Level= DATA\L158, 158
+
+[Level]
+Name= L159
+LoadCamera= 159, 2, 3, 4, 5, 6, 39
+Level= DATA\L159, 159
+
+[Level]
+Name= L160
+LoadCamera= 160, 2, 3, 4, 5, 6, 40
+Level= DATA\L160, 160
+
+[Level]
+Name= L161
+LoadCamera= 161, 2, 3, 4, 5, 6, 41
+Level= DATA\L161, 161
+
+[Level]
+Name= L162
+LoadCamera= 162, 2, 3, 4, 5, 6, 42
+Level= DATA\L162, 162
+
+[Level]
+Name= L163
+LoadCamera= 163, 2, 3, 4, 5, 6, 43
+Level= DATA\L163, 163
+
+[Level]
+Name= L164
+LoadCamera= 164, 2, 3, 4, 5, 6, 44
+Level= DATA\L164, 164
+
+[Level]
+Name= L165
+LoadCamera= 165, 2, 3, 4, 5, 6, 45
+Level= DATA\L165, 165
+
+[Level]
+Name= L166
+LoadCamera= 166, 2, 3, 4, 5, 6, 46
+Level= DATA\L166, 166
+
+[Level]
+Name= L167
+LoadCamera= 167, 2, 3, 4, 5, 6, 47
+Level= DATA\L167, 167
+
+[Level]
+Name= L168
+LoadCamera= 168, 2, 3, 4, 5, 6, 48
+Level= DATA\L168, 168
+
+[Level]
+Name= L169
+LoadCamera= 169, 2, 3, 4, 5, 6, 49
+Level= DATA\L169, 169
+
+[Level]
+Name= L170
+LoadCamera= 170, 2, 3, 4, 5, 6, 50
+Level= DATA\L170, 170
+
+[Level]
+Name= L171
+LoadCamera= 171, 2, 3, 4, 5, 6, 51
+Level= DATA\L171, 171
+
+[Level]
+Name= L172
+LoadCamera= 172, 2, 3, 4, 5, 6, 52
+Level= DATA\L172, 172
+
+[Level]
+Name= L173
+LoadCamera= 173, 2, 3, 4, 5, 6, 53
+Level= DATA\L173, 173
+
+[Level]
+Name= L174
+LoadCamera= 174, 2, 3, 4, 5, 6, 54
+Level= DATA\L174, 174
+
+[Level]
+Name= L175
+LoadCamera= 175, 2, 3, 4, 5, 6, 55
+Level= DATA\L175, 175
+
+[Level]
+Name= L176
+LoadCamera= 176, 2, 3, 4, 5, 6, 56
+Level= DATA\L176, 176
+
+[Level]
+Name= L177
+LoadCamera= 177, 2, 3, 4, 5, 6, 57
+Level= DATA\L177, 177
+
+[Level]
+Name= L178
+LoadCamera= 178, 2, 3, 4, 5, 6, 58
+Level= DATA\L178, 178
+
+[Level]
+Name= L179
+LoadCamera= 179, 2, 3, 4, 5, 6, 59
+Level= DATA\L179, 179
+
+[Level]
+Name= L180
+LoadCamera= 180, 2, 3, 4, 5, 6, 0
+Level= DATA\L180, 180
+
+[Level]
+Name= L181
+LoadCamera= 181, 2, 3, 4, 5, 6, 1
+Level= DATA\L181, 181
+
+[Level]
+Name= L182
+LoadCamera= 182, 2, 3, 4, 5, 6, 2
+Level= DATA\L182, 182
+
+[Level]
+Name= L183
+LoadCamera= 183, 2, 3, 4, 5, 6, 3
+Level= DATA\L183, 183
+
+[Level]
+Name= L184
+LoadCamera= 184, 2, 3, 4, 5, 6, 4
+Level= DATA\L184, 184
+
+[Level]
+Name= L185
+LoadCamera= 185, 2, 3, 4, 5, 6, 5
+Level= DATA\L185, 185
+
+[Level]
+Name= L186
+LoadCamera= 186, 2, 3, 4, 5, 6, 6
+Level= DATA\L186, 186
+
+[Level]
+Name= L187
+LoadCamera= 187, 2, 3, 4, 5, 6, 7
+Level= DATA\L187, 187
+
+[Level]
+Name= L188
+LoadCamera= 188, 2, 3, 4, 5, 6, 8
+Level= DATA\L188, 188
+
+[Level]
+Name= L189
+LoadCamera= 189, 2, 3, 4, 5, 6, 9
+Level= DATA\L189, 189
+
+[Level]
+Name= L190
+LoadCamera= 190, 2, 3, 4, 5, 6, 10
+Level= DATA\L190, 190
+
+[Level]
+Name= L191
+LoadCamera= 191, 2, 3, 4, 5, 6, 11
+Level= DATA\L191, 191
+
+[Level]
+Name= L192
+LoadCamera= 192, 2, 3, 4, 5, 6, 12
+Level= DATA\L192, 192
+
+[Level]
+Name= L193
+LoadCamera= 193, 2, 3, 4, 5, 6, 13
+Level= DATA\L193, 193
+
+[Level]
+Name= L194
+LoadCamera= 194, 2, 3, 4, 5, 6, 14
+Level= DATA\L194, 194
+
+[Level]
+Name= L195
+LoadCamera= 195, 2, 3, 4, 5, 6, 15
+Level= DATA\L195, 195
+
+[Level]
+Name= L196
+LoadCamera= 196, 2, 3, 4, 5, 6, 16
+Level= DATA\L196, 196
+
+[Level]
+Name= L197
+LoadCamera= 197, 2, 3, 4, 5, 6, 17
+Level= DATA\L197, 197
+
+[Level]
+Name= L198
+LoadCamera= 198, 2, 3, 4, 5, 6, 18
+Level= DATA\L198, 198
+
+[Level]
+Name= L199
+LoadCamera= 199, 2, 3, 4, 5, 6, 19
+Level= DATA\L199, 199
+
+[Level]
+Name= L200
+LoadCamera= 200, 2, 3, 4, 5, 6, 20
+Level= DATA\L200, 100
+
+[Level]
+Name= L201
+LoadCamera= 201, 2, 3, 4, 5, 6, 21
+Level= DATA\L201, 101
+
+[Level]
+Name= L202
+LoadCamera= 202, 2, 3, 4, 5, 6, 22
+Level= DATA\L202, 102
+
+[Level]
+Name= L203
+LoadCamera= 203, 2, 3, 4, 5, 6, 23
+Level= DATA\L203, 103
+
+[Level]
+Name= L204
+LoadCamera= 204, 2, 3, 4, 5, 6, 24
+Level= DATA\L204, 104
+
+[Level]
+Name= L205
+LoadCamera= 205, 2, 3, 4, 5, 6, 25
+Level= DATA\L205, 105
+
+[Level]
+Name= L206
+LoadCamera= 206, 2, 3, 4, 5, 6, 26
+Level= DATA\L206, 106
+
+[Level]
+Name= L207
+LoadCamera= 207, 2, 3, 4, 5, 6, 27
+Level= DATA\L207, 107
+
+[Level]
+Name= L208
+LoadCamera= 208, 2, 3, 4, 5, 6, 28
+Level= DATA\L208, 108
+
+[Level]
+Name= L209
+LoadCamera= 209, 2, 3, 4, 5, 6, 29
+Level= DATA\L209, 109
+
+[Level]
+Name= L210
+LoadCamera= 210, 2, 3, 4, 5, 6, 30
+Level= DATA\L210, 110
+
+[Level]
+Name= L211
+LoadCamera= 211, 2, 3, 4, 5, 6, 31
+Level= DATA\L211, 111
+
+[Level]
+Name= L212
+LoadCamera= 212, 2, 3, 4, 5, 6, 32
+Level= DATA\L212, 112
+
+[Level]
+Name= L213
+LoadCamera= 213, 2, 3, 4, 5, 6, 33
+Level= DATA\L213, 113
+
+[Level]
+Name= L214
+LoadCamera= 214, 2, 3, 4, 5, 6, 34
+Level= DATA\L214, 114
+
+[Level]
+Name= L215
+LoadCamera= 215, 2, 3, 4, 5, 6, 35
+Level= DATA\L215, 115
+
+[Level]
+Name= L216
+LoadCamera= 216, 2, 3, 4, 5, 6, 36
+Level= DATA\L216, 116
+
+[Level]
+Name= L217
+LoadCamera= 217, 2, 3, 4, 5, 6, 37
+Level= DATA\L217, 117
+
+[Level]
+Name= L218
+LoadCamera= 218, 2, 3, 4, 5, 6, 38
+Level= DATA\L218, 118
+
+[Level]
+Name= L219
+LoadCamera= 219, 2, 3, 4, 5, 6, 39
+Level= DATA\L219, 119
+
+[Level]
+Name= L220
+LoadCamera= 220, 2, 3, 4, 5, 6, 40
+Level= DATA\L220, 120
+
+[Level]
+Name= L221
+LoadCamera= 221, 2, 3, 4, 5, 6, 41
+Level= DATA\L221, 121
+
+[Level]
+Name= L222
+LoadCamera= 222, 2, 3, 4, 5, 6, 42
+Level= DATA\L222, 122
+
+[Level]
+Name= L223
+LoadCamera= 223, 2, 3, 4, 5, 6, 43
+Level= DATA\L223, 123
+
+[Level]
+Name= L224
+LoadCamera= 224, 2, 3, 4, 5, 6, 44
+Level= DATA\L224, 124
+
+[Level]
+Name= L225
+LoadCamera= 225, 2, 3, 4, 5, 6, 45
+Level= DATA\L225, 125
+
+[Level]
+Name= L226
+LoadCamera= 226, 2, 3, 4, 5, 6, 46
+Level= DATA\L226, 126
+
+[Level]
+Name= L227
+LoadCamera= 227, 2, 3, 4, 5, 6, 47
+Level= DATA\L227, 127
+
+[Level]
+Name= L228
+LoadCamera= 228, 2, 3, 4, 5, 6, 48
+Level= DATA\L228, 128
+
+[Level]
+Name= L229
+LoadCamera= 229, 2, 3, 4, 5, 6, 49
+Level= DATA\L229, 129
+
+[Level]
+Name= L230
+LoadCamera= 230, 2, 3, 4, 5, 6, 50
+Level= DATA\L230, 130
+
+[Level]
+Name= L231
+LoadCamera= 231, 2, 3, 4, 5, 6, 51
+Level= DATA\L231, 131
+
+[Level]
+Name= L232
+LoadCamera= 232, 2, 3, 4, 5, 6, 52
+Level= DATA\L232, 132
+
+[Level]
+Name= L233
+LoadCamera= 233, 2, 3, 4, 5, 6, 53
+Level= DATA\L233, 133
+
+[Level]
+Name= L234
+LoadCamera= 234, 2, 3, 4, 5, 6, 54
+Level= DATA\L234, 134
+
+[Level]
+Name= L235
+LoadCamera= 235, 2, 3, 4, 5, 6, 55
+Level= DATA\L235, 135
+
+[Level]
+Name= L236
+LoadCamera= 236, 2, 3, 4, 5, 6, 56
+Level= DATA\L236, 136
+
+[Level]
+Name= L237
+LoadCamera= 237, 2, 3, 4, 5, 6, 57
+Level= DATA\L237, 137
+
+[Level]
+Name= L238
+LoadCamera= 238, 2, 3, 4, 5, 6, 58
+Level= DATA\L238, 138
+
+[Level]
+Name= L239
+LoadCamera= 239, 2, 3, 4, 5, 6, 59
+Level= DATA\L239, 139
+
+[Level]
+Name= L240
+LoadCamera= 240, 2, 3, 4, 5, 6, 0
+Level= DATA\L240, 140
+
+[Level]
+Name= L241
+LoadCamera= 241, 2, 3, 4, 5, 6, 1
+Level= DATA\L241, 141
+
+[Level]
+Name= L242
+LoadCamera= 242, 2, 3, 4, 5, 6, 2
+Level= DATA\L242, 142
+
+[Level]
+Name= L243
+LoadCamera= 243, 2, 3, 4, 5, 6, 3
+Level= DATA\L243, 143
+
+[Level]
+Name= L244
+LoadCamera= 244, 2, 3, 4, 5, 6, 4
+Level= DATA\L244, 144
+
+[Level]
+Name= L245
+LoadCamera= 245, 2, 3, 4, 5, 6, 5
+Level= DATA\L245, 145
+
+[Level]
+Name= L246
+LoadCamera= 246, 2, 3, 4, 5, 6, 6
+Level= DATA\L246, 146
+
+[Level]
+Name= L247
+LoadCamera= 247, 2, 3, 4, 5, 6, 7
+Level= DATA\L247, 147
+
+[Level]
+Name= L248
+LoadCamera= 248, 2, 3, 4, 5, 6, 8
+Level= DATA\L248, 148
+
+[Level]
+Name= L249
+LoadCamera= 249, 2, 3, 4, 5, 6, 9
+Level= DATA\L249, 149
+
+[Level]
+Name= L250
+LoadCamera= 250, 2, 3, 4, 5, 6, 10
+Level= DATA\L250, 150
+
+[Level]
+Name= L251
+LoadCamera= 251, 2, 3, 4, 5, 6, 11
+Level= DATA\L251, 151
+
+[Level]
+Name= L252
+LoadCamera= 252, 2, 3, 4, 5, 6, 12
+Level= DATA\L252, 152
+
+[Level]
+Name= L253
+LoadCamera= 253, 2, 3, 4, 5, 6, 13
+Level= DATA\L253, 153

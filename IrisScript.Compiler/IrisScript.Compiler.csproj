@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- A malformed or misplaced XML doc fails the build; a missing one does not (see .editorconfig). -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<WarningsAsErrors>$(WarningsAsErrors);CS1570;CS1571;CS1572;CS1573;CS1574;CS1587</WarningsAsErrors>
+		<!-- The namespaces stay IrisScript.*, so the assembly name IrisScript.Compiler is no namespace, and a new file or a namespace sync in an editor must not add it. -->
+		<RootNamespace>IrisScript</RootNamespace>
+		<Description>Byte-faithful C# port of the TRNG VB6 script compiler, which compiles IrisScript, for an editor or a tool to embed.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- The kernel, the models, the constants and the plugins, which the language service shares; the pipeline and the hosting stay here. -->
+		<ProjectReference Include="..\IrisScript.Core\IrisScript.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The tests compile against the internal implementation types. -->
+		<InternalsVisibleTo Include="IrisScript.Tests" />
+	</ItemGroup>
+</Project>

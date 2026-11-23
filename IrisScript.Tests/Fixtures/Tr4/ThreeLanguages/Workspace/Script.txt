@@ -1,0 +1,28 @@
+[PSXExtensions]
+Level= .PSX
+Cut= .CUT
+FMV= .FMV
+
+[PCExtensions]
+Level= .TR4
+Cut= .TR4
+FMV= .BIK
+
+[Language]
+File= 0, ENGLISH.TXT
+File= 1, FRENCH.TXT
+File= 2, GERMAN.TXT
+
+[Options]
+Title= ENABLED
+
+[Title]
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\TITLE, 104
+
+[Level]
+Name= The First Level
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Key= 1,Silver Key,0,0,0,0,0,0
+Legend= Welcome to the first level
+Level= DATA\ONE, 110

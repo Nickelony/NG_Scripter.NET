@@ -135,7 +135,7 @@ and each subsection below says what happens on both systems and why it stays.
 
 ### A Windows path on Linux
 
-- **Windows:** `NG_Scripter C:\TRLE\script\script.txt` names the file `script.txt` in the folder
+- **Windows:** `irisc C:\TRLE\script\script.txt` names the file `script.txt` in the folder
   `C:\TRLE\script`, so the engine folder is `C:\TRLE`.
 - **Linux:** the same text is one file name, because a backslash is no separator there, so the host fails with
   an error that says it names another file than `script.txt`.

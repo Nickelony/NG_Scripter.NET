@@ -13,7 +13,7 @@
 		from the Stanza checkout rather than a package, so no rule is stale.
 	-->
 	<PropertyGroup>
-		<StanzaMarkupProject>$(StanzaRepoRoot)\src\Nickelony.Stanza.Markup\Nickelony.Stanza.Markup.csproj</StanzaMarkupProject>
+		<StanzaMarkupProject>$(StanzaCheckout)\src\Nickelony.Stanza.Markup\Nickelony.Stanza.Markup.csproj</StanzaMarkupProject>
 	</PropertyGroup>
 
 	<Target Name="StanzaMarkupCheck" Condition="Exists('$(StanzaMarkupProject)')">

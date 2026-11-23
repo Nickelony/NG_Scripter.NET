@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<!-- The executable is named like luac, rustc and tsc: the compiler of the language, in lower case. -->
+		<AssemblyName>irisc</AssemblyName>
+		<Product>IrisScript Compiler</Product>
+		<Description>Console host of the IrisScript compiler, which also takes the command line of NG Center's compiler.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\IrisScript.Compiler\IrisScript.Compiler.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The tests drive the internal console types. -->
+		<InternalsVisibleTo Include="IrisScript.Tests" />
+	</ItemGroup>
+</Project>

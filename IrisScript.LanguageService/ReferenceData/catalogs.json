@@ -1,0 +1,121 @@
+{
+  "$schema": "schemas/catalogs.schema.json",
+  "catalogs": [
+    {
+      "id": "mnemonicConstants",
+      "title": "Mnemonic Constants",
+      "needsNgLayer": true,
+      "copyColumn": "macro",
+      "hasDescriptions": true,
+      "columns": [
+        { "id": "decimal", "header": "Decimal Value", "kind": "number", "priority": 1 },
+        { "id": "hex", "header": "Hexadecimal Value", "kind": "number", "priority": 2 },
+        { "id": "macro", "header": "Macro", "kind": "identity", "priority": 0 }
+      ]
+    },
+    {
+      "id": "enemyDamageValues",
+      "title": "Enemy Damage Values",
+      "needsNgLayer": true,
+      "copyColumn": "decimal",
+      "hasDescriptions": false,
+      "columns": [
+        { "id": "decimal", "header": "Decimal Value", "kind": "number", "priority": 1 },
+        { "id": "macro", "header": "Macro", "kind": "identity", "priority": 0 },
+        { "id": "argument1", "header": "Argument 1 (range)", "kind": "longText", "priority": 2 },
+        { "id": "argument2", "header": "Argument 2 (range)", "kind": "longText", "priority": 3 },
+        { "id": "argument3", "header": "Argument 3 (range)", "kind": "longText", "priority": 4 }
+      ]
+    },
+    {
+      "id": "keyboardScancodes",
+      "title": "Keyboard Scancodes",
+      "needsNgLayer": true,
+      "copyColumn": "decimal",
+      "hasDescriptions": false,
+      "columns": [
+        { "id": "decimal", "header": "Decimal Value", "kind": "number", "priority": 1 },
+        { "id": "hex", "header": "Hexadecimal Value", "kind": "number", "priority": 2 },
+        { "id": "description", "header": "Description", "kind": "identity", "priority": 0 }
+      ]
+    },
+    {
+      "id": "ocbList",
+      "title": "OCB List",
+      "needsNgLayer": false,
+      "copyColumn": "name",
+      "hasDescriptions": true,
+      "columns": [
+        { "id": "name", "header": "Name", "kind": "identity", "priority": 0 }
+      ]
+    },
+    {
+      "id": "oldCommandsList",
+      "title": "Old Commands List",
+      "needsNgLayer": false,
+      "copyColumn": "name",
+      "hasDescriptions": true,
+      "columns": [
+        { "id": "name", "header": "Name", "kind": "identity", "priority": 0 }
+      ]
+    },
+    {
+      "id": "newCommandsList",
+      "title": "New Commands List",
+      "needsNgLayer": true,
+      "copyColumn": "name",
+      "hasDescriptions": true,
+      "columns": [
+        { "id": "name", "header": "Name", "kind": "identity", "priority": 0 }
+      ]
+    },
+    {
+      "id": "soundIndices",
+      "title": "Sound (SFX) Indices",
+      "needsNgLayer": false,
+      "copyColumn": "decimal",
+      "hasDescriptions": false,
+      "columns": [
+        { "id": "decimal", "header": "Decimal Value", "kind": "number", "priority": 1 },
+        { "id": "hex", "header": "Hexadecimal Value", "kind": "number", "priority": 3 },
+        { "id": "macro", "header": "Macro", "kind": "identity", "priority": 0 },
+        { "id": "sounds", "header": "Sounds", "kind": "shortText", "priority": 2 }
+      ]
+    },
+    {
+      "id": "moveableSlotIndices",
+      "title": "Moveable Slot Indices",
+      "needsNgLayer": false,
+      "copyColumn": "macro",
+      "hasDescriptions": false,
+      "columns": [
+        { "id": "decimal", "header": "Decimal Value", "kind": "number", "priority": 1 },
+        { "id": "hex", "header": "Hexadecimal Value", "kind": "number", "priority": 2 },
+        { "id": "macro", "header": "Macro", "kind": "identity", "priority": 0 }
+      ]
+    },
+    {
+      "id": "staticObjectIndices",
+      "title": "Static Object Indices",
+      "needsNgLayer": false,
+      "copyColumn": "macro",
+      "hasDescriptions": false,
+      "columns": [
+        { "id": "decimal", "header": "Decimal Value", "kind": "number", "priority": 1 },
+        { "id": "hex", "header": "Hexadecimal Value", "kind": "number", "priority": 2 },
+        { "id": "macro", "header": "Macro", "kind": "identity", "priority": 0 }
+      ]
+    },
+    {
+      "id": "variablePlaceholders",
+      "title": "Variable Placeholders",
+      "needsNgLayer": true,
+      "copyColumn": "variable",
+      "hasDescriptions": false,
+      "columns": [
+        { "id": "variable", "header": "Variable", "kind": "identity", "priority": 0 },
+        { "id": "description", "header": "Description", "kind": "shortText", "priority": 1 }
+      ]
+    }
+  ]
+}

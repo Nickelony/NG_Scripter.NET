@@ -65,10 +65,22 @@ whether it does.
 
 A language file saved with bare line feeds compiles like the same file saved with CRLF.
 
+This decision is about the line endings of the whole file, not about the lines it holds: an empty line
+between two sections changes nothing, and the order of the sections is PD-33's business.
+
 | | `English.txt` saved with bare line feeds |
 | --- | --- |
-| Before (VB6) | The whole file is one line, so the `.dat` holds almost no strings |
+| Before (VB6) | The whole file is one line, which matches no header and is dropped, so the `.dat` holds none of its strings |
 | After (port) | Every line is its own string |
+
+VB6's `Line Input` ends a line at a carriage return only (`Module1.bas:1992`), so the one line it reads
+matches no section header and is dropped above the first one (`Module1.bas:2049`). A file that mixes the
+two endings loses the same way: each bare-fed line merges into the one after it. The port splits at every
+CRLF, LF and CR.
+
+An empty line must hold no character at all to earn no string: a line of spaces or tabs is a string of its
+own, so `A`, an empty line, `B` under `[Strings]` holds two strings, and with a line of spaces between them,
+three. The port matches VB6 here (PD-39, `Module1.bas:2012`), and PD-59 only warns about the line of spaces.
 
 ## PD-48: the spaces around a classic string
 

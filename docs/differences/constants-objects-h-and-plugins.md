@@ -11,7 +11,7 @@ point at, instead of from data built into the program.
 | | Source of the NG definitions and constants |
 | --- | --- |
 | Before (VB6) | A resource inside `NG_Center.exe`, read with `LoadResData(101, "CUSTOM")` (`Module1.bas:2497`); new definitions need a new NG Center build |
-| After (port) | `TRNGCompilerOptions.ConstantsFilePath`, which `TRNGCompilerOptions.CreateDefaults` sets to the copy next to the application (`AppContext.BaseDirectory`) |
+| After (port) | `IrisScriptCompilerOptions.ConstantsFilePath`, which `IrisScriptCompilerOptions.CreateDefaults` sets to the copy next to the application (`AppContext.BaseDirectory`) |
 
 A missing or unreadable file, or one without command definitions, is fatal.
 One file feeds both the definitions and the constants, so they cannot disagree.

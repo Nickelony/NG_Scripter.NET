@@ -19,6 +19,7 @@ a reviewer checks each rule marked *review* and cites a file and line.
 | **P3** The port matches VB6 where the engine reads the bytes, or where scripts and language files written against VB6 compile and read as written. | review |
 | **P4** The port rejects input VB6 accepts when it is malformed, contradictory or reads wrong, with an error that names the fix. | review |
 | **P5** The port keeps a better result only where VB6's is an oversight that no working script depends on, and accepts a form VB6 rejects only where it reads right. | review |
+| **P6** For every input that the DOS `script.exe` compiled successfully and that TRNG reads the same way, the TR4 dialect produces the identical bytes, and a difference of reading is listed on [the TR4 page](docs/TR4-DIALECT.md#moving-from-scriptexe). | the `Tr4Parity` tests of [the testing guide](docs/TESTING.md) |
 
 ## Architecture
 
@@ -31,7 +32,9 @@ a reviewer checks each rule marked *review* and cites a file and line.
 | **A5** A leaf parser or encoder takes the per-run `DiagnosticSink` for its errors, warnings and hints, and the per-run `CompilerLog` only when it writes verbose text, as `LanguageParser` and `LanguageDatEncoder` do; `NgArgumentParser` and `NgCommandEncoder` take the sink alone. | review |
 | **A6** Encoders compose bytes in memory and touch no file, so the analysis composes every output and reports every error a compile reports. | review |
 | **A7** `OutputPublisher` is the only writer: it encrypts the images in memory through `ImageEncryptor`, and through `OutputStaging` it stages the files and moves them over the old ones. | review |
-| **A8** The library never writes to the console. A host shows the log by subscribing to `TRNGCompiler.LogEntryProduced`, as the console host does. | review |
+| **A8** The library never writes to the console. A host shows the log by subscribing to `IrisScriptCompiler.LogEntryProduced`, as the console host does. | review |
+| **A9** A rule that tells how a line of a script, an include or a language file reads has one home in `Kernel/Syntax`. Such a rule says where a line ends, where its comment starts, which words are directives and headers, how a command splits into its name and arguments, and how an include name reads and opens. The compiler keeps its control flow, quirks and diagnostics on top of the kernel. The language service keeps its tree on top of it. Neither writes the rule again. | `SyntaxKernelGuardTests` |
+| **A10** The constants file, `Objects.h`, the plugin scripts and the NG command definitions are read once, by the environment loader of the `Project` layer, which the compiler and the language service both use. | `SyntaxKernelGuardTests` |
 
 ## Bytes
 
@@ -46,7 +49,7 @@ a reviewer checks each rule marked *review* and cites a file and line.
 | Rule | Kept by |
 | --- | --- |
 | **N1** Types, members, the accessibility-gated field prefixes, locals and parameters follow the naming rules of `.editorconfig`. A thread-static field keeps the static `s_` prefix, without an extra `t_` segment. | IDE1006 |
-| **N2** An identifier spells an acronym as a word (`Id`, `Json`, `Uri`, `Ng`), and prose writes it uppercase. A brand keeps its own casing, and so do `TRNG` as the product name (`TRNGCompiler`) and `NGCenter` where an identifier names the NG Center program. | review |
+| **N2** An identifier spells an acronym as a word (`Id`, `Json`, `Uri`, `Ng`), and prose writes it uppercase. A brand keeps its own casing, and so do `IrisScript` as the product name (`IrisScriptCompiler`), `TRNG` as the name of its dialect and `NGCenter` where an identifier names the NG Center program. | review |
 | **N3** A member does not repeat the containing type's whole name, as `ParsedScript.ParsedScriptSections` would. A word the two share is allowed, as in `NgCommand.CommandName`. | review |
 | **N4** A `Try...` member returns `bool`, and its value, when it has one, through `out`. A bare `bool` is allowed, as `Dictionary.TryAdd` does. A member that returns nothing takes no `Try` prefix. A step that reports its own diagnostics and returns a result object returns `null` after an error and takes no `Try` prefix either, as `ScriptParser.Parse` and `LanguageParser.Parse` do. | review |
 | **N5** An event is `EventHandler` when it carries no payload and `EventHandler<TEventArgs>` otherwise, with `TEventArgs` named `{EventName}EventArgs`, and never an `Action`. | review |
@@ -64,7 +67,7 @@ a reviewer checks each rule marked *review* and cites a file and line.
 | **K5** A file holds one top-level type where it can, and unrelated types never share a file. | review |
 | **K6** A public member ships with a consumer, either an in-repo caller or a named external adopter, plus a test. | review |
 | **K7** The null-forgiving operator `!` marks only an invariant that is proven but out of the compiler's reach. Flow analysis, an explicit check or a nullability attribute comes first, because `!` hides a real null until far from its cause. | review, `NullForgivingGuardTests` for a `!` after `Assert.IsNotNull` |
-| **K8** An options bag is a `sealed record` with an init-only property per member. Each property validates itself, unless the values are checked against the file system or each other, as the paths of `TRNGCompilerOptions` are: then a `Validate()` reports every finding at once. The bag offers a factory such as `CreateDefaults` for its defaults, and a consumer takes them rather than re-deriving them. | review |
+| **K8** An options bag is a `sealed record` with an init-only property per member. Each property validates itself, unless the values are checked against the file system or each other, as the paths of `IrisScriptCompilerOptions` are: then a `Validate()` reports every finding at once. The bag offers one factory, `CreateDefaults`, which takes the dialect, for the defaults of every dialect, and a consumer takes them rather than re-deriving them. | review |
 
 ## Diagnostics
 
@@ -84,7 +87,7 @@ a reviewer checks each rule marked *review* and cites a file and line.
 | **T1** A test pins behavior a user or a caller sees, and fails when that behavior breaks. A new guard or contract test has been seen failing. | review |
 | **T2** A test carries exactly one category of the test layers table of [the testing guide](docs/TESTING.md). | `TestCategoryTests` |
 | **T3** A test never searches the log text, because a search pins neither the line nor the severity. | `LogAssertionGuardTests` |
-| **T4** A byte-comparison test pins `TRNGCompilerOptions.DeterministicSeed`, because of the NG security-block padding that [PD-07](docs/PARITY-DECISIONS.md) records. Only a test that leaves the security block out of the comparison, as the unseeded golden test does, runs unseeded. | review |
+| **T4** A byte-comparison test pins `IrisScriptCompilerOptions.DeterministicSeed`, because of the NG security-block padding that [PD-07](docs/PARITY-DECISIONS.md) records. Only a test that leaves the security block out of the comparison, as the unseeded golden test does, runs unseeded, and so does a classic dialect, which has no security block. | review |
 | **T5** A test of file-system fault handling makes a move fail by putting a folder where an output goes, or hands the `OutputStaging` constructor a move or a delete that throws. It makes staging fail by turning the engine folder into a file once the analysis ends. It cannot block the staged temp file instead, because that file takes a name unique to the compile. | review |
 | **T6** A test that holds the existing output open without delete sharing to fail its move runs on Windows alone, because Linux moves a file whatever holds it open. | review |
 | **T7** A test needs no XML doc, its name states what it checks, and a test class or file is named for what it tests. | review |

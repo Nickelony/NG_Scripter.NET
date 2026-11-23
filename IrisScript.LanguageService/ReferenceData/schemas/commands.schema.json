@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "commands.schema.json",
+  "title": "IrisScript sections and commands",
+  "description": "The base of the documentation: the sections, the commands of TR4 with their syntax and description, and the help topics that are no command. A dialect adds to it, or changes it, with an overlay. The NG signatures stay in scripter_constants.txt.",
+  "type": "object",
+  "required": ["sections", "commands", "topics"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Za-z]+$" },
+          "file": { "enum": ["script", "language"] },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "syntaxes"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^#?[A-Za-z][A-Za-z0-9_]*$" },
+          "kind": { "enum": ["classic", "ng", "directive"] },
+          "syntaxes": { "type": "array", "items": { "$ref": "#/$defs/syntax" } },
+          "description": { "type": "string", "minLength": 1 },
+          "subcommands": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+                "text": { "type": "string", "minLength": 1 },
+                "parameters": { "$ref": "#/$defs/parameters" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["classic", "ng", "directive"] },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "syntax": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "section": { "type": "string", "pattern": "^[A-Za-z]+$" },
+        "text": { "type": "string", "minLength": 1 },
+        "parameters": { "$ref": "#/$defs/parameters" }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "flagPrefix": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*_$" },
+          "array": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

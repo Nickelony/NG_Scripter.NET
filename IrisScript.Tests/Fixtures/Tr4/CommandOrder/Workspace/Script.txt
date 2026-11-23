@@ -1,0 +1,12 @@
+[Language]
+File= 0, ENGLISH.TXT
+
+[Level]
+Name= Order
+Cut= 3
+Pickup= 1,Pick One,0,0,0,0,0,0
+FMV= 1, 0
+FMV= 2, 1
+Key= 2,Key Two,0,0,0,0,0,0
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\ORDER, 110

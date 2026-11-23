@@ -1,0 +1,89 @@
+[PSXExtensions]
+Level= .PSX
+Cut= .CUT
+FMV= .FMV
+
+[PCExtensions]
+Level= .TR4
+Cut= .TR4
+FMV= .BIK
+
+[Language]
+File= 0, ENGLISH.TXT
+
+[Options]
+Title= ENABLED
+
+[Title]
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\TITLE, 104
+
+[Level]
+Name= The First Level
+LoadCamera= +3, 0, 0, 0, 0, 0, 0
+Level= DATA\L0, 110
+
+[Level]
+Name= The First Level
+LoadCamera= 007, 0, 0, 0, 0, 0, 0
+Level= DATA\L1, 110
+
+[Level]
+Name= The First Level
+LoadCamera= $1F, 0, 0, 0, 0, 0, 0
+Level= DATA\L2, 110
+
+[Level]
+Name= The First Level
+LoadCamera= $1f, 0, 0, 0, 0, 0, 0
+Level= DATA\L3, 110
+
+[Level]
+Name= The First Level
+LoadCamera= $00000010, 0, 0, 0, 0, 0, 0
+Level= DATA\L4, 110
+
+[Level]
+Name= The First Level
+LoadCamera= $FFFFFFFF, 0, 0, 0, 0, 0, 0
+Level= DATA\L5, 110
+
+[Level]
+Name= The First Level
+LoadCamera= -2147483647, 0, 0, 0, 0, 0, 0
+Level= DATA\L6, 110
+
+[Level]
+Name= The First Level
+LoadCamera= 2147483647, 0, 0, 0, 0, 0, 0
+Level= DATA\L7, 110
+
+[Level]
+Name= The First Level
+LoadCamera=   7  , 0, 0, 0, 0, 0, 0
+Level= DATA\L8, 110
+
+[Level]
+Name= The First Level
+LoadCamera= 0, 0, 0, 0, 0, 0, 0
+Level= DATA\L9, 110
+
+[Level]
+Name= The First Level
+LoadCamera= -0, 0, 0, 0, 0, 0, 0
+Level= DATA\L10, 110
+
+[Level]
+Name= The First Level
+LoadCamera= $0, 0, 0, 0, 0, 0, 0
+Level= DATA\L11, 110
+
+[Level]
+Name= The First Level
+LoadCamera= $7FFFFFFF, 0, 0, 0, 0, 0, 0
+Level= DATA\L12, 110
+
+[Level]
+Name= The First Level
+LoadCamera= $80000002, 0, 0, 0, 0, 0, 0
+Level= DATA\L13, 110

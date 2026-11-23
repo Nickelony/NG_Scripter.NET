@@ -1,0 +1,95 @@
+;--------------------------------------
+; Platform Definitions
+;--------------------------------------
+
+[PSXExtensions]
+Level= .PSX
+Cut= .CUT
+FMV= .FMV
+
+[PCExtensions]
+Level= .TR4
+Cut= .TR4
+FMV= .BIK
+
+;--------------------------------------
+; Language Filenames
+;--------------------------------------
+
+[Language]
+File= 0, ENGLISH.TXT
+
+;--------------------------------------
+; Options
+;--------------------------------------
+
+[Options]
+Title= ENABLED
+PlayAnyLevel= DISABLED
+LoadSave= ENABLED
+FlyCheat= DISABLED
+InputTimeOut= 18000
+
+;--------------------------------------
+; Title
+;--------------------------------------
+
+[Title]
+LoadCamera= 84246, -533, 78233, 81622, -1514, 78208, 40
+Level= DATA\TITLE, 104
+
+;--------------------------------------
+; Levels
+;--------------------------------------
+
+[Level]
+Name= Tomb of Seth
+Legend= Burial Chambers
+LoadCamera= 76406, -3880, 40584, 75794, -3220, 40328, 23
+Horizon= ENABLED
+Layer1= 160, 150, 192, 7
+Key= 1,Crowbar,$0000,$0180,$0000,$0000,$0000,$0002
+Puzzle= 1,Sun Disk,$0000,$0180,$0000,$0000,$0000,$0002
+Pickup= 1,Shovel,$FFF6,$0200,$4000,$0000,$0000,$0008
+Examine= 1,Binoculars,0,0,0,0,0,0
+Level= DATA\TOMBS1, 105
+
+[Level]
+Name= Burial Chambers
+LoadCamera= 10240, -2048, 20480, 11264, -2048, 21504, 3
+Horizon= ENABLED
+Layer1= 128, 128, 128, 4
+Layer2= 64, 64, 96, -4
+Lightning= ENABLED
+Fog= 210, 176, 99
+Key= 2,Armoury Key,$0000,$0180,$0000,$0000,$0000,$0002
+Puzzle= 2,Golden Star,$0000,$0180,$0000,$0000,$0000,$0002
+Level= DATA\TOMBS2, 106
+
+[Level]
+Name= Valley of the Kings
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+YoungLara= ENABLED
+Horizon= ENABLED
+StarField= ENABLED
+Timer= ENABLED
+Mirror= 12, $3400
+AnimatingMIP= 13, 5
+PuzzleCombo= 1,1,Sun Goddess,$0000,$0180,$0000,$0000,$0000,$0002
+PuzzleCombo= 1,2,Sun Disk,$0000,$0180,$0000,$0000,$0000,$0002
+Level= DATA\KARNAK, 107
+
+[Level]
+Name= Temple of Karnak
+FMV= 4, 1
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Train= ENABLED
+Pulse= ENABLED
+ColAddHorizon= ENABLED
+RemoveAmulet= ENABLED
+ResetHUB= 2
+Cut= 7
+ResidentCut= 2, 15
+UVRotate= 3
+LensFlare= 1024, -2048, 4096, 255, 128, 0
+Level= DATA\KARNAK2, 108

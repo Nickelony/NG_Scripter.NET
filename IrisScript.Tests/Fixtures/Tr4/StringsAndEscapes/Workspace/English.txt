@@ -1,0 +1,41 @@
+;--------------------------------------
+; Plain strings
+;--------------------------------------
+[Strings]
+Plain Level
+Legend With \x14 Escape
+Second string
+; a comment between strings
+
+Third string after an empty one
+Tab\there and newline\nthere
+Percent %s and %d
+Quotes "double" and 'single'
+LABEL:Labelled text
+LABEL2:Another labelled text
+Mid;comment cut here
+Trailing spaces kept
+UPPER lower MiXeD
+\x14 \x15 \x16 \x17 control characters
+\x41\x42\x43 hex letters
+\xe9\xe8\xea accents by hex
+Café Naïve Übung señor ß € œ
+Smart quotes “ ” and a dash —
+A very long string that goes on and on and on to see whether the compiler keeps every character of a long line, with commas, and more words, and more, and more, and still more words until it is well over a hundred characters long, maybe two hundred.
+
+[PSXStrings]
+PSX one
+PSX two
+PSXLABEL:PSX labelled
+
+PSX after empty
+\x14 Select
+
+[PCStrings]
+PC one
+PC two
+PCLABEL:PC labelled
+
+PC after empty
+
+THE LAST STRING ENTRY

@@ -1,0 +1,14 @@
+[Strings]
+Titel
+Das Erste Level
+Silberschlüssel
+Willkommen im ersten Level
+Beenden
+
+[PSXStrings]
+PSX Ja
+PSX Nein
+
+[PCStrings]
+Einstellungen
+Spiel verlassen Üßäö

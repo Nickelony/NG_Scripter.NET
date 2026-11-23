@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ocbs.schema.json",
+  "title": "OCB settings",
+  "description": "The objects whose OCB setting the description explains, in the order the Script Catalog lists them.",
+  "type": "object",
+  "required": ["ocbs"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "ocbs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -35,19 +35,19 @@ jobs:
           cache-dependency-path: '**/*.csproj'
 
       - name: Build
-        run: dotnet build TRNGScriptCompiler.slnx -c Release
+        run: dotnet build IrisScript.slnx -c Release
 
       - name: Test
-        run: dotnet test TRNGScriptCompiler.slnx -c Release --no-build
+        run: dotnet test IrisScript.slnx -c Release --no-build
 
       # The release ships the net8.0 host, because the readme asks for the .NET 8 runtime.
       - name: Publish and package
         shell: pwsh
         run: |
-          $version = (dotnet msbuild TRNGScriptCompiler/TRNGScriptCompiler.csproj -getProperty:Version).Trim()
-          $name = "NG_Scripter-$version-${{ matrix.rid }}"
+          $version = (dotnet msbuild IrisScript.Compiler/IrisScript.Compiler.csproj -getProperty:Version).Trim()
+          $name = "irisc-$version-${{ matrix.rid }}"
 
-          dotnet publish TRNGScriptCompiler.Cli -c Release -f net8.0 -r ${{ matrix.rid }} --self-contained false -o "dist/$name"
+          dotnet publish IrisScript.Cli -c Release -f net8.0 -r ${{ matrix.rid }} --self-contained false -o "dist/$name"
 
           if ($IsWindows) {
             Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
@@ -93,5 +93,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" zips/*.zip \
             --verify-tag \
-            --title "NG_Scripter ${GITHUB_REF_NAME#v}" \
-            --notes "A framework-dependent build for .NET 8: install the .NET 8 runtime before you run the host. The zip holds the console host, its library and scripter_constants.txt, and README.md describes the engine folder it compiles."
+            --title "IrisScript ${GITHUB_REF_NAME#v}" \
+            --notes "A framework-dependent build for .NET 8: install the .NET 8 runtime before you run the host. The zip holds the console host irisc, its libraries and scripter_constants.txt, and README.md describes the engine folder it compiles."

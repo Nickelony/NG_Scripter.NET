@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalogs.schema.json",
+  "title": "Script Catalog categories",
+  "description": "The categories of the Script Catalog in their order, each with its columns and whether it needs the NG layer, which a dialect without it does not show.",
+  "type": "object",
+  "required": ["catalogs"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "catalogs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "needsNgLayer", "copyColumn", "hasDescriptions", "columns"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "needsNgLayer": { "type": "boolean" },
+          "copyColumn": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "hasDescriptions": { "type": "boolean" },
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "header", "kind", "priority"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                "header": { "type": "string", "minLength": 1 },
+                "kind": { "enum": ["identity", "number", "shortText", "longText"] },
+                "priority": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

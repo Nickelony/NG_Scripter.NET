@@ -1,0 +1,84 @@
+{
+  "$schema": "schemas/commands-overlay.schema.json",
+  "removed": ["LoadCamera", "Train"],
+  "commands": [
+    {
+      "name": "Cut",
+      "syntaxes": [
+        {
+          "section": "Level",
+          "text": "Cut= {CUTSCENE_NUMBER (0-44)}",
+          "parameters": [
+            { "label": "{CUTSCENE_NUMBER (0-44)}" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GiveItem",
+      "kind": "classic",
+      "syntaxes": [
+        {
+          "section": "Level",
+          "text": "GiveItem= {INVENTORY_NUMBER}",
+          "parameters": [
+            { "label": "{INVENTORY_NUMBER}" }
+          ]
+        }
+      ],
+      "description": "Syntax: GiveItem= InventoryNumber\n\nTo use in [Level] section\n\nGives Lara the inventory item when the level starts. The argument is the number of the item in the inventory table of the game, a value from 0 to 99, and a level holds at most 16 of these lines. Only the TR5 dialect has this command."
+    },
+    {
+      "name": "Key",
+      "syntaxes": [
+        {
+          "section": "Level",
+          "text": "Key= {1-8}, {NAME}, {HEIGHT}, {SIZE}, {X_ORIENT}, {Y_ORIENT}, {Z_ORIENT}, {BIT_MASK}",
+          "parameters": [
+            { "at": 0, "label": "{1-8}" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Office",
+      "kind": "classic",
+      "syntaxes": [
+        {
+          "section": "Level",
+          "text": "Office= ENABLED / DISABLED",
+          "parameters": [
+            { "label": "ENABLED / DISABLED" }
+          ]
+        }
+      ],
+      "description": "Syntax: Office= ENABLED/DISABLED\n\nTo use in [Level] section\n\nEnables / disable the office effect of a TR5 level. It sets the same flag that Train= sets in TR4, which TR5 also takes under the name Train=."
+    },
+    {
+      "name": "Puzzle",
+      "syntaxes": [
+        {
+          "section": "Level",
+          "text": "Puzzle= {1-8}, {NAME}, {HEIGHT}, {SIZE}, {X_ORIENT}, {Y_ORIENT}, {Z_ORIENT}, {BIT_MASK}",
+          "parameters": [
+            { "at": 0, "label": "{1-8}" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TakeItem",
+      "kind": "classic",
+      "syntaxes": [
+        {
+          "section": "Level",
+          "text": "TakeItem= {INVENTORY_NUMBER}",
+          "parameters": [
+            { "label": "{INVENTORY_NUMBER}" }
+          ]
+        }
+      ],
+      "description": "Syntax: TakeItem= InventoryNumber\n\nTo use in [Level] section\n\nTakes the inventory item from Lara when the level starts. The argument is the number of the item in the inventory table of the game, a value from 0 to 99, and a level holds at most 16 of these lines. Only the TR5 dialect has this command."
+    }
+  ]
+}

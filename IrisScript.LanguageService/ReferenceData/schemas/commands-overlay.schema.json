@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "commands-overlay.schema.json",
+  "title": "IrisScript sections and commands of one dialect, over the base",
+  "description": "What a dialect adds to commands.json or says differently: the base commands it lacks, the sections, commands and topics it adds, and the fields of a base entry that it changes. A command that names a base command changes the fields it states and leaves the others to the base entry: a syntax replaces the base syntax of its section alone, a subcommand the base subcommand of its name alone, and a parameter that carries `at` the base parameter at that index alone. The base entries are those of TR4, so TR4 has no overlay.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "removed": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^#?[A-Za-z][A-Za-z0-9_]*$" }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Za-z]+$" },
+          "file": { "enum": ["script", "language"] },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^#?[A-Za-z][A-Za-z0-9_]*$" },
+          "kind": { "enum": ["classic", "ng", "directive"] },
+          "syntaxes": { "type": "array", "items": { "$ref": "#/$defs/syntax" } },
+          "description": { "type": "string", "minLength": 1 },
+          "subcommands": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+                "text": { "type": "string", "minLength": 1 },
+                "parameters": { "$ref": "#/$defs/parameters" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["classic", "ng", "directive"] },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "syntax": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "section": { "type": "string", "pattern": "^[A-Za-z]+$" },
+        "text": { "type": "string", "minLength": 1 },
+        "parameters": { "$ref": "#/$defs/overlayParameters" }
+      }
+    },
+    "overlayParameters": {
+      "description": "The parameters of a syntax that changes a base syntax. A parameter with `at` replaces the base parameter at that index and leaves the others to the base, and a list without `at` replaces the base list. A list takes one kind.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "additionalProperties": false,
+        "properties": {
+          "at": { "type": "integer", "minimum": 0 },
+          "label": { "type": "string", "minLength": 1 },
+          "flagPrefix": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*_$" },
+          "array": { "type": "boolean" }
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "flagPrefix": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*_$" },
+          "array": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+
+SCRIPT v0.10a
+
+Converting SCRIPT.TXT
+
+SCRIPT.DAT
+
+WARNING : Could not find ''
+WARNING : Could not find ''
+WARNING : Could not find ''
+WARNING : Could not find ''
+WARNING : Could not find ''
+

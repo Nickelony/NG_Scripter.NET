@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "default-slots.schema.json",
+  "title": "Default moveable and static slots",
+  "description": "The slot and static names of the stock Objects.h, as the compiler reads them, which a project without its own Objects.h falls back to. The sentinels NUMBER_OBJECTS and NUMBER_STATIC_OBJECTS stay, as the compiler lists them. The source is IrisScript.Tests/Fixtures/Stock/Objects.h, which a test compares the dataset with.",
+  "type": "object",
+  "required": ["moveables", "statics"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "moveables": { "$ref": "#/$defs/slots" },
+    "statics": { "$ref": "#/$defs/slots" }
+  },
+  "$defs": {
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" }
+        }
+      }
+    }
+  }
+}

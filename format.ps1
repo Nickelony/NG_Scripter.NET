@@ -36,6 +36,11 @@ if ([string]::IsNullOrWhiteSpace($stanzaRoot)) {
 	$stanzaRoot = Join-Path $PSScriptRoot '..\Stanza'
 }
 
+# A relative path is taken from the repository root, as the build takes it, whatever folder the shell is in.
+if (-not [System.IO.Path]::IsPathRooted($stanzaRoot)) {
+	$stanzaRoot = Join-Path $PSScriptRoot $stanzaRoot
+}
+
 $format = Join-Path $stanzaRoot 'src/Nickelony.Stanza.Format/Nickelony.Stanza.Format.csproj'
 $markup = Join-Path $stanzaRoot 'src/Nickelony.Stanza.Markup/Nickelony.Stanza.Markup.csproj'
 

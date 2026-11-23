@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- A malformed or misplaced XML doc fails the build; a missing one does not (see .editorconfig). -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<WarningsAsErrors>$(WarningsAsErrors);CS1570;CS1571;CS1572;CS1573;CS1574;CS1587</WarningsAsErrors>
+		<!-- The namespaces stay IrisScript.*, so a new file or a namespace sync in an editor must not add the project name. -->
+		<RootNamespace>IrisScript</RootNamespace>
+		<Description>The reusable layers of the IrisScript compiler: the kernel, the models, the plugins, the constants, and the language, script and NG layers with their .dat encoders, which the compiler and the language service share.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Update="scripter_constants.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The compiler runs the machinery of these layers, and the tests compile against it. -->
+		<InternalsVisibleTo Include="IrisScript.Compiler" />
+		<InternalsVisibleTo Include="IrisScript.Tests" />
+		<!-- The language service reads the tables that LanguageServiceArchitectureTests lists, and never runs the compile machinery. -->
+		<InternalsVisibleTo Include="IrisScript.LanguageService" />
+	</ItemGroup>
+</Project>

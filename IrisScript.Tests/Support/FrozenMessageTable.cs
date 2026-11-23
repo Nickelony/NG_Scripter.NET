@@ -1,0 +1,246 @@
+using System.Text.RegularExpressions;
+
+namespace IrisScript.Tests.Support;
+
+/// <summary>
+/// The message table of the language service as it stood at e7443fc, kept as a test-only oracle that ties each message of
+/// the frozen codes to its code.
+/// </summary>
+/// <remarks>
+/// This table is frozen and is never updated: a new message needs no row, because a message that no row matches is skipped,
+/// and a diagnostic whose code is not one of the 196 codes of e7443fc is skipped even when a broad row matches its message.
+/// It is the source of truth for those 196 codes, so a call site that carries another frozen code for the message of a row
+/// fails the suite. Each pattern equals a message with each hole written <c>(.*?)</c>, and the longest fixed text wins.
+/// </remarks>
+internal static class FrozenMessageTable
+{
+	private static readonly (string Code, Regex Pattern, int FixedLength)[] s_rows =
+	[
+		.. Rows
+			.Select(row => (row.Code, Pattern: new Regex(row.Pattern, RegexOptions.CultureInvariant | RegexOptions.Singleline), FixedLength: Regex.Replace(row.Pattern, @"\(\.\*\?\)|\(\?:[^)]*\)|\\", string.Empty).Length))
+			.OrderByDescending(row => row.FixedLength)
+			.ThenBy(row => row.Code, StringComparer.Ordinal),
+	];
+
+	private static readonly HashSet<string> s_frozenCodes = [.. Rows.Select(row => row.Code)];
+
+	/// <summary>Finds the frozen code of a message, or <see langword="null"/> when no row names it.</summary>
+	internal static string? Find(string message) => Array.Find(s_rows, row => row.Pattern.IsMatch(message)).Code;
+
+	/// <summary>Lists the diagnostics whose code differs from the frozen code of their message.</summary>
+	/// <remarks>
+	/// A code that is not a frozen one, such as a <c>IRIS8xxx</c> code of the service or a newer code, is skipped, and so is a message
+	/// that no row names.
+	/// </remarks>
+	internal static IEnumerable<string> Mismatches(IEnumerable<CompilerDiagnostic> diagnostics)
+	{
+		foreach (CompilerDiagnostic diagnostic in diagnostics)
+		{
+			if (!s_frozenCodes.Contains(diagnostic.Code))
+				continue;
+
+			if (Find(diagnostic.Message) is { } frozen && frozen != diagnostic.Code)
+				yield return $"{diagnostic.Code} should be {frozen}: {diagnostic.Message}";
+		}
+	}
+
+	private static IEnumerable<(string Code, string Pattern)> Rows =>
+	[
+		("IRIS1001", @"^Script\ folder\ was\ guessed\ because\ neither\ 'script'\ candidate\ exists:\ (.*?)$"),
+		("IRIS1002", @"^Default\ constants\ file\ does\ not\ exist\ next\ to\ the\ application:\ (.*?)$"),
+		("IRIS1003", @"^(?:Engine folder|Script folder|Plugin folder|Constants file)\ path\ is\ not\ set$"),
+		("IRIS1004", @"^(?:Engine folder|Script folder|Plugin folder|Constants file)\ is\ (.*?),\ not\ (.*?):\ (.*?)$"),
+		("IRIS1005", @"^(?:Engine folder|Script folder|Plugin folder|Constants file)\ was\ not\ found:\ (.*?)$"),
+		("IRIS1006", @"^Cannot\ read\ the\ constants\ file:\ (.*?)$"),
+		("IRIS1007", @"^No\ NG\ command\ definitions\ were\ found\ in:\ (.*?)$"),
+		("IRIS1008", @"^Cannot\ find\ Script\.txt\ in:\ (.*?)$"),
+		("IRIS2001", @"^The\ plugin\ constant\ (.*?)\ is\ (.*?),\ but\ the\ TRNG\ constant\ (.*?)\ is\ (.*?),\ which\ a\ script\ that\ names\ it\ gets;\ rename\ the\ constant\ in\ the\ plugin\ script\ to\ use\ the\ plugin's\ value$"),
+		("IRIS2002", @"^The\ constants\ line\ '(.*?)'\ is\ skipped,\ because\ a\ constant\ takes\ one\ ':'\ between\ its\ name\ and\ its\ value;\ write\ NAME:VALUE$"),
+		("IRIS2003", @"^The\ constant\ name\ '(.*?)'\ is\ skipped,\ because\ a\ name\ starts\ with\ a\ letter\ or\ _\ and\ holds\ no\ space$"),
+		("IRIS2004", @"^The\ value\ of\ the\ constant\ (.*?)\ is\ invalid:\ (.*?)$"),
+		("IRIS2005", @"^The\ constant\ (.*?)\ repeats\ line\ (.*?),\ whose\ value\ is\ used;\ remove\ one\ of\ the\ two\ lines$"),
+		("IRIS2006", @"^Objects\.h\ was\ not\ found:\ (.*?)$"),
+		("IRIS2007", @"^Objects\.h\ cannot\ be\ read,\ so\ its\ slot\ and\ static\ names\ are\ unknown:\ (.*?)$"),
+		("IRIS2008", @"^Could\ not\ find\ enum\ (.*?)\ in\ Objects\.h$"),
+		("IRIS2009", @"^Objects\.h\ item\ (.*?)\ in\ enum\ (.*?)\ assigns\ a\ value,\ so\ (.*?)\ does\ not\ resolve,\ as\ in\ VB6;\ remove\ the\ assignment\ to\ use\ the\ name$"),
+		("IRIS2010", @"^Objects\.h\ lists\ (.*?)\ twice\ in\ enum\ (.*?);\ it\ resolves\ to\ its\ first\ position,\ (.*?)$"),
+		("IRIS2011", @"^'(.*?)'\ has\ a\ (.*?)\ byte-order\ mark;\ the\ file\ will\ be\ decoded\ as\ (.*?)$"),
+		("IRIS2012", @"^'(.*?)'\ looks\ like\ UTF-8\ without\ a\ byte-order\ mark,\ so\ it\ is\ read\ as\ Windows-1252\ and\ each\ character\ outside\ ASCII\ becomes\ several\ wrong\ ones;\ save\ the\ file\ as\ ANSI\ \(Windows-1252\),\ or\ as\ UTF-8\ with\ a\ byte-order\ mark$"),
+		("IRIS2013", @"^The\ definition\ of\ (.*?)\ repeats\ line\ (.*?),\ and\ a\ command\ takes\ one\ definition;\ remove\ one\ of\ the\ two\ lines$"),
+		("IRIS2014", @"^The\ definition\ of\ (.*?)\ has\ an\ empty\ argument\ type;\ remove\ the\ extra\ ':'$"),
+		("IRIS2015", @"^The\ definition\ of\ (.*?)\ has\ the\ unknown\ argument\ type\ '(.*?)';\ write\ Slot,\ String,\ Word,\ Integer,\ Long,\ Bool,\ Import,\ Array,\ ArrayByte,\ ArrayNybble\ or\ ArrayLong$"),
+		("IRIS2016", @"^The\ definition\ '(.*?)'\ does\ not\ have\ the\ form\ CODE\#LIMIT\#Name=:Type:\.\.\.\#ENABLED\#DISABLED,\ with\ the\ last\ two\ fields\ optional$"),
+		("IRIS2017", @"^The\ definition\ '(.*?)'\ names\ no\ command;\ write\ the\ name\ with\ its\ '=',\ such\ as\ Snow=$"),
+		("IRIS2018", @"^The\ definition\ of\ (.*?)\ gives\ a\ Bool\ with\ other\ arguments,\ but\ a\ Bool\ command\ takes\ one\ argument$"),
+		("IRIS2019", @"^The\ definition\ of\ (.*?)\ gives\ 0\ for\ both\ values\ of\ its\ Bool,\ so\ the\ flag\ sets\ nothing;\ write\ the\ flag\ after\ the\ next\ '\#'$"),
+		("IRIS2020", @"^The\ code\ (.*?)\ of\ the\ definition\ of\ (.*?)\ lies\ outside\ 0\ to\ (.*?),\ the\ values\ the\ high\ byte\ of\ a\ command\ word\ holds;\ write\ a\ code\ in\ that\ range$"),
+		("IRIS2021", @"^The\ limit\ (.*?)\ of\ the\ definition\ of\ (.*?)\ is\ below\ -1;\ write\ -1\ for\ no\ limit,\ or\ the\ most\ times\ a\ section\ holds\ the\ command$"),
+		("IRIS2022", @"^The\ definition\ of\ (.*?)\ gives\ (.*?)\ array\ types,\ but\ a\ command\ takes\ one\ array;\ keep\ one$"),
+		("IRIS2023", @"^The\ definition\ of\ (.*?)\ gives\ an\ array\ type\ before\ its\ last\ argument\ type,\ but\ an\ array\ takes\ the\ remaining\ values;\ move\ the\ array\ to\ the\ end$"),
+		("IRIS2024", @"^The\ (.*?)\ of\ the\ definition\ '(.*?)'\ is\ invalid:\ (.*?)$"),
+		("IRIS2025", @"^Could\ not\ list\ the\ script\ folder,\ so\ it\ is\ not\ checked\ for\ language\ \.dat\ files:\ (.*?)$"),
+		("IRIS2026", @"^The\ script\ folder\ holds\ (.*?),\ which\ NG\ Center's\ language\ switch\ copies\ into\ the\ engine\ folder,\ so\ a\ stale\ language\ can\ reach\ the\ game;\ delete\ them$"),
+		("IRIS2027", @"^The\ plugin\ folder\ (.*?)\ cannot\ be\ read,\ so\ no\ plugin\ script\ is\ read\ from\ it:\ (.*?)$"),
+		("IRIS2028", @"^The\ subfolders\ of\ (.*?)\ cannot\ be\ listed,\ so\ their\ plugin\ scripts\ are\ skipped:\ (.*?)$"),
+		("IRIS2029", @"^The\ plugin\ script\ (.*?)\ cannot\ be\ read,\ so\ its\ constants\ are\ unknown:\ (.*?)$"),
+		("IRIS2030", @"^The\ plugin\ ID\ '(.*?)'\ of\ (.*?)\ is\ not\ a\ number;\ write\ the\ ID\ as\ a\ decimal\ or\ \$\ number$"),
+		("IRIS2031", @"^The\ plugin\ ID\ '(.*?)'\ of\ (.*?)\ is\ invalid:\ (.*?)$"),
+		("IRIS2032", @"^Plugin=\ declares\ (.*?)\ with\ ID\ (.*?),\ but\ (.*?)\ declares\ it\ with\ ID\ (.*?),\ and\ a\ plugin\ takes\ one\ ID;\ keep\ one\ of\ the\ two\ lines$"),
+		("IRIS2033", @"^The\ plugin\ '(.*?)'\ was\ not\ found,\ because\ (.*?)\.dll\ is\ missing$"),
+		("IRIS2034", @"^Text\ after\ a\ Ctrl-Z\ byte\ would\ be\ dropped,\ because\ the\ Ctrl-Z\ ends\ the\ file;\ remove\ the\ Ctrl-Z\ byte$"),
+		("IRIS3001", @"^The\ \#DEFINE\ value\ \[(.*?)]\ is\ invalid:\ (.*?)$"),
+		("IRIS3002", @"^\#DEFINE\ (.*?)\ reuses\ the\ name\ of\ (.*?),\ and\ a\ name\ holds\ one\ value;\ rename\ the\ define$"),
+		("IRIS3003", @"^\#DEFINE\ (.*?)\ gives\ a\ value\ different\ from\ line\ (.*?),\ and\ a\ define\ holds\ one\ value;\ keep\ one\ of\ the\ two\ lines$"),
+		("IRIS3004", @"^\#DEFINE\ (.*?)\ repeats\ line\ (.*?)\ with\ the\ same\ value;\ remove\ one\ of\ the\ two\ lines$"),
+		("IRIS3005", @"^No\ language\ files\ were\ listed\ in\ Script\.txt$"),
+		("IRIS3006", @"^The\ ImportFile=\ mode\ (.*?)\ lies\ outside\ 0\ to\ 2;\ write\ 0,\ IMPORT_MEMORY\ or\ IMPORT_TEMPORARY$"),
+		("IRIS3007", @"^Cannot\ read\ import\ file\ (.*?):\ (.*?)$"),
+		("IRIS3008", @"^The\ ImportFile=\ path\ '(.*?)'\ is\ absolute,\ but\ an\ import\ path\ is\ relative\ to\ the\ engine\ folder;\ write\ it\ relative\ to\ (.*?)$"),
+		("IRIS3009", @"^The\ ImportFile=\ path\ '(.*?)'\ is\ (.*?)\ characters\ long,\ but\ its\ field\ holds\ (.*?)\ and\ a\ terminator;\ move\ the\ file\ to\ a\ shorter\ path$"),
+		("IRIS3010", @"^The\ import\ file\ was\ not\ found:\ (.*?)$"),
+		("IRIS3011", @"^Invalid\ (.*?):\ (.*?)$"),
+		("IRIS3012", @"^The\ ImportFile=\ (.*?)\ (.*?)$"),
+		("IRIS3013", @"^The\ index\ of\ the\ language\ file\ is\ invalid:\ (.*?)$"),
+		("IRIS3014", @"^Unexpected\ index\ (.*?)\ for\ language\ file;\ number\ the\ File=\ lines\ from\ 0\ in\ order,\ so\ this\ one\ is\ (.*?)$"),
+		("IRIS3015", @"^The\ language\ file\ '(.*?)'\ lacks\ the\ \.txt\ extension;\ write\ the\ name\ of\ a\ \.txt\ file$"),
+		("IRIS3016", @"^The\ language\ file\ '(.*?)'\ names\ a\ folder,\ so\ Script\.dat\ would\ name\ a\ language\ file\ the\ engine\ cannot\ find;\ move\ the\ file\ into\ the\ script\ folder\ and\ write\ its\ name\ alone$"),
+		("IRIS3017", @"^Too\ many\ language\ files;\ a\ script\ lists\ at\ most\ (.*?)$"),
+		("IRIS3018", @"^The\ value\ of\ '(.*?)'\ is\ invalid:\ (.*?)$"),
+		("IRIS3019", @"^Cannot\ find\ script\ file:\ (.*?)$"),
+		("IRIS3020", @"^The\ script\ has\ no\ \[Title]\ or\ \[Level]\ section,\ so\ the\ game\ has\ no\ level\ to\ start;\ add\ a\ \[Level]\ section$"),
+		("IRIS3021", @"^A\ \#DEFINE\ @plugin\ line\ names\ the\ plugin\ of\ the\ exported\ triggers\ that\ follow\ it\ in\ a\ \[Level]\ or\ \[Title]\ section,\ and\ has\ no\ effect\ in\ (.*?);\ move\ it\ into\ the\ section\ of\ its\ triggers$"),
+		("IRIS3022", @"^The\ line\ '(.*?)'\ stands\ above\ the\ first\ section,\ where\ it\ has\ no\ effect;\ move\ it\ into\ the\ section\ it\ belongs\ to$"),
+		("IRIS3023", @"^Syntax\ error:\ missing\ command,\ because\ the\ line\ has\ no\ '='\ character$"),
+		("IRIS3024", @"^(.*?)\ is\ not\ a\ directive;\ write\ (.*?)\ followed\ by\ a\ space$"),
+		("IRIS3025", @"^Unexpected\ number\ of\ extensions\ in\ (.*?)\ section:\ (.*?)$"),
+		("IRIS3026", @"^A\ '>'\ inside\ a\ '//'\ comment\ continues\ the\ line\ and\ swallows\ the\ next\ one;\ start\ the\ comment\ with\ ';'\ or\ remove\ the\ '>'$"),
+		("IRIS3027", @"^The\ text\ '(.*?)'\ after\ a\ '>'\ continuation\ would\ be\ dropped;\ move\ it\ before\ the\ '>'\ or\ onto\ the\ next\ line$"),
+		("IRIS3028", @"^A\ '>'\ continuation\ on\ the\ last\ line\ of\ the\ file\ has\ no\ line\ to\ join;\ remove\ the\ '>'$"),
+		("IRIS3029", @"^A\ '>'\ continuation\ joins\ the\ next\ line\ with\ nothing\ between,\ so\ here\ it\ splits\ a\ value\ or\ a\ word;\ break\ the\ line\ next\ to\ a\ comma\ or\ right\ after\ the\ '='$"),
+		("IRIS3030", @"^Cannot\ read\ file\ (.*?):\ (.*?)$"),
+		("IRIS3031", @"^Too\ many\ nested\ \#INCLUDE\ files,\ past\ the\ limit\ of\ (.*?);\ check\ for\ an\ include\ cycle$"),
+		("IRIS3032", @"^Too\ many\ \#INCLUDE\ files,\ past\ the\ limit\ of\ (.*?)\ loads\ in\ one\ run;\ include\ fewer\ files$"),
+		("IRIS3033", @"^The\ \#INCLUDE\ name\ holds\ a\ ';'\ or\ '//',\ where\ the\ line's\ comment\ starts\ and\ cuts\ the\ name,\ so\ an\ \#INCLUDE\ name\ cannot\ hold\ either;\ rename\ the\ file$"),
+		("IRIS3034", @"^The\ \#INCLUDE\ name\ opens\ a\ double\ quote\ that\ is\ never\ closed;\ close\ it\ or\ remove\ it$"),
+		("IRIS3035", @"^The\ \#INCLUDE\ line\ goes\ on\ after\ the\ quoted\ name\ ""(.*?)"";\ write\ one\ \#INCLUDE\ line\ per\ file$"),
+		("IRIS3036", @"^Missing\ file\ name\ in\ \#INCLUDE\ directive$"),
+		("IRIS3037", @"^The\ \#INCLUDE\ file\ name\ '(.*?)'\ holds\ a\ space;\ write\ the\ name\ in\ double\ quotes$"),
+		("IRIS3038", @"^The\ include\ file\ was\ not\ found:\ (.*?)$"),
+		("IRIS3039", @"^The\ \#INCLUDE\ file\ '(.*?)'\ exists\ as\ (.*?)\ and\ as\ (.*?),\ and\ the\ two\ differ;\ delete\ one\ of\ them\ or\ make\ them\ the\ same$"),
+		("IRIS3040", @"^Unknown\ command\ for\ (.*?)\ section:\ (.*?);\ correct\ its\ name\ or\ remove\ the\ line$"),
+		("IRIS3041", @"^ImportFile=\ ID\ (.*?)\ is\ already\ declared\ for\ (.*?);\ give\ each\ ImportFile=\ its\ own\ ID$"),
+		("IRIS3042", @"^ImportFile=\ ID\ (.*?)\ is\ the\ same\ word\ as\ ID\ (.*?),\ already\ declared\ for\ (.*?);\ give\ each\ ImportFile=\ its\ own\ ID$"),
+		("IRIS4001", @"^Cannot\ read\ language\ file\ (.*?):\ (.*?)$"),
+		("IRIS4002", @"^The\ section\ header\ (.*?)\ appears\ twice;\ merge\ the\ two\ sections\ into\ one$"),
+		("IRIS4003", @"^'(.*?)'\ sits\ above\ the\ first\ section\ header,\ so\ it\ belongs\ to\ no\ table;\ move\ it\ under\ a\ section\ header,\ or\ start\ it\ with\ ';'\ to\ make\ it\ a\ comment$"),
+		("IRIS4004", @"^The\ section\ header\ '(.*?)'\ is\ followed\ by\ a\ comment,\ so\ the\ section\ would\ not\ start;\ move\ the\ comment\ to\ a\ line\ of\ its\ own$"),
+		("IRIS4005", @"^The\ section\ header\ '(.*?)'\ has\ spaces\ or\ tabs\ around\ it,\ so\ it\ would\ count\ as\ a\ string\ of\ the\ section\ above\ it;\ remove\ them$"),
+		("IRIS4006", @"^The\ line\ '(.*?)'\ is\ indented,\ so\ it\ counts\ as\ a\ string\ rather\ than\ a\ comment;\ remove\ the\ indent\ to\ make\ it\ a\ comment,\ or\ write\ a\ line\ of\ spaces\ for\ an\ empty\ string$"),
+		("IRIS4007", @"^The\ section\ header\ (.*?)\ sits\ inside\ \[ExtraNG],\ which\ must\ be\ the\ last\ section;\ move\ the\ section\ above\ \[ExtraNG]$"),
+		("IRIS4008", @"^Syntax\ error\ in\ ExtraNG\ line\ \(missing\ ':'\ character\):\ (.*?)$"),
+		("IRIS4009", @"^The\ ExtraNG\ index\ '(.*?)'\ is\ invalid:\ (.*?)$"),
+		("IRIS4010", @"^The\ ExtraNG\ index\ (.*?)\ is\ outside\ 0-32767;\ use\ an\ index\ in\ that\ range$"),
+		("IRIS4011", @"^The\ ExtraNG\ index\ (.*?)\ holds\ two\ texts,\ '(.*?)'\ and\ '(.*?)';\ give\ each\ text\ an\ index\ of\ its\ own$"),
+		("IRIS4012", @"^The\ ExtraNG\ string\ (.*?):\ (.*?)\ is\ listed\ twice;\ remove\ the\ repeat$"),
+		("IRIS4013", @"^'(.*?)'\ at\ the\ start\ of\ '(.*?)'\ is\ removed\ from\ the\ text\ as\ a\ tag;\ if\ the\ text\ is\ meant\ to\ start\ with\ it,\ put\ a\ dummy\ tag\ in\ front,\ as\ in\ 'T:(.*?)'$"),
+		("IRIS4014", @"^The\ line\ '(.*?)'\ counts\ as\ an\ empty\ string,\ which\ takes\ an\ index\ of\ its\ own$"),
+		("IRIS4015", @"^The\ line\ '(.*?)'\ is\ not\ a\ section\ header,\ so\ it\ counts\ as\ a\ string$"),
+		("IRIS4016", @"^Missing\ language\ file:\ (.*?)$"),
+		("IRIS4017", @"^No\ main\ language\ is\ selected,\ so\ the\ first\ listed\ language,\ (.*?),\ ships\ with\ the\ game$"),
+		("IRIS4018", @"^The\ main\ language\ index\ (.*?)\ lies\ outside\ 0\ to\ (.*?),\ the\ indexes\ of\ the\ listed\ languages\ (.*?)$"),
+		("IRIS4019", @"^The\ main\ language\ (.*?)\ is\ not\ one\ of\ the\ languages\ Script\.txt\ lists,\ which\ are\ (.*?)$"),
+		("IRIS4020", @"^(.*?)\ holds\ (.*?)\ \[Strings]\ lines\ and\ (.*?)\ holds\ (.*?),\ so\ the\ indexes\ Script\.dat\ takes\ from\ the\ first\ language\ point\ at\ other\ strings\ in\ this\ one;\ give\ both\ files\ the\ same\ \[Strings]\ lines\ in\ the\ same\ order$"),
+		("IRIS4021", @"^Main\ language\ (.*?)\ is\ missing\ ExtraNG\ string\ index\ (.*?)$"),
+		("IRIS5001", @"^The\ file\ number\ (.*?)\ in\ '(.*?)'\ exceeds\ the\ 16-bit\ range\ \(VB6\ raised\ an\ overflow\ error\ here\)$"),
+		("IRIS5002", @"^You\ cannot\ use\ an\ index\ for\ extra\ NG\ strings\ in\ a\ standard\ \(old\)\ script\ command:\ (.*?)$"),
+		("IRIS5003", @"^Cannot\ find\ the\ extra\ NG\ string\ with\ index:\ (.*?)$"),
+		("IRIS5004", @"^(.*?)\ is\ no\ binary\ string;\ write\ &\ and\ pairs\ of\ the\ upper-case\ hexadecimal\ digits\ 0-9\ and\ A-F,\ such\ as\ &0A1B,\ in\ the\ reference\ and\ its\ language\ line$"),
+		("IRIS5005", @"^The\ string\ '(.*?)'\ matches\ the\ language\ line\ '(.*?)'\ only\ when\ spaces\ and\ comments\ are\ ignored$"),
+		("IRIS5006", @"^The\ string\ '(.*?)'\ matches\ the\ language\ lines\ (.*?)\ when\ spaces\ and\ comments\ are\ ignored;\ write\ the\ language\ line\ it\ names\ without\ extra\ spaces\ or\ a\ comment,\ so\ it\ matches\ exactly$"),
+		("IRIS5007", @"^(.*?)\ gives\ (.*?)\ array\ values,\ but\ the\ array\ holds\ at\ most\ (.*?),\ because\ its\ count\ is\ one\ byte$"),
+		("IRIS5008", @"^(.*?)\ ends\ in\ a\ partial\ group\ of\ (.*?)\ (.*?);\ each\ (.*?)\ takes\ (.*?)\ values$"),
+		("IRIS5009", @"^Replace\ IGNORE\ with\ the\ _\ discard$"),
+		("IRIS5010", @"^Unsupported\ argument\ type:\ (.*?)$"),
+		("IRIS5011", @"^(.*?)\ names\ slot\ (.*?),\ but\ a\ slot\ lies\ between\ 0\ and\ (.*?)$"),
+		("IRIS5012", @"^(.*?)\ names\ slot\ (.*?),\ but\ Objects\.h\ defines\ slots\ 0\ to\ (.*?)$"),
+		("IRIS5013", @"^Cannot\ find\ the\ string\ '(.*?)'\ in\ the\ first\ language\ file$"),
+		("IRIS5014", @"^The\ plugin\ name\ '(.*?)'\ must\ be\ an\ ExtraNG\ string$"),
+		("IRIS5015", @"^Duplicated\ command\ \[(.*?)(.*?)]\ was\ already\ present\ in\ same\ \[level/title/option]\ section$"),
+		("IRIS5016", @"^(.*?)\ writes\ (.*?)\ words\ of\ arguments,\ but\ a\ command\ holds\ at\ most\ (.*?);\ give\ fewer\ values$"),
+		("IRIS5017", @"^(.*?)\ is\ not\ a\ script\ command;\ write\ TriggerGroup=,\ which\ takes\ the\ word\ form\ when\ no\ argument\ is\ a\ \$\ literal\ with\ a\ plugin\ ID$"),
+		("IRIS5018", @"^(.*?)\ can\ only\ be\ used\ in\ \[Options]\ section$"),
+		("IRIS5019", @"^(.*?)\ can\ only\ be\ used\ in\ \[Title]\ section$"),
+		("IRIS5020", @"^(.*?)\ can\ only\ be\ used\ in\ a\ \[Level]\ or\ \[Title]\ section$"),
+		("IRIS5021", @"^Too\ many\ (.*?)\ commands;\ a\ section\ holds\ at\ most\ (.*?)$"),
+		("IRIS5022", @"^Argument\ (.*?)\ of\ (.*?)\ names\ import\ ID\ (.*?),\ which\ no\ ImportFile=\ declares;\ declare\ it\ in\ \[Options]\ or\ write\ a\ declared\ ID$"),
+		("IRIS5023", @"^The\ constants\ file\ defines\ no\ word\ form\ of\ TriggerGroup=\ \(code\ (.*?)\)$"),
+		("IRIS5024", @"^(.*?);\ TriggerGroup=\ keeps\ its\ long\ form\ only\ for\ a\ \$\ literal\ with\ a\ plugin\ ID,\ so\ write\ the\ value\ as\ one$"),
+		("IRIS5025", @"^Wrong\ syntax\ for\ clearing\ the\ plugin\ table;\ write\ \#DEFINE\ @plugins\ clear$"),
+		("IRIS5026", @"^The\ line\ names\ @plugin\ but\ defines\ (.*?);\ write\ \#DEFINE\ @PluginName\ id\ to\ name\ the\ plugin\ of\ an\ exported\ trigger$"),
+		("IRIS5027", @"^Same\ plugin\ name\ \[(.*?)]\ had\ already\ been\ defined;\ add\ a\ \[\#DEFINE\ @plugins\ clear]\ line\ to\ clear\ the\ previous\ definition$"),
+		("IRIS5028", @"^The\ plugin\ ID\ (.*?)\ is\ already\ defined\ for\ another\ plugin;\ add\ a\ \[\#DEFINE\ @plugins\ clear]\ line\ to\ clear\ the\ previous\ definitions$"),
+		("IRIS5029", @"^Argument\ (.*?)\ of\ (.*?)\ names\ (.*?),\ which\ is\ (.*?),\ not\ a\ slot;\ write\ a\ slot\ name,\ a\ number,\ a\ \$\ literal,\ a\ \#DEFINE\ or\ a\ sum\ of\ them$"),
+		("IRIS5030", @"^Argument\ (.*?)\ of\ (.*?)\ writes\ (.*?),\ a\ hexadecimal\ form\ a\ slot\ does\ not\ take;\ write\ \$(.*?)$"),
+		("IRIS5031", @"^TriggerGroup=\ names\ plugin\ '(.*?)'\ by\ its\ ID\ (.*?),\ which\ passes\ (.*?),\ where\ VB6\ skips\ the\ conversion\ and\ keeps\ the\ ID\ as\ written;\ give\ \#DEFINE\ @(.*?)\ an\ ID\ below\ (.*?)$"),
+		("IRIS5032", @"^Exported\ trigger\ references\ plugin\ '(.*?)'\ which\ is\ not\ declared\ in\ any\ Plugin=\ command;\ declare\ it\ with\ a\ Plugin=\ line\ in\ \[Options]$"),
+		("IRIS6001", @"^The\ classic\ strings\ take\ (.*?)\ bytes,\ so\ a\ section\ size\ or\ a\ string\ offset\ passes\ the\ 65,535\ a\ language\ \.dat\ can\ hold;\ shorten\ or\ remove\ strings$"),
+		("IRIS6002", @"^Could\ not\ find\ referenced\ file:\ (.*?)$"),
+		("IRIS6003", @"^The\ file\ '(.*?)'\ of\ ExtraNG\ string\ (.*?)\ holds\ a\ ';',\ where\ its\ text\ would\ end;\ write\ \\x3B\ in\ its\ place$"),
+		("IRIS6004", @"^ExtraNG\ string\ (.*?)\ takes\ (.*?)\ words,\ so\ its\ length\ passes\ the\ 65,535\ a\ string\ can\ hold;\ shorten\ it\ or\ split\ it\ into\ two\ strings$"),
+		("IRIS6005", @"^The\ NG\ options\ section\ holds\ (.*?)\ words;\ the\ format\ holds\ at\ most\ (.*?)$"),
+		("IRIS6006", @"^NG\ level\ section\ (.*?)\ holds\ (.*?)\ words;\ the\ format\ holds\ at\ most\ (.*?)$"),
+		("IRIS6007", @"^The\ NG\ header\ is\ corrupt,\ because\ its\ field\ boundaries\ do\ not\ parse$"),
+		("IRIS6008", @"^The\ NG\ header\ is\ corrupt,\ because\ the\ mini-tag\ 0x(.*?)\ runs\ past\ the\ end\ of\ its\ section$"),
+		("IRIS6009", @"^The\ NG\ header\ holds\ (.*?)\ mini-tags,\ but\ (.*?)\ were\ written$"),
+		("IRIS6010", @"^Cannot\ read\ image(.*?)\.bmp:\ (.*?)$"),
+		("IRIS6011", @"^Failed\ encrypting\ image(.*?)\.bmp:\ (.*?)$"),
+		("IRIS6012", @"^Cannot\ find\ image(.*?)\.bmp\ to\ encrypt\ in\ (.*?)\ directory$"),
+		("IRIS6013", @"^image(.*?)\.bmp\ is\ too\ small\ to\ encrypt:\ expected\ at\ least\ (.*?)\ bytes,\ found\ (.*?)\ bytes$"),
+		("IRIS6014", @"^The\ pix\ folder\ holds\ only\ @image(.*?)\.bmp,\ the\ encrypted\ copy\ of\ image(.*?)\.bmp,\ and\ without\ IF_CRYPTIC\ the\ engine\ looks\ for\ image(.*?)\.bmp;\ add\ IF_CRYPTIC,\ or\ restore\ image(.*?)\.bmp$"),
+		("IRIS6015", @"^Multiple\ outputs\ map\ to\ the\ same\ file\ name\ '(.*?)';\ give\ each\ \[Language]\ File=\ entry\ a\ name\ of\ its\ own$"),
+		("IRIS6016", @"^Selected\ main\ language\ was\ not\ compiled:\ (.*?)$"),
+		("IRIS6017", @"^Cannot\ read\ referenced\ file\ (.*?):\ (.*?)$"),
+		("IRIS6018", @"^Script\.dat\ is\ too\ small\ to\ encrypt$"),
+		("IRIS6019", @"^The\ FMV=\ index\ must\ be\ between\ 0\ and\ 127,\ because\ bit\ 7\ of\ its\ byte\ is\ the\ trigger\ flag:\ (.*?)$"),
+		("IRIS6020", @"^The\ FMV=\ trigger\ must\ be\ 0\ or\ 1:\ (.*?)$"),
+		("IRIS6021", @"^Cannot\ find\ legend\ text\ in\ language\ file:\ (.*?)$"),
+		("IRIS6022", @"^Coordinate\ (.*?)\ of\ LensFlare=\ is\ out\ of\ range:\ (.*?)\ divided\ by\ 256\ must\ fit\ -32768\ to\ 32767,\ so\ the\ coordinate\ lies\ between\ (.*?)\ and\ (.*?)$"),
+		("IRIS6023", @"^Cannot\ find\ string\ '(.*?)'\ in\ language\ file$"),
+		("IRIS6024", @"^There\ are\ (.*?)\ 'LoadCamera='\ lines\ in\ level\ '(.*?)';\ the\ engine\ uses\ the\ last\ one\ written$"),
+		("IRIS6025", @"^Cannot\ find\ level\ name\ in\ language\ file:\ (.*?)$"),
+		("IRIS6026", @"^LoadCamera=\ command\ is\ required\ in\ the\ \[(.*?)]\ section$"),
+		("IRIS6027", @"^LoadCamera=\ command\ is\ required\ in\ (.*?)\ section\ '(.*?)'$"),
+		("IRIS6028", @"^Missing\ 'Level='\ command\ in\ \[(.*?)]\ section$"),
+		("IRIS6029", @"^'Level='\ gives\ an\ empty\ level\ path;\ write\ the\ path\ of\ the\ level\ file\ before\ the\ comma$"),
+		("IRIS6030", @"^Missing\ 'Name='\ command\ in\ \[Level]\ section$"),
+		("IRIS6031", @"^'Name='\ gives\ an\ empty\ level\ name;\ write\ the\ name\ of\ the\ level$"),
+		("IRIS6032", @"^The\ (.*?)\ string\ '(.*?)'\ is\ entry\ (.*?)\ of\ the\ language\ file,\ but\ (.*?)\ writes\ its\ index\ in\ one\ byte;\ move\ the\ string\ into\ the\ first\ 256\ entries$"),
+		("IRIS6033", @"^Too\ many\ script\ sections\ \((.*?)\);\ the\ format\ supports\ at\ most\ (.*?)$"),
+		("IRIS6034", @"^Level\ names\ table\ is\ too\ large\ \((.*?)\ bytes\);\ the\ format\ supports\ at\ most\ (.*?)\ \(VB6\ errored\ on\ overflow\)$"),
+		("IRIS6035", @"^Section\ data\ is\ too\ large\ \((.*?)\ bytes\);\ the\ format\ supports\ at\ most\ (.*?)\ \(VB6\ errored\ on\ overflow\)$"),
+		("IRIS6036", @"^The\ (.*?)\ section\ declares\ '(.*?)'\ but\ no\ '(.*?)',\ so\ the\ slot\ of\ '(.*?)'\ would\ be\ dropped;\ add\ a\ '(.*?)'\ line$"),
+		("IRIS6037", @"^The\ (.*?)\ extension\ list\ takes\ (.*?)\ bytes\ with\ its\ terminators,\ but\ its\ field\ holds\ (.*?);\ shorten\ the\ extensions$"),
+		("IRIS6038", @"^'(.*?)'\ holds\ a\ character\ that\ Windows-1252\ cannot\ represent,\ so\ the\ game\ would\ show\ another\ character\ in\ its\ place;\ replace\ the\ character$"),
+		("IRIS7001", @"^Compile\ analysis\ did\ not\ produce\ the\ data\ required\ to\ write\ output\ files$"),
+		("IRIS7002", @"^Could\ not\ list\ (.*?),\ so\ its\ stale\ \.dat\ files\ stay:\ (.*?)$"),
+		("IRIS7003", @"^Could\ not\ delete\ (.*?):\ (.*?)$"),
+		("IRIS7004", @"^Failed\ staging\ (.*?):\ (.*?)$"),
+		("IRIS7005", @"^Failed\ setting\ the\ old\ (.*?)\ aside,\ so\ it\ is\ not\ replaced:\ (.*?)$"),
+		("IRIS7006", @"^Failed\ writing\ (.*?):\ (.*?)$"),
+		("IRIS7007", @"^Could\ not\ restore\ (.*?)\ after\ the\ failed\ publication:\ (.*?);\ (.*?)$"),
+		("IRIS7008", @"^Could\ not\ delete\ (.*?)\ after\ publishing\ the\ outputs:\ (.*?);\ delete\ it$"),
+		("IRIS7009", @"^Could\ not\ delete\ temporary\ file\ (.*?):\ (.*?)$"),
+		("IRIS7010", @"^The\ existing\ Script\.dat\ lists\ no\ language\ files\ the\ compiler\ can\ read,\ so\ only\ the\ languages\ of\ this\ script\ are\ removed\ as\ stale$"),
+		("IRIS7011", @"^Cannot\ read\ the\ existing\ Script\.dat,\ so\ only\ the\ languages\ of\ this\ script\ are\ removed\ as\ stale:\ (.*?)$"),
+		("IRIS9001", @"^Argument\ (.*?)\ of\ (.*?)\ is\ invalid:\ (.*?)$"),
+		("IRIS9002", @"^The\ value\ of\ '(.*?)'\ must\ be\ between\ 0\ and\ 255:\ (.*?)$"),
+		("IRIS9003", @"^Wrong\ number\ of\ arguments\ for\ '(.*?)':\ expected\ (.*?),\ got\ (.*?)$"),
+		("IRIS9004", @"^'(.*?)'\ gives\ a\ value\ different\ from\ (.*?),\ and\ the\ setting\ holds\ one\ value;\ keep\ one\ of\ the\ two\ lines$"),
+		("IRIS9005", @"^'(.*?)'\ repeats\ (.*?)\ with\ the\ same\ value;\ remove\ one\ of\ the\ two\ lines$"),
+		("IRIS9006", @"^The\ section\ gives\ 'Level='\ at\ (.*?)\ already,\ and\ a\ second\ level\ path\ would\ point\ every\ later\ level\ at\ the\ wrong\ file;\ keep\ one\ of\ the\ two\ lines$"),
+		("IRIS9007", @"^Argument\ (.*?)\ of\ (.*?)\ is\ out\ of\ range:\ (.*?)$"),
+		("IRIS9008", @"^'(.*?)'\ holds\ (.*?),\ where\ the\ game\ would\ end\ the\ string;\ remove\ the\ character$"),
+		("IRIS9009", @"^(.*?)\ holds\ an\ invalid\ hexadecimal\ escape;\ follow\ each\ \\x\ with\ two\ hexadecimal\ digits,\ such\ as\ \\x41$"),
+		("IRIS9010", @"^Argument\ (.*?)\ of\ (.*?)\ is\ invalid:\ (.*?)\ is\ neither\ ENABLED\ nor\ DISABLED(?:;\ .*)?$"),
+	];
+}

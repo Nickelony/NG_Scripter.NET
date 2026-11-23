@@ -34,7 +34,8 @@ and a JSON value, since strict JSON has no comments.
 3. **Leave out history, process and filler.**
    - State what the code does and what it guards against, never how it got there:
      no "previously", "no longer", "legacy", "migrated" or "used to", and no review, plan, phase or test ID.
-   - The [Vale style](.vale/styles/TRNG) bans the padding, history and census phrases it lists,
+     [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md) is exempt from this bullet, as [Living documentation](#living-documentation) says.
+   - The [Vale style](.vale/styles/IrisScript) bans the padding, history and census phrases it lists,
      such as "simply", "just", "note that" and "in order to".
    - A comment never addresses the reader; a page may say "you" where the imperative does not fit.
 4. **Say it once.**
@@ -61,9 +62,9 @@ and a JSON value, since strict JSON has no comments.
   from the wrap width to the element order and the closing period.
   `./format.ps1` applies them and the build reports what is left,
   so write the words and let the tooling settle the layout.
-- Mark a language keyword with `<see langword="..."/>`. `ZA0211` does it for `null`;
+- Mark a language keyword with `<see langword="..."/>`. `ZA0912` does it for `null`;
   the other keywords are marked by hand.
-- Documentation elements follow the order `ZA0212` enforces:
+- Documentation elements follow the order `ZA0913` enforces:
   `summary`, `typeparam`, `param`, `returns`, `value`, `exception`, `remarks`, `example`, `seealso`.
 - An `<exception>` names the condition as a fragment, never with "Thrown when".
 - A `cancellationToken` parameter reads "A token that can cancel the {operation}."
@@ -119,10 +120,13 @@ then the few facts the commands do not carry.
 ## Living documentation
 
 - The live set is `README.md`, the guides under `docs/`, the readmes under
-  `TRNGScriptCompiler.Tests/Fixtures/`, `CONTRIBUTING.md`, `CONVENTIONS.md` and this page.
+  `IrisScript.Tests/Fixtures/`, `CONTRIBUTING.md`, `CONVENTIONS.md`, `REVIEW_FINDINGS.md` and this page.
   A change that makes one of them wrong updates it in the same change.
 - Nothing else in the tree records history: no changelog, no completed-work log,
   and no plan or review that has served its purpose.
+- The one exception is [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md). It records each finding, its fix status and the
+  commit that fixes it, so it holds the history, finding numbers and commit IDs that the first bullet of rule 3
+  and the two bullets around this one otherwise ban. Every other rule of this page applies to it.
 - Superseded material is deleted, not kept in the tree.
 
 ## Documentation shape
@@ -132,10 +136,10 @@ and split a page that stops being a one-sitting read rather than trim a fact.
 A comment passage that needs a heading, a list or a second paragraph belongs on a page.
 The ceilings bound a single run. Each lives where the tool that checks it reads it, so this page states no value:
 
-- The `max` of a rule under [`.vale/styles/TRNG`](.vale/styles/TRNG) bounds the words of a paragraph outside fences,
+- The `max` of a rule under [`.vale/styles/IrisScript`](.vale/styles/IrisScript) bounds the words of a paragraph outside fences,
   tables and lists (`ParagraphLength.yml`), of a list item (`ListItemLength.yml`) and of a sentence
   (`SentenceLength.yml`). A sentence past its `max` is split.
-- A constant of [`DocumentationGuardTests`](TRNGScriptCompiler.Tests/Repository/DocumentationGuardTests.cs)
+- A constant of [`DocumentationGuardTests`](IrisScript.Tests/Repository/DocumentationGuardTests.cs)
   bounds the lines of text in an XML doc element, such as a `<summary>`, a `<param>` or a `<returns>`
   (`XmlDocElementLines`), in a `<remarks>`, which holds about one paragraph (`RemarksLines`),
   and in a run of `//` comment lines (`InlineCommentLines`). A line holding only tags does not count.

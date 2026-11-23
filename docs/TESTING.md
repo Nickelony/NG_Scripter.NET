@@ -1,6 +1,6 @@
 # Testing Guide
 
-The suite lives in `TRNGScriptCompiler.Tests` (MSTest, one assembly), and its parity tests hold the port to
+The suite lives in `IrisScript.Tests` (MSTest, one assembly), and its parity tests hold the port to
 the [parity rules](../CONVENTIONS.md#parity).
 
 ## Test layers
@@ -10,24 +10,26 @@ the [parity rules](../CONVENTIONS.md#parity).
 | Unit | `Fast` | Logic called directly rather than through a compile, with no workspace on disk: parsers, evaluators, encoders, CLI parsing, architecture rules. A unit test reads no file but those the build copies beside the suite, such as the constants file `UnitRun` loads, and the architecture rules read the library's sources. | ms |
 | Integration | `IO` | Code that works on a workspace on disk: real compilations in disposable temp workspaces (`TestWorkspace`), and a unit that reads its files from one. | ms to s |
 | Parity | `Parity` | Golden byte comparisons against the checked-in VB6 outputs, and bytes derived by hand from the VB6 source (`HandDerivedParityTests`). | s |
-| Repository | `Repository` | Reads the repository's files without running the compiler. It checks the line ceilings and comment rules of STYLEGUIDE.md and that each Vale length rule keeps a `max`, the test categories of this table, and the ban on searches of the log text. It checks the ban on a `!` that an `Assert.IsNotNull` already covers, and the tables of the architecture guide against the literals of `ArchitectureTests`. It checks the tests and anchors that the parity log cites (`ParityLogGuardTests`). It also checks the shipped constants file against the VB6 resource, which is inconclusive where the VB6 sources are absent. | ms |
+| TR4 parity | `Tr4Parity` | Golden byte comparisons of the TR4 dialect against the files the DOS `script.exe` wrote for the same inputs (`Fixtures/Tr4`). | s |
+| Repository | `Repository` | Reads the repository's files without running the compiler. It checks the line ceilings and comment rules of STYLEGUIDE.md and that each Vale length rule keeps a `max`, the test categories of this table, and the ban on searches of the log text. It checks the ban on a `!` that an `Assert.IsNotNull` already covers, and the tables of the architecture guide against the literals of `ArchitectureTests`. It checks the tests and anchors that the parity log cites (`ParityLogGuardTests`). It checks the diagnostic codes of the compiler (`DiagnosticIdGuardTests`): each constant of `DiagnosticIds` is unique, in the group of its first digit, pinned by a frozen list and used, and no sink call names its code by a text. It checks that `.editorconfig` pins each rule of the Stanza checkout once and that each pin of every section names a rule (`StanzaPinGuardTests`), which is inconclusive without the checkout. It checks that each row of a table in the live pages stays on one line (`PageTableGuardTests`). It also checks the shipped constants file against the VB6 resource, which is inconclusive where the VB6 sources are absent. | ms |
 
 Every test carries exactly one of those categories, on the method or on its class, and `TestCategoryTests`
 fails on a test with none, two, or one the table does not list. The test project builds for every target
 framework of the library, and `dotnet test` runs the suite on each of them. Run a subset with:
 
 ```powershell
-dotnet test TRNGScriptCompiler.Tests --filter "TestCategory=Fast"
-dotnet test TRNGScriptCompiler.Tests --filter "TestCategory=Parity"
+dotnet test IrisScript.Tests --filter "TestCategory=Fast"
+dotnet test IrisScript.Tests --filter "TestCategory=Parity"
 powershell -ExecutionPolicy Bypass -File .\Run-Parity.ps1   # parity only, prints PARITY PASSED
-dotnet test TRNGScriptCompiler.Tests --filter "FullyQualifiedName~TRNGScriptCompiler.Tests.Ng."   # one folder
-dotnet test TRNGScriptCompiler.Tests --framework net10.0   # one target framework
+powershell -ExecutionPolicy Bypass -File .\Run-Tr4Parity.ps1   # TR4 parity only, prints TR4 PARITY PASSED
+dotnet test IrisScript.Tests --filter "FullyQualifiedName~IrisScript.Tests.Ng."   # one folder
+dotnet test IrisScript.Tests --framework net10.0   # one target framework
 ```
 
 ## Layout
 
 Each test class lives in the folder of the feature it tests, and its namespace names that folder, such as
-`TRNGScriptCompiler.Tests.Script`. A folder named after a library layer holds the tests of that layer's units,
+`IrisScript.Tests.Script`. A folder named after a library layer holds the tests of that layer's units,
 whether a test calls a unit directly or reaches it through a compile.
 
 A test lives in the class of the unit it tests, whether it calls the unit or compiles a whole script.
@@ -39,17 +41,27 @@ A class that mixes layers carries the category on each method.
 | `Model` | The data the formats hand on, such as the split command line, the NG argument value and the string references that classic and NG commands share one resolver for |
 | `Constants` | The constants file, `#DEFINE`, `Objects.h` and the numeric reader |
 | `Plugins` | Plugin discovery, the plugin registry, and the constants and defines of a plugin |
+| `Project` | The project environment: an analysis that takes a loaded environment against one that loads its own |
 | `Language` | Language files: their parsing, their `.dat` encoding and the string lookups |
 | `Script` | Reading `Script.txt`, building its sections, the classic commands, the classic `Script.dat` payload and the matrix that compiles every classic command |
 | `Ng` | The NG arguments, commands and header, and the matrix that compiles every NG command |
 | `Pipeline` | A whole compile: its line ends, its text encoding, its publication, its failure modes and its cancellation |
 | `Hosting` | `CompilationHost` and the analysis it reports |
+| `LanguageService` | The language service of [its guide](LANGUAGE-SERVICE.md): its syntax model, its requests, its environment and its cache, its project files, its analysis, its reference data with the dataset tests, its oracle tests, which hold its logical lines and its project files to the compiler's on the fixture workspaces, its robustness against unreadable and invalid paths, and its architecture rules |
 | `Cli` | The console host |
 | `Parity` | The goldens, the hand-derived bytes, and the VB6 behaviors a parity decision keeps or rejects |
 | `Repository` | The guards that read the repository's files, and their helpers |
-| `Support` | The shared helpers, such as `TestWorkspace`, `TestScripts`, `UnitRun` and `DiagnosticAssert`, and the guards of the shared inputs |
+| `Support` | The shared helpers, such as `TestWorkspace`, `TestScripts`, `UnitRun` and `DiagnosticAssert`, the guards of the shared inputs, and `FrozenMessageTable`, the message table of e7443fc that holds each diagnostic that any sink of the run records to the code of its message |
 
 The fixtures live in `Fixtures`, which the build copies to the output folder.
+[The TR4 goldens](../IrisScript.Tests/Fixtures/Tr4/README.md) hold the inputs and the outputs of the DOS
+`script.exe`, and `Tr4GoldenTests` compares the TR4 dialect with them. A golden holds an input that TRNG reads as well, because the dialects read
+every line as TRNG does, and only the layout of the output follows `script.exe`. `ClassicReadingTests` and
+`ClassicLanguageReadingTests` compile the inputs that `script.exe` reads another way and pin the TRNG reading.
+
+- `Tr4RoundTripTests` decodes each golden with an opcode table of the engine, and compiles the text back to the same bytes.
+- `Tr5RoundTripTests` does so for the TR5 dialect. A round trip proves the layout and the sizes of the bytes, and not what a value
+  means, so the compile tests pin the ranges.
 
 ## Conventions
 
@@ -117,8 +129,8 @@ The fixtures live in `Fixtures`, which the build copies to the output folder.
 - **Test seams**: the library holds an internal seam only where a test must hold or fix timing,
   fault a file move or delete, read a count or list it keeps to itself, or build a log without a callback.
   Each seam is documented as one.
-- **Seams in use**: the `CompilationHost(TRNGCompiler)` constructor lets a test hold an analysis
-  at a log line, and `TRNGCompiler.TimerSeconds` lets a test fix the clock that `Vb6Random` reads in an unseeded compile.
+- **Seams in use**: the `CompilationHost(IrisScriptCompiler)` constructor lets a test hold an analysis
+  at a log line, and `IrisScriptCompiler.TimerSeconds` lets a test fix the clock that `Vb6Random` reads in an unseeded compile.
 - **Staging seam**: the `OutputStaging` constructor takes a move and a delete, so a test can fault one and pin
   the error or the warning that follows (`OutputStagingTests`).
 - **One level per scenario**: the test that pins a rule sits at the level that owns the rule,
@@ -135,11 +147,14 @@ The fixtures live in `Fixtures`, which the build copies to the output folder.
   and exposes `Compile`/`Analyze` helpers plus `ReadScriptDat`/`ReadOutput`.
   Clean up with `using`; `TestAssembly` removes the shared root after the run.
 - **Temp root**: `TestWorkspace.TempRoot` lies below the test output folder, in a folder unique to the run,
-  and no test uses the system temp folder, `Path.GetTempPath()`.
-- **Why not the system temp folder**: a compile lists each folder above the engine folder,
+  in the casing the file system stores, and no test uses the system temp folder, `Path.GetTempPath()`.
+- **Why not the system temp folder**: on Linux a compile lists each folder above the engine folder,
   and the system temp folder is often crowded, which slows every compile that runs below it.
-- **Checkout location**: the temp root follows the checkout, so a checkout below a crowded folder still pays
-  that cost.
+- **Crowded folders on Windows**: a compile reads each existing name without a listing there,
+  so a crowded folder above it costs nothing, and `CrowdedAncestorTests` pins that with a listing count.
+  A missing name still lists its own folder.
+- **Checkout location**: the temp root follows the checkout, so on Linux a checkout below a crowded folder still
+  pays that cost.
 - **Script text**: `TestScripts` holds the `[Language]` section that lists `English.txt`,
   the smallest `[Level]` section that compiles and its `LoadCamera=` line,
   and a test joins them to the lines it is about.
@@ -174,7 +189,7 @@ The fixtures live in `Fixtures`, which the build copies to the output folder.
   which a clone lacks ([CONTRIBUTING.md](../CONTRIBUTING.md#repository-layout)), so no CI run compares the file.
 - **Fixtures**: golden outputs are never regenerated. New byte coverage is hand-derived from the VB6
   format and lives in `HandDerivedParityTests`, or is a new workspace of
-  [the golden corpus](../TRNGScriptCompiler.Tests/Fixtures/Corpus/README.md), whose VB6 outputs
+  [the golden corpus](../IrisScript.Tests/Fixtures/Corpus/README.md), whose VB6 outputs
   the owner produces.
 
 ### Build and run
@@ -188,8 +203,9 @@ The fixtures live in `Fixtures`, which the build copies to the output folder.
 
 ## Architecture rules
 
-`ArchitectureTests` (category `Fast`) checks the library's sources against the layer rules that
-[ARCHITECTURE.md](ARCHITECTURE.md#how-the-rules-are-enforced) owns. A new layer folder or edge fails the suite
+`ArchitectureTests` (category `Fast`) checks the sources of both library projects against the layer rules that
+[ARCHITECTURE.md](ARCHITECTURE.md#how-the-rules-are-enforced) owns, with the project of each layer and the
+references between the projects. A new layer folder or edge fails the suite
 until the test's tables hold it, and the guide's tables change in the same edit.
 `ArchitectureGuideTests` (category `Repository`) reads the guide's tables and fails on each layer,
 edge and public type that the guide and the test's tables do not share.
@@ -202,20 +218,20 @@ powershell -ExecutionPolicy Bypass -File .\Run-Coverage.ps1 -LineThreshold 0.95 
 ```
 
 The script runs the suite once per target framework with `--collect:"XPlat Code Coverage"` and a TRX log, and
-writes both to `artifacts\test-results\<framework>`. It measures line coverage of the `TRNGScriptCompiler`
-assembly from the Cobertura report of each framework, and fails when a framework fails a test or falls below
-the floor. `Run-Coverage.ps1` owns the default floor and the time after which it ends a hung test run,
-and CI runs the script with both.
+writes both to `artifacts\test-results\<framework>`. It measures line coverage of the `IrisScript.Compiler`
+and `IrisScript.Core` assemblies together from the Cobertura report of each framework, and fails when a
+framework fails a test or falls below the floor. `Run-Coverage.ps1` owns the default floor and the time after which
+it ends a hung test run, and CI runs the script with both. The language service assembly is not in the floor.
 
 ## Fixtures
 
-See [Fixtures/README.md](../TRNGScriptCompiler.Tests/Fixtures/README.md) for golden provenance (instrumented
+See [Fixtures/README.md](../IrisScript.Tests/Fixtures/README.md) for golden provenance (instrumented
 VB6 build, seed injection), the compared outputs (`Script.dat` + `English.dat`),
 and the hand-derivation methodology used for new byte-level coverage.
 
 The seeded goldens of `Fixtures/Workspace` use the seeds 12345, 54321 and 99999, and
 `GoldenParityTests.SeededCompile_MatchesTheVb6Outputs` compiles the workspace once with each.
-The fixtures readme says [what the seed is and which build injects it](../TRNGScriptCompiler.Tests/Fixtures/README.md#golden-provenance-the-instrumented-vb6-build).
+The fixtures readme says [what the seed is and which build injects it](../IrisScript.Tests/Fixtures/README.md#golden-provenance-the-instrumented-vb6-build).
 
 `Fixtures/Stock/Objects.h` is the stock `Objects.h` that tests compile against,
 `TestFixtures.StockObjectsHPath`, a copy of the one the corpus workspaces hold,

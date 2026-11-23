@@ -13,7 +13,7 @@ Push-Location $PSScriptRoot
 try
 {
     # The paths are joined by .NET, so the script runs under Windows PowerShell and under pwsh on Linux alike.
-    $testProject = [System.IO.Path]::Combine($PSScriptRoot, 'TRNGScriptCompiler.Tests', 'TRNGScriptCompiler.Tests.csproj')
+    $testProject = [System.IO.Path]::Combine($PSScriptRoot, 'IrisScript.Tests', 'IrisScript.Tests.csproj')
     $resultsRoot = [System.IO.Path]::Combine($PSScriptRoot, 'artifacts', 'test-results')
 
     if (Test-Path $resultsRoot)
@@ -29,13 +29,16 @@ try
         exit 1
     }
 
+    # Coverlet names a package after its assembly, so the floor reads the compiler and the core that holds the layers it runs.
+    $gatedPackages = @('IrisScript.Compiler', 'IrisScript.Core')
+
     $failures = @()
 
     foreach ($framework in $frameworks)
     {
         $resultsDirectory = [System.IO.Path]::Combine($resultsRoot, $framework)
 
-        Write-Host ("Running tests on {0} with code coverage (floor: {1:N0}% line on TRNGScriptCompiler)..." -f $framework, ($LineThreshold * 100)) -ForegroundColor Cyan
+        Write-Host ("Running tests on {0} with code coverage (floor: {1:N0}% line on IrisScript.Compiler and IrisScript.Core)..." -f $framework, ($LineThreshold * 100)) -ForegroundColor Cyan
 
         # --blame-hang-timeout ends a hung test host, so a stuck test fails the run instead of holding CI until its job limit.
         dotnet test $testProject --framework $framework --collect:"XPlat Code Coverage" --logger trx --results-directory $resultsDirectory --blame-hang-timeout 5m -v:q
@@ -59,7 +62,7 @@ try
         [xml]$coverage = Get-Content $report.FullName
 
         $classes = @($coverage.coverage.packages.package |
-            Where-Object { $_.name -eq 'TRNGScriptCompiler' } |
+            Where-Object { $_.name -in $gatedPackages } |
             ForEach-Object { $_.classes.class })
 
         $lines = @($classes | ForEach-Object { $_.lines.line })
@@ -73,7 +76,7 @@ try
         $coveredLines = @($lines | Where-Object { [int]$_.hits -gt 0 }).Count
         $lineRate = $coveredLines / $lines.Count
 
-        Write-Host ("{0}: TRNGScriptCompiler line coverage: {1:N2}% ({2}/{3})" -f $framework, ($lineRate * 100), $coveredLines, $lines.Count)
+        Write-Host ("{0}: IrisScript.Compiler and IrisScript.Core line coverage: {1:N2}% ({2}/{3})" -f $framework, ($lineRate * 100), $coveredLines, $lines.Count)
 
         if ($lineRate -lt $LineThreshold)
         {

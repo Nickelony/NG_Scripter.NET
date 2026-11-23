@@ -1,9 +1,9 @@
 # Producing the VB6 outputs
 
-The owner produces the VB6 outputs of [the golden corpus](../TRNGScriptCompiler.Tests/Fixtures/Corpus/README.md)
-and of [the quirks golden](../TRNGScriptCompiler.Tests/Fixtures/Quirks/README.md) with the instrumented NG Center
-build, which [the fixtures readme](../TRNGScriptCompiler.Tests/Fixtures/README.md#golden-provenance-the-instrumented-vb6-build)
-describes. One command compiles every workspace, run from `TRNGScriptCompiler.Tests\Fixtures`:
+The owner produces the VB6 outputs of [the golden corpus](../IrisScript.Tests/Fixtures/Corpus/README.md)
+and of [the quirks golden](../IrisScript.Tests/Fixtures/Quirks/README.md) with the instrumented NG Center
+build, which [the fixtures readme](../IrisScript.Tests/Fixtures/README.md#golden-provenance-the-instrumented-vb6-build)
+describes. One command compiles every workspace, run from `IrisScript.Tests\Fixtures`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Run-VB6Corpus.ps1 -NGCenterPath 'C:\NG_Center\NG_Center.exe'

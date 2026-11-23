@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "IrisScript",
+  "scopeName": "source.irisscript",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#section" },
+    { "include": "#directive" },
+    { "include": "#command" },
+    { "include": "#continuation" },
+    { "include": "#quoted" },
+    { "include": "#mnemonic" },
+    { "include": "#hex" },
+    { "include": "#value" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        { "name": "comment.line.semicolon.irisscript", "match": ";.*$" },
+        { "name": "comment.line.double-slash.irisscript", "match": "//(?!.*;).*$" }
+      ]
+    },
+    "section": {
+      "name": "entity.name.tag.section.irisscript",
+      "match": "^[ \\t]*\\[[^\\]\\r\\n]*\\]"
+    },
+    "directive": {
+      "name": "keyword.control.directive.irisscript",
+      "match": "(?i)^[ \\t]*#(?:define|first_id|include)(?=[ \\t\"]|$)"
+    },
+    "command": {
+      "match": "^[ \\t]*([A-Za-z_][A-Za-z0-9_]*)[ \\t]*(=)",
+      "captures": {
+        "1": { "name": "support.function.command.irisscript" },
+        "2": { "name": "keyword.operator.assignment.irisscript" }
+      }
+    },
+    "continuation": {
+      "name": "entity.other.attribute-name.command.irisscript",
+      "match": ">"
+    },
+    "quoted": {
+      "name": "string.quoted.double.irisscript",
+      "match": "\"[^\"\\r\\n]*\"?"
+    },
+    "mnemonic": {
+      "name": "constant.language.mnemonic.irisscript",
+      "match": "\\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\\b"
+    },
+    "hex": {
+      "name": "constant.numeric.hex.irisscript",
+      "match": "\\$[A-Fa-f0-9]+"
+    },
+    "value": {
+      "name": "string.unquoted.value.irisscript",
+      "match": "[\\w'.\\\\]+"
+    }
+  }
+}

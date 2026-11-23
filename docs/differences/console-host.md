@@ -45,3 +45,17 @@ The port reads the path of the command line this way:
 
 A file name other than `script.txt` would compile a file the command line does not name, and the port has no
 saved folder to fall back on. A failing exit code lets the batch file stop on a failed compile.
+
+## The name of the program
+
+The executable is `irisc`, the compiler of the IrisScript language, where the first builds of the port named it after the VB6
+compiler. A batch file that ran that executable calls `irisc.exe` instead, and the command line it passes compiles as before.
+
+Two texts that a user sees changed with the rename of the language:
+
+- The banner at the start of a compile reads `IrisScript Compiler (C# Edition)`, where it read `TRNG Script Compiler (C# Edition)`.
+- The first line of the log reads `IrisScript Compiler - Engine folder: <path>`, where it read
+  `TRNG Script Compiler - Engine folder: <path>`. A tool that matches the old text in the log, in `LastCompilerLog.txt` or in the
+  output of the host, looks for the new text.
+
+`--help` and `--version` name `irisc`, so `irisc --version` prints `irisc` and the version.

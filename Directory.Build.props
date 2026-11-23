@@ -47,22 +47,55 @@
 		CONTRIBUTING.md owns the checkout, the StanzaRepoRoot override and what CI runs.
 	-->
 	<PropertyGroup>
-		<StanzaRepoRoot Condition="'$(StanzaRepoRoot)' == ''"
-			>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\Stanza'))</StanzaRepoRoot>
+		<StanzaCheckout>$(StanzaRepoRoot)</StanzaCheckout>
+
+		<!--
+			Stanza is the style gate of this repository, so it gates only a build of this repository. A consumer that
+			builds a project of it as a ProjectReference, such as TombIDE, must not fail on a ZA finding. The build is
+			this repository's when it runs from this repository's own solution, from a folder of this repository without
+			any solution, which is a build of one project, or as a design-time build without a solution name. A solution
+			build hands its SolutionName to every project it builds, referenced ones included, and a consumer's solution
+			names another solution. A build of one consumer project names none, so its startup folder, which a
+			ProjectReference build keeps, tells it apart. A tool that loads the projects without building them, such as
+			`dotnet format` and the language server of an editor, runs design-time builds that carry no solution name and
+			start in a folder that the tool picks, so DesignTimeBuild stands in for the startup folder. A design-time build
+			never fails a build, so it shows the findings and breaks nothing. An explicit StanzaRepoRoot, a path or `none`,
+			overrides the detection.
+
+			The SolutionName test must stay in this file. The common targets, which Directory.Build.targets runs after,
+			default an unset SolutionName to `*Undefined*`, so a test moved there would never see it empty, and every
+			own build of one project would lose the rules without a failure. StanzaDetectionGuardTests pins the location.
+		-->
+		<StanzaOwnSolutionName>IrisScript</StanzaOwnSolutionName>
+		<StanzaRepositoryRoot>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)').ToLowerInvariant())</StanzaRepositoryRoot>
+		<StanzaStartupFolder>$([MSBuild]::EnsureTrailingSlash('$(MSBuildStartupDirectory)').ToLowerInvariant())</StanzaStartupFolder>
+		<StanzaOwnBuild Condition="'$(SolutionName)' == '$(StanzaOwnSolutionName)'">true</StanzaOwnBuild>
+		<StanzaOwnBuild Condition="'$(SolutionName)' == '' and '$(DesignTimeBuild)' == 'true'">true</StanzaOwnBuild>
+		<StanzaOwnBuild Condition="'$(SolutionName)' == '' and $(StanzaStartupFolder.StartsWith('$(StanzaRepositoryRoot)'))">true</StanzaOwnBuild>
+		<StanzaCheckout Condition="'$(StanzaCheckout)' == '' and '$(StanzaOwnBuild)' != 'true'">none</StanzaCheckout>
+		<StanzaCheckout Condition="'$(StanzaCheckout)' == ''">..\Stanza</StanzaCheckout>
+
+		<!--
+			A relative StanzaRepoRoot is taken from this folder, so every project and StanzaPinGuardTests, which reads
+			the baked value, name one folder. `none` stays as it is. A command-line -p:StanzaRepoRoot cannot be
+			reassigned here, so the evaluated path lives in StanzaCheckout.
+		-->
+		<StanzaCheckout Condition="'$(StanzaCheckout)' != 'none'"
+			>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '$(StanzaCheckout)'))</StanzaCheckout>
 	</PropertyGroup>
 
-	<ItemGroup Condition="Exists('$(StanzaRepoRoot)\src\Nickelony.Stanza.Analyzers\Nickelony.Stanza.Analyzers.csproj')">
+	<ItemGroup Condition="Exists('$(StanzaCheckout)\src\Nickelony.Stanza.Analyzers\Nickelony.Stanza.Analyzers.csproj')">
 		<ProjectReference
-			Include="$(StanzaRepoRoot)\src\Nickelony.Stanza.Analyzers\Nickelony.Stanza.Analyzers.csproj"
+			Include="$(StanzaCheckout)\src\Nickelony.Stanza.Analyzers\Nickelony.Stanza.Analyzers.csproj"
 			OutputItemType="Analyzer"
 			ReferenceOutputAssembly="false"
 			PrivateAssets="all"
 		/>
 	</ItemGroup>
 
-	<ItemGroup Condition="Exists('$(StanzaRepoRoot)\src\Nickelony.Stanza.Analyzers.CodeFixes\Nickelony.Stanza.Analyzers.CodeFixes.csproj')">
+	<ItemGroup Condition="Exists('$(StanzaCheckout)\src\Nickelony.Stanza.Analyzers.CodeFixes\Nickelony.Stanza.Analyzers.CodeFixes.csproj')">
 		<ProjectReference
-			Include="$(StanzaRepoRoot)\src\Nickelony.Stanza.Analyzers.CodeFixes\Nickelony.Stanza.Analyzers.CodeFixes.csproj"
+			Include="$(StanzaCheckout)\src\Nickelony.Stanza.Analyzers.CodeFixes\Nickelony.Stanza.Analyzers.CodeFixes.csproj"
 			OutputItemType="Analyzer"
 			ReferenceOutputAssembly="false"
 			PrivateAssets="all"

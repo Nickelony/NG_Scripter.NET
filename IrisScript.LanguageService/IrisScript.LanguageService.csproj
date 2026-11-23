@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- A malformed or misplaced XML doc fails the build; a missing one does not (see .editorconfig). -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<WarningsAsErrors>$(WarningsAsErrors);CS1570;CS1571;CS1572;CS1573;CS1574;CS1587</WarningsAsErrors>
+		<Description>UI-free IrisScript language service over the core of the IrisScript compiler, for an editor or a language server to embed.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- The service reads the tables of the core library through its internals, which LanguageServiceArchitectureTests lists, and never references the compiler. -->
+		<ProjectReference Include="..\IrisScript.Core\IrisScript.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The datasets and the grammar ship inside the assembly, so a host needs no data folder; the schemas stay beside the datasets for the tests. -->
+		<EmbeddedResource Include="ReferenceData\*.json" LogicalName="ReferenceData.%(Filename)%(Extension)" />
+		<EmbeddedResource Include="Grammar\*.json" LogicalName="Grammar.%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The tests compile against the internal implementation types. -->
+		<InternalsVisibleTo Include="IrisScript.Tests" />
+	</ItemGroup>
+</Project>

@@ -1,7 +1,10 @@
-# TRNG Script Compiler (.NET)
+# IrisScript Compiler (.NET)
 
-Byte-faithful C# port of the original VB6 compiler for Tomb Raider Next Generation (TRNG)
-scripts (`NG_Scripter`): a script VB6 compiled compiles to the same bytes, except where the
+IrisScript is the name of the script language of the classic Tomb Raider engines and of its toolchain, this compiler and its
+language service. It compiles for three dialects: TRNG, TR4 and TR5.
+
+The TRNG dialect reads the scripts of Tomb Raider Next Generation (TRNG) as the VB6 compiler of NG Center does.
+It writes the same bytes: a script VB6 compiled compiles to the same bytes, except where the
 [parity decision log](docs/PARITY-DECISIONS.md) records a deliberate divergence, as the
 [parity rules](CONVENTIONS.md#parity) state.
 It compiles `Script.txt`, its includes and its language files into the `Script.dat` and the main
@@ -23,7 +26,7 @@ the parity and coverage scripts and how to run a subset.
 ## Terms
 
 The pages name the folders and the file of a compile as below, and the XML docs of
-[`TRNGCompilerOptions`](TRNGScriptCompiler/Kernel/Runtime/TRNGCompilerOptions.cs) give what each option holds
+[`IrisScriptCompilerOptions`](IrisScript.Core/Kernel/Runtime/IrisScriptCompilerOptions.cs) give what each option holds
 and defaults to.
 
 | Term | Option property |
@@ -32,6 +35,7 @@ and defaults to.
 | Script folder | `ScriptDirectory` |
 | Plugin folder | `PluginDirectory` |
 | Constants file | `ConstantsFilePath` |
+| Dialect | `Dialect` |
 
 ## Inputs and outputs
 
@@ -45,7 +49,7 @@ A compile reads these files:
   section lists, with the `@file` texts of those files, which are looked up beside the language file that
   names them.
 - **Plugin folder:** the `Plugin*.script` files of the folders that the XML doc of
-  [`PluginDirectory`](TRNGScriptCompiler/Kernel/Runtime/TRNGCompilerOptions.cs) lists.
+  [`PluginDirectory`](IrisScript.Core/Kernel/Runtime/IrisScriptCompilerOptions.cs) lists.
 - **Plugin library:** the `.dll` that a `Plugin=` line names. A compile checks that it exists in the engine
   folder, warning when it does not and the plugin folder holds no script of that name, and never reads it.
 - **Constants file:** the NG command signatures and the global constants
@@ -63,30 +67,56 @@ replace the previous ones, which a failed compile leaves in place, and which fil
 [PD-82](docs/differences/language-files.md#pd-82-the-language-files-a-compile-writes) says which language
 files a compile writes.
 
+## Compile TR4 or TR5
+
+Set the dialect of the options to TR4 for a vanilla Tomb Raider 4 script, or to TR5 for the TR5 script.
+Every dialect reads a script as TRNG does, so a TR4 or TR5 script takes the syntax of TRNG without its NG layer.
+The dialects differ in the commands they have, and in the layout of the files that their engines load, which follows
+the DOS `script.exe` for TR4 and TR5.
+They take the classic commands alone, so they need the game folder to publish to and the script folder,
+and no constants file, `Objects.h` or plugin:
+
+```csharp
+using IrisScript;
+
+IrisScriptCompilerOptions options = IrisScriptCompilerOptions.CreateDefaults(
+    IrisScriptDialect.Tr4,
+    engineDirectoryPath: @"C:\Project\Engine",
+    scriptDirectoryPath: @"C:\Project\Script");
+
+CompileResult result = new IrisScriptCompiler().Compile(options);
+```
+
+`IrisScriptDialect.Tr5` builds the options of TR5 with the same call: `CreateDefaults` is the one entry point for every dialect,
+and it takes the constants file and the plugin folder only for a dialect that has the NG layer.
+A classic compile publishes `Script.dat` and the `.dat` of every language
+the script lists. [The TR4 dialect page](docs/TR4-DIALECT.md) says what the classic dialects take and leave out, and
+where a script reads another way than under `script.exe`.
+
 ## Run the console host
 
 ```powershell
-dotnet build .\TRNGScriptCompiler.Cli -c Release
+dotnet build .\IrisScript.Cli -c Release
 ```
 
-The build writes the console host, `NG_Scripter.exe` on Windows and `NG_Scripter` on Linux, to
-`TRNGScriptCompiler.Cli\bin\Release\<target framework>\`, beside the `scripter_constants.txt` it reads.
+The build writes the console host, `irisc.exe` on Windows and `irisc` on Linux, to
+`IrisScript.Cli\bin\Release\<target framework>\`, beside the `scripter_constants.txt` it reads.
 The host is framework-dependent, so the `net8.0` build needs the .NET 8 runtime and the `net10.0` build
 the .NET 10 runtime.
 
 Pass the engine folder, which holds `Objects.h` and the `script` folder with `Script.txt`,
-and add any option, such as the main language; `NG_Scripter --help` lists them all,
-and `NG_Scripter --version` prints the version and exits:
+and add any option, such as the main language; `irisc --help` lists them all,
+and `irisc --version` prints the version and exits:
 
 ```powershell
-NG_Scripter.exe C:\TRLE --main-language English
+irisc.exe C:\TRLE --main-language English
 ```
 
 - **Success:** the log goes to standard output, the last line reads `Compilation completed successfully`,
   and the engine folder holds the new `Script.dat` and main language `.dat`.
 - **Failure:** each error goes to standard error as `ERROR: Line 190 of SCRIPT.TXT: <message>`, then
   `Compilation failed` follows, and the engine folder keeps the outputs of the last successful compile.
-- **Interactive mode:** `NG_Scripter.exe` without arguments asks for the engine, script and plugin folders,
+- **Interactive mode:** `irisc.exe` without arguments asks for the engine, script and plugin folders,
   and waits for a key at the end.
 
 A compile exits with 0 when it succeeds, with 1 when it fails or when it succeeds but cannot write its `-Log`
@@ -94,13 +124,20 @@ file, and with 130 when Ctrl+C cancels it before the publication starts.
 [The architecture guide](docs/ARCHITECTURE.md#hosts) says which lines go to standard error
 and what Ctrl+C stops.
 
-The console host also takes the path of `script.txt` and the switches of NG Center's command line,
-so a batch file that passes that path and NG Center's switches runs with the port's executable in its place.
+The console host compiles the TRNG dialect unless `--dialect tr4` or `--dialect tr5` (`-d trng|tr4|tr5`) says otherwise, and those two
+dialects reject the switches of the NG layer (`--plugin-folder` and `--constants`) and `--main-language`, because they publish every language:
+
+```powershell
+irisc.exe C:\Project\Engine --dialect tr4 --script-folder C:\Project\Script
+```
+
+It also takes the path of `script.txt` and the switches of NG Center's command line,
+so a batch file that passes that path and NG Center's switches runs with `irisc` in place of NG Center's compiler.
 [PD-91](docs/differences/console-host.md#pd-91-ng-centers-command-line) lists the command lines
 that compile differently:
 
 ```powershell
-NG_Scripter.exe "C:\TRLE\script\script.txt" -NoMsgBox -Concise -Log -NoWait
+irisc.exe "C:\TRLE\script\script.txt" -NoMsgBox -Concise -Log -NoWait
 ```
 
 ## Releases
@@ -111,21 +148,22 @@ runtime. [CONTRIBUTING.md](CONTRIBUTING.md#release) says what a release runs.
 
 ## Embed the library
 
-The library ships no package: reference the `TRNGScriptCompiler` project from yours,
-which builds for the target frameworks of `Directory.Build.props`.
-`CreateDefaults` expects `scripter_constants.txt` beside the application, in `AppContext.BaseDirectory`,
+The library ships no package: reference the `IrisScript.Compiler` project from yours,
+which builds for the target frameworks of `Directory.Build.props`. It brings `IrisScript.Core`, the project that
+holds the kernel, the models, the constants, the plugins and the language, script and NG layers, as a transitive reference, so one reference is enough.
+`CreateDefaults` expects `scripter_constants.txt` beside the application, for the TRNG dialect, in `AppContext.BaseDirectory`,
 and the project reference copies the file there.
 
-`TRNGCompiler.Compile` analyzes the script, publishes the outputs and returns the result, and
-`TRNGCompiler.Analyze` checks a script without writing a file. `LogEntryProduced` streams each log line on the
+`IrisScriptCompiler.Compile` analyzes the script, publishes the outputs and returns the result, and
+`IrisScriptCompiler.Analyze` checks a script without writing a file. `LogEntryProduced` streams each log line on the
 thread that runs the call:
 
 ```csharp
-using TRNGScriptCompiler;
+using IrisScript;
 
-TRNGCompilerOptions options = TRNGCompilerOptions.CreateDefaults(@"C:\TRLE", mainLanguage: "English");
+IrisScriptCompilerOptions options = IrisScriptCompilerOptions.CreateDefaults(IrisScriptDialect.Trng, @"C:\TRLE", mainLanguage: "English");
 
-var compiler = new TRNGCompiler();
+var compiler = new IrisScriptCompiler();
 compiler.LogEntryProduced += (_, e) => Console.WriteLine(e.Entry.FormattedMessage);
 
 CompileResult result = compiler.Compile(options);
@@ -135,18 +173,18 @@ Console.WriteLine(result.Success ? "Published" : $"Failed with {errors} error(s)
 ```
 
 The padding of the NG security block takes its seed from the timer, so the bytes of two compiles of one script
-differ there unless `TRNGCompilerOptions.DeterministicSeed` is set ([PD-07](docs/PARITY-DECISIONS.md)).
+differ there unless `IrisScriptCompilerOptions.DeterministicSeed` is set ([PD-07](docs/PARITY-DECISIONS.md)).
 
 An editor that analyzes unsaved buffers uses `CompilationHost`. Each request cancels the one in flight, and a
 canceled result carries no diagnostics, so the editor drops it:
 
 ```csharp
-using TRNGScriptCompiler;
-using TRNGScriptCompiler.Hosting;
+using IrisScript;
+using IrisScript.Hosting;
 
 using var host = new CompilationHost();
 
-TRNGCompilerOptions options = TRNGCompilerOptions.CreateDefaults(@"C:\TRLE");
+IrisScriptCompilerOptions options = IrisScriptCompilerOptions.CreateDefaults(IrisScriptDialect.Trng, @"C:\TRLE");
 var dirtyFiles = new Dictionary<string, string> { [@"C:\TRLE\script\Script.txt"] = "[Options]\r\n" };
 
 DiagnosticsResult result = await host.GetDiagnosticsAsync(options, dirtyFiles);
@@ -156,7 +194,7 @@ if (!result.IsCanceled)
     foreach (CompilerDiagnostic diagnostic in result.Diagnostics)
     {
         string kind = diagnostic.Severity.ToString().ToLowerInvariant();
-        Console.WriteLine($"{kind} line {diagnostic.LineNumber}: {diagnostic.Message}");
+        Console.WriteLine($"{kind} {diagnostic.Code} line {diagnostic.LineNumber}: {diagnostic.Message}");
     }
 }
 ```
@@ -164,15 +202,35 @@ if (!result.IsCanceled)
 [The architecture guide](docs/ARCHITECTURE.md#hosts) describes the hosts with the rest of the
 [public surface](docs/ARCHITECTURE.md#public-surface).
 
+## Language service
+
+`IrisScript.LanguageService` gives an editor or a language server the IrisScript language features, read
+with the tables of `IrisScript.Core`, and the compiler never references it. It references the core and not
+the compiler, so a host that needs only the language features references this project alone. An editor that also
+compiles references it beside the compiler's:
+
+```csharp
+using IrisScript.LanguageService;
+
+var service = new IrisScriptLanguageService();
+var document = IrisScriptDocument.Parse("[Level]\r\nName= Coastal Ruins\r\n");
+
+foreach (IrisScriptSymbol symbol in service.GetDocumentSymbols(document))
+    Console.WriteLine($"{symbol.Kind} {symbol.Name}");
+```
+
+[The language service guide](docs/LANGUAGE-SERVICE.md) describes its requests, its data and its rules.
+
 ## Documentation
 
 - Read [the architecture guide](docs/ARCHITECTURE.md) and [the testing guide](docs/TESTING.md) for how the
   code and the suite are built.
+- Read [the TR4 dialect page](docs/TR4-DIALECT.md) for the classic-only mode and its goldens.
 - Read [the parity decision log](docs/PARITY-DECISIONS.md) and
   [the differences from VB6](docs/DIFFERENCES-FROM-VB6.md) for where the port departs from the VB6 compiler.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before a change, and [CONVENTIONS.md](CONVENTIONS.md)
   and [STYLEGUIDE.md](STYLEGUIDE.md) for the rules it keeps.
-- Read [the fixtures readme](TRNGScriptCompiler.Tests/Fixtures/README.md) for the golden fixtures' provenance.
+- Read [the fixtures readme](IrisScript.Tests/Fixtures/README.md) for the golden fixtures' provenance.
 
 ## License
 

@@ -1,0 +1,739 @@
+[PSXExtensions]
+Level= .PSX
+Cut= .CUT
+FMV= .FMV
+
+[PCExtensions]
+Level= .TR4
+Cut= .TR4
+FMV= .BIK
+
+[Language]
+File= 0, ENGLISH.TXT
+
+[Options]
+Title= ENABLED
+
+[Title]
+LoadCamera= 1, 2, 3, 4, 5, 6, 7
+Level= DATA\TITLE, 104
+
+[Level]
+Name= Level number 1
+LoadCamera= 1, 2, 3, 4, 5, 6, 1
+Horizon= ENABLED
+Level= DATA\LEVEL1, 101
+
+[Level]
+Name= Level number 2
+LoadCamera= 2, 2, 3, 4, 5, 6, 2
+Horizon= ENABLED
+Level= DATA\LEVEL2, 102
+
+[Level]
+Name= Level number 3
+LoadCamera= 3, 2, 3, 4, 5, 6, 3
+Horizon= ENABLED
+Level= DATA\LEVEL3, 103
+
+[Level]
+Name= Level number 4
+LoadCamera= 4, 2, 3, 4, 5, 6, 4
+Horizon= ENABLED
+Level= DATA\LEVEL4, 104
+
+[Level]
+Name= Level number 5
+LoadCamera= 5, 2, 3, 4, 5, 6, 5
+Horizon= ENABLED
+Level= DATA\LEVEL5, 105
+
+[Level]
+Name= Level number 6
+LoadCamera= 6, 2, 3, 4, 5, 6, 6
+Horizon= ENABLED
+Level= DATA\LEVEL6, 106
+
+[Level]
+Name= Level number 7
+LoadCamera= 7, 2, 3, 4, 5, 6, 7
+Horizon= ENABLED
+Level= DATA\LEVEL7, 107
+
+[Level]
+Name= Level number 8
+LoadCamera= 8, 2, 3, 4, 5, 6, 8
+Horizon= ENABLED
+Level= DATA\LEVEL8, 108
+
+[Level]
+Name= Level number 9
+LoadCamera= 9, 2, 3, 4, 5, 6, 9
+Horizon= ENABLED
+Level= DATA\LEVEL9, 109
+
+[Level]
+Name= Level number 10
+LoadCamera= 10, 2, 3, 4, 5, 6, 10
+Horizon= ENABLED
+Level= DATA\LEVEL10, 110
+
+[Level]
+Name= Level number 11
+LoadCamera= 11, 2, 3, 4, 5, 6, 11
+Horizon= ENABLED
+Level= DATA\LEVEL11, 111
+
+[Level]
+Name= Level number 12
+LoadCamera= 12, 2, 3, 4, 5, 6, 12
+Horizon= ENABLED
+Level= DATA\LEVEL12, 112
+
+[Level]
+Name= Level number 13
+LoadCamera= 13, 2, 3, 4, 5, 6, 13
+Horizon= ENABLED
+Level= DATA\LEVEL13, 113
+
+[Level]
+Name= Level number 14
+LoadCamera= 14, 2, 3, 4, 5, 6, 14
+Horizon= ENABLED
+Level= DATA\LEVEL14, 114
+
+[Level]
+Name= Level number 15
+LoadCamera= 15, 2, 3, 4, 5, 6, 15
+Horizon= ENABLED
+Level= DATA\LEVEL15, 115
+
+[Level]
+Name= Level number 16
+LoadCamera= 16, 2, 3, 4, 5, 6, 16
+Horizon= ENABLED
+Level= DATA\LEVEL16, 116
+
+[Level]
+Name= Level number 17
+LoadCamera= 17, 2, 3, 4, 5, 6, 17
+Horizon= ENABLED
+Level= DATA\LEVEL17, 117
+
+[Level]
+Name= Level number 18
+LoadCamera= 18, 2, 3, 4, 5, 6, 18
+Horizon= ENABLED
+Level= DATA\LEVEL18, 118
+
+[Level]
+Name= Level number 19
+LoadCamera= 19, 2, 3, 4, 5, 6, 19
+Horizon= ENABLED
+Level= DATA\LEVEL19, 119
+
+[Level]
+Name= Level number 20
+LoadCamera= 20, 2, 3, 4, 5, 6, 20
+Horizon= ENABLED
+Level= DATA\LEVEL20, 120
+
+[Level]
+Name= Level number 21
+LoadCamera= 21, 2, 3, 4, 5, 6, 21
+Horizon= ENABLED
+Level= DATA\LEVEL21, 121
+
+[Level]
+Name= Level number 22
+LoadCamera= 22, 2, 3, 4, 5, 6, 22
+Horizon= ENABLED
+Level= DATA\LEVEL22, 122
+
+[Level]
+Name= Level number 23
+LoadCamera= 23, 2, 3, 4, 5, 6, 23
+Horizon= ENABLED
+Level= DATA\LEVEL23, 123
+
+[Level]
+Name= Level number 24
+LoadCamera= 24, 2, 3, 4, 5, 6, 24
+Horizon= ENABLED
+Level= DATA\LEVEL24, 124
+
+[Level]
+Name= Level number 25
+LoadCamera= 25, 2, 3, 4, 5, 6, 25
+Horizon= ENABLED
+Level= DATA\LEVEL25, 125
+
+[Level]
+Name= Level number 26
+LoadCamera= 26, 2, 3, 4, 5, 6, 26
+Horizon= ENABLED
+Level= DATA\LEVEL26, 126
+
+[Level]
+Name= Level number 27
+LoadCamera= 27, 2, 3, 4, 5, 6, 27
+Horizon= ENABLED
+Level= DATA\LEVEL27, 127
+
+[Level]
+Name= Level number 28
+LoadCamera= 28, 2, 3, 4, 5, 6, 28
+Horizon= ENABLED
+Level= DATA\LEVEL28, 128
+
+[Level]
+Name= Level number 29
+LoadCamera= 29, 2, 3, 4, 5, 6, 29
+Horizon= ENABLED
+Level= DATA\LEVEL29, 129
+
+[Level]
+Name= Level number 30
+LoadCamera= 30, 2, 3, 4, 5, 6, 30
+Horizon= ENABLED
+Level= DATA\LEVEL30, 130
+
+[Level]
+Name= Level number 31
+LoadCamera= 31, 2, 3, 4, 5, 6, 31
+Horizon= ENABLED
+Level= DATA\LEVEL31, 131
+
+[Level]
+Name= Level number 32
+LoadCamera= 32, 2, 3, 4, 5, 6, 32
+Horizon= ENABLED
+Level= DATA\LEVEL32, 132
+
+[Level]
+Name= Level number 33
+LoadCamera= 33, 2, 3, 4, 5, 6, 33
+Horizon= ENABLED
+Level= DATA\LEVEL33, 133
+
+[Level]
+Name= Level number 34
+LoadCamera= 34, 2, 3, 4, 5, 6, 34
+Horizon= ENABLED
+Level= DATA\LEVEL34, 134
+
+[Level]
+Name= Level number 35
+LoadCamera= 35, 2, 3, 4, 5, 6, 35
+Horizon= ENABLED
+Level= DATA\LEVEL35, 135
+
+[Level]
+Name= Level number 36
+LoadCamera= 36, 2, 3, 4, 5, 6, 36
+Horizon= ENABLED
+Level= DATA\LEVEL36, 136
+
+[Level]
+Name= Level number 37
+LoadCamera= 37, 2, 3, 4, 5, 6, 37
+Horizon= ENABLED
+Level= DATA\LEVEL37, 137
+
+[Level]
+Name= Level number 38
+LoadCamera= 38, 2, 3, 4, 5, 6, 38
+Horizon= ENABLED
+Level= DATA\LEVEL38, 138
+
+[Level]
+Name= Level number 39
+LoadCamera= 39, 2, 3, 4, 5, 6, 39
+Horizon= ENABLED
+Level= DATA\LEVEL39, 139
+
+[Level]
+Name= Level number 40
+LoadCamera= 40, 2, 3, 4, 5, 6, 40
+Horizon= ENABLED
+Level= DATA\LEVEL40, 140
+
+[Level]
+Name= Level number 41
+LoadCamera= 41, 2, 3, 4, 5, 6, 41
+Horizon= ENABLED
+Level= DATA\LEVEL41, 141
+
+[Level]
+Name= Level number 42
+LoadCamera= 42, 2, 3, 4, 5, 6, 42
+Horizon= ENABLED
+Level= DATA\LEVEL42, 142
+
+[Level]
+Name= Level number 43
+LoadCamera= 43, 2, 3, 4, 5, 6, 43
+Horizon= ENABLED
+Level= DATA\LEVEL43, 143
+
+[Level]
+Name= Level number 44
+LoadCamera= 44, 2, 3, 4, 5, 6, 44
+Horizon= ENABLED
+Level= DATA\LEVEL44, 144
+
+[Level]
+Name= Level number 45
+LoadCamera= 45, 2, 3, 4, 5, 6, 45
+Horizon= ENABLED
+Level= DATA\LEVEL45, 145
+
+[Level]
+Name= Level number 46
+LoadCamera= 46, 2, 3, 4, 5, 6, 46
+Horizon= ENABLED
+Level= DATA\LEVEL46, 146
+
+[Level]
+Name= Level number 47
+LoadCamera= 47, 2, 3, 4, 5, 6, 47
+Horizon= ENABLED
+Level= DATA\LEVEL47, 147
+
+[Level]
+Name= Level number 48
+LoadCamera= 48, 2, 3, 4, 5, 6, 48
+Horizon= ENABLED
+Level= DATA\LEVEL48, 148
+
+[Level]
+Name= Level number 49
+LoadCamera= 49, 2, 3, 4, 5, 6, 49
+Horizon= ENABLED
+Level= DATA\LEVEL49, 149
+
+[Level]
+Name= Level number 50
+LoadCamera= 50, 2, 3, 4, 5, 6, 50
+Horizon= ENABLED
+Level= DATA\LEVEL50, 150
+
+[Level]
+Name= Level number 51
+LoadCamera= 51, 2, 3, 4, 5, 6, 51
+Horizon= ENABLED
+Level= DATA\LEVEL51, 151
+
+[Level]
+Name= Level number 52
+LoadCamera= 52, 2, 3, 4, 5, 6, 52
+Horizon= ENABLED
+Level= DATA\LEVEL52, 152
+
+[Level]
+Name= Level number 53
+LoadCamera= 53, 2, 3, 4, 5, 6, 53
+Horizon= ENABLED
+Level= DATA\LEVEL53, 153
+
+[Level]
+Name= Level number 54
+LoadCamera= 54, 2, 3, 4, 5, 6, 54
+Horizon= ENABLED
+Level= DATA\LEVEL54, 154
+
+[Level]
+Name= Level number 55
+LoadCamera= 55, 2, 3, 4, 5, 6, 55
+Horizon= ENABLED
+Level= DATA\LEVEL55, 155
+
+[Level]
+Name= Level number 56
+LoadCamera= 56, 2, 3, 4, 5, 6, 56
+Horizon= ENABLED
+Level= DATA\LEVEL56, 156
+
+[Level]
+Name= Level number 57
+LoadCamera= 57, 2, 3, 4, 5, 6, 57
+Horizon= ENABLED
+Level= DATA\LEVEL57, 157
+
+[Level]
+Name= Level number 58
+LoadCamera= 58, 2, 3, 4, 5, 6, 58
+Horizon= ENABLED
+Level= DATA\LEVEL58, 158
+
+[Level]
+Name= Level number 59
+LoadCamera= 59, 2, 3, 4, 5, 6, 59
+Horizon= ENABLED
+Level= DATA\LEVEL59, 159
+
+[Level]
+Name= Level number 60
+LoadCamera= 60, 2, 3, 4, 5, 6, 0
+Horizon= ENABLED
+Level= DATA\LEVEL60, 160
+
+[Level]
+Name= Level number 61
+LoadCamera= 61, 2, 3, 4, 5, 6, 1
+Horizon= ENABLED
+Level= DATA\LEVEL61, 161
+
+[Level]
+Name= Level number 62
+LoadCamera= 62, 2, 3, 4, 5, 6, 2
+Horizon= ENABLED
+Level= DATA\LEVEL62, 162
+
+[Level]
+Name= Level number 63
+LoadCamera= 63, 2, 3, 4, 5, 6, 3
+Horizon= ENABLED
+Level= DATA\LEVEL63, 163
+
+[Level]
+Name= Level number 64
+LoadCamera= 64, 2, 3, 4, 5, 6, 4
+Horizon= ENABLED
+Level= DATA\LEVEL64, 164
+
+[Level]
+Name= Level number 65
+LoadCamera= 65, 2, 3, 4, 5, 6, 5
+Horizon= ENABLED
+Level= DATA\LEVEL65, 165
+
+[Level]
+Name= Level number 66
+LoadCamera= 66, 2, 3, 4, 5, 6, 6
+Horizon= ENABLED
+Level= DATA\LEVEL66, 166
+
+[Level]
+Name= Level number 67
+LoadCamera= 67, 2, 3, 4, 5, 6, 7
+Horizon= ENABLED
+Level= DATA\LEVEL67, 167
+
+[Level]
+Name= Level number 68
+LoadCamera= 68, 2, 3, 4, 5, 6, 8
+Horizon= ENABLED
+Level= DATA\LEVEL68, 168
+
+[Level]
+Name= Level number 69
+LoadCamera= 69, 2, 3, 4, 5, 6, 9
+Horizon= ENABLED
+Level= DATA\LEVEL69, 169
+
+[Level]
+Name= Level number 70
+LoadCamera= 70, 2, 3, 4, 5, 6, 10
+Horizon= ENABLED
+Level= DATA\LEVEL70, 170
+
+[Level]
+Name= Level number 71
+LoadCamera= 71, 2, 3, 4, 5, 6, 11
+Horizon= ENABLED
+Level= DATA\LEVEL71, 171
+
+[Level]
+Name= Level number 72
+LoadCamera= 72, 2, 3, 4, 5, 6, 12
+Horizon= ENABLED
+Level= DATA\LEVEL72, 172
+
+[Level]
+Name= Level number 73
+LoadCamera= 73, 2, 3, 4, 5, 6, 13
+Horizon= ENABLED
+Level= DATA\LEVEL73, 173
+
+[Level]
+Name= Level number 74
+LoadCamera= 74, 2, 3, 4, 5, 6, 14
+Horizon= ENABLED
+Level= DATA\LEVEL74, 174
+
+[Level]
+Name= Level number 75
+LoadCamera= 75, 2, 3, 4, 5, 6, 15
+Horizon= ENABLED
+Level= DATA\LEVEL75, 175
+
+[Level]
+Name= Level number 76
+LoadCamera= 76, 2, 3, 4, 5, 6, 16
+Horizon= ENABLED
+Level= DATA\LEVEL76, 176
+
+[Level]
+Name= Level number 77
+LoadCamera= 77, 2, 3, 4, 5, 6, 17
+Horizon= ENABLED
+Level= DATA\LEVEL77, 177
+
+[Level]
+Name= Level number 78
+LoadCamera= 78, 2, 3, 4, 5, 6, 18
+Horizon= ENABLED
+Level= DATA\LEVEL78, 178
+
+[Level]
+Name= Level number 79
+LoadCamera= 79, 2, 3, 4, 5, 6, 19
+Horizon= ENABLED
+Level= DATA\LEVEL79, 179
+
+[Level]
+Name= Level number 80
+LoadCamera= 80, 2, 3, 4, 5, 6, 20
+Horizon= ENABLED
+Level= DATA\LEVEL80, 180
+
+[Level]
+Name= Level number 81
+LoadCamera= 81, 2, 3, 4, 5, 6, 21
+Horizon= ENABLED
+Level= DATA\LEVEL81, 181
+
+[Level]
+Name= Level number 82
+LoadCamera= 82, 2, 3, 4, 5, 6, 22
+Horizon= ENABLED
+Level= DATA\LEVEL82, 182
+
+[Level]
+Name= Level number 83
+LoadCamera= 83, 2, 3, 4, 5, 6, 23
+Horizon= ENABLED
+Level= DATA\LEVEL83, 183
+
+[Level]
+Name= Level number 84
+LoadCamera= 84, 2, 3, 4, 5, 6, 24
+Horizon= ENABLED
+Level= DATA\LEVEL84, 184
+
+[Level]
+Name= Level number 85
+LoadCamera= 85, 2, 3, 4, 5, 6, 25
+Horizon= ENABLED
+Level= DATA\LEVEL85, 185
+
+[Level]
+Name= Level number 86
+LoadCamera= 86, 2, 3, 4, 5, 6, 26
+Horizon= ENABLED
+Level= DATA\LEVEL86, 186
+
+[Level]
+Name= Level number 87
+LoadCamera= 87, 2, 3, 4, 5, 6, 27
+Horizon= ENABLED
+Level= DATA\LEVEL87, 187
+
+[Level]
+Name= Level number 88
+LoadCamera= 88, 2, 3, 4, 5, 6, 28
+Horizon= ENABLED
+Level= DATA\LEVEL88, 188
+
+[Level]
+Name= Level number 89
+LoadCamera= 89, 2, 3, 4, 5, 6, 29
+Horizon= ENABLED
+Level= DATA\LEVEL89, 189
+
+[Level]
+Name= Level number 90
+LoadCamera= 90, 2, 3, 4, 5, 6, 30
+Horizon= ENABLED
+Level= DATA\LEVEL90, 190
+
+[Level]
+Name= Level number 91
+LoadCamera= 91, 2, 3, 4, 5, 6, 31
+Horizon= ENABLED
+Level= DATA\LEVEL91, 191
+
+[Level]
+Name= Level number 92
+LoadCamera= 92, 2, 3, 4, 5, 6, 32
+Horizon= ENABLED
+Level= DATA\LEVEL92, 192
+
+[Level]
+Name= Level number 93
+LoadCamera= 93, 2, 3, 4, 5, 6, 33
+Horizon= ENABLED
+Level= DATA\LEVEL93, 193
+
+[Level]
+Name= Level number 94
+LoadCamera= 94, 2, 3, 4, 5, 6, 34
+Horizon= ENABLED
+Level= DATA\LEVEL94, 194
+
+[Level]
+Name= Level number 95
+LoadCamera= 95, 2, 3, 4, 5, 6, 35
+Horizon= ENABLED
+Level= DATA\LEVEL95, 195
+
+[Level]
+Name= Level number 96
+LoadCamera= 96, 2, 3, 4, 5, 6, 36
+Horizon= ENABLED
+Level= DATA\LEVEL96, 196
+
+[Level]
+Name= Level number 97
+LoadCamera= 97, 2, 3, 4, 5, 6, 37
+Horizon= ENABLED
+Level= DATA\LEVEL97, 197
+
+[Level]
+Name= Level number 98
+LoadCamera= 98, 2, 3, 4, 5, 6, 38
+Horizon= ENABLED
+Level= DATA\LEVEL98, 198
+
+[Level]
+Name= Level number 99
+LoadCamera= 99, 2, 3, 4, 5, 6, 39
+Horizon= ENABLED
+Level= DATA\LEVEL99, 199
+
+[Level]
+Name= Level number 100
+LoadCamera= 100, 2, 3, 4, 5, 6, 40
+Horizon= ENABLED
+Level= DATA\LEVEL100, 100
+
+[Level]
+Name= Level number 101
+LoadCamera= 101, 2, 3, 4, 5, 6, 41
+Horizon= ENABLED
+Level= DATA\LEVEL101, 101
+
+[Level]
+Name= Level number 102
+LoadCamera= 102, 2, 3, 4, 5, 6, 42
+Horizon= ENABLED
+Level= DATA\LEVEL102, 102
+
+[Level]
+Name= Level number 103
+LoadCamera= 103, 2, 3, 4, 5, 6, 43
+Horizon= ENABLED
+Level= DATA\LEVEL103, 103
+
+[Level]
+Name= Level number 104
+LoadCamera= 104, 2, 3, 4, 5, 6, 44
+Horizon= ENABLED
+Level= DATA\LEVEL104, 104
+
+[Level]
+Name= Level number 105
+LoadCamera= 105, 2, 3, 4, 5, 6, 45
+Horizon= ENABLED
+Level= DATA\LEVEL105, 105
+
+[Level]
+Name= Level number 106
+LoadCamera= 106, 2, 3, 4, 5, 6, 46
+Horizon= ENABLED
+Level= DATA\LEVEL106, 106
+
+[Level]
+Name= Level number 107
+LoadCamera= 107, 2, 3, 4, 5, 6, 47
+Horizon= ENABLED
+Level= DATA\LEVEL107, 107
+
+[Level]
+Name= Level number 108
+LoadCamera= 108, 2, 3, 4, 5, 6, 48
+Horizon= ENABLED
+Level= DATA\LEVEL108, 108
+
+[Level]
+Name= Level number 109
+LoadCamera= 109, 2, 3, 4, 5, 6, 49
+Horizon= ENABLED
+Level= DATA\LEVEL109, 109
+
+[Level]
+Name= Level number 110
+LoadCamera= 110, 2, 3, 4, 5, 6, 50
+Horizon= ENABLED
+Level= DATA\LEVEL110, 110
+
+[Level]
+Name= Level number 111
+LoadCamera= 111, 2, 3, 4, 5, 6, 51
+Horizon= ENABLED
+Level= DATA\LEVEL111, 111
+
+[Level]
+Name= Level number 112
+LoadCamera= 112, 2, 3, 4, 5, 6, 52
+Horizon= ENABLED
+Level= DATA\LEVEL112, 112
+
+[Level]
+Name= Level number 113
+LoadCamera= 113, 2, 3, 4, 5, 6, 53
+Horizon= ENABLED
+Level= DATA\LEVEL113, 113
+
+[Level]
+Name= Level number 114
+LoadCamera= 114, 2, 3, 4, 5, 6, 54
+Horizon= ENABLED
+Level= DATA\LEVEL114, 114
+
+[Level]
+Name= Level number 115
+LoadCamera= 115, 2, 3, 4, 5, 6, 55
+Horizon= ENABLED
+Level= DATA\LEVEL115, 115
+
+[Level]
+Name= Level number 116
+LoadCamera= 116, 2, 3, 4, 5, 6, 56
+Horizon= ENABLED
+Level= DATA\LEVEL116, 116
+
+[Level]
+Name= Level number 117
+LoadCamera= 117, 2, 3, 4, 5, 6, 57
+Horizon= ENABLED
+Level= DATA\LEVEL117, 117
+
+[Level]
+Name= Level number 118
+LoadCamera= 118, 2, 3, 4, 5, 6, 58
+Horizon= ENABLED
+Level= DATA\LEVEL118, 118
+
+[Level]
+Name= Level number 119
+LoadCamera= 119, 2, 3, 4, 5, 6, 59
+Horizon= ENABLED
+Level= DATA\LEVEL119, 119
+
+[Level]
+Name= Level number 120
+LoadCamera= 120, 2, 3, 4, 5, 6, 0
+Horizon= ENABLED
+Level= DATA\LEVEL120, 120

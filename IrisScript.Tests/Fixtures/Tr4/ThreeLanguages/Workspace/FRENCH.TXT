@@ -1,0 +1,14 @@
+[Strings]
+Titre
+Le Premier Niveau
+Clé d'argent
+Bienvenue au premier niveau
+Quitter
+
+[PSXStrings]
+PSX Oui
+PSX Non
+
+[PCStrings]
+Configuration
+Quitter le jeu à bientôt
