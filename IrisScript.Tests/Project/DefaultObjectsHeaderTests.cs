@@ -192,6 +192,19 @@ public sealed class DefaultObjectsHeaderTests
 	}
 
 	[TestMethod]
+	public void DefaultThatIsTheEnginePathInAnotherCase_GivesTheWarningThatNamesItOnce()
+	{
+		using TestWorkspace workspace = TestWorkspace.CreateCompilable();
+
+		string enginePath = workspace.PathOf("Objects.h");
+		TestCompileResult result = workspace.Compile(workspace.CreateOptions() with { DefaultObjectsHeaderPath = enginePath.ToUpperInvariant() });
+
+		CompilerDiagnostic warning = result.Diagnostics.Single(diagnostic => diagnostic.Code == DiagnosticIds.ObjectsHNotFound);
+
+		Assert.AreEqual($"Objects.h was not found: {enginePath}", warning.Message);
+	}
+
+	[TestMethod]
 	public void EnvironmentIsNotCurrent_ForAnotherDefaultPath()
 	{
 		// The engine header exists, so only the comparison of the default paths can tell the two options apart.

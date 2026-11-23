@@ -694,3 +694,8 @@ Verdict: all nine findings are fixed, and the fixes introduce no bug in the norm
 leave the cache stale when an engine `Objects.h` appears on disk or in the overlay, when the default's content changes or it is
 deleted, when the default path option changes, or when the engine folder is renamed. The one stale case is the case-sensitive one,
 which is documented but too narrowly (N1). N2 is a missing pin.
+
+Fixed after the verification: N1, the limitation bullet in `docs/LANGUAGE-SERVICE.md` now names its real scope (only the
+resolved engine path is watched, a case-only folder rename included) and drops the advice to touch the file; N2,
+`DefaultThatIsTheEnginePathInAnotherCase_GivesTheWarningThatNamesItOnce` pins the case-insensitive comparison (it fails
+with `StringComparison.Ordinal`).

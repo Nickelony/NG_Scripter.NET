@@ -184,8 +184,10 @@ A check stats the inputs through the resolved paths of the load, which took abou
 It resolves the paths again only when an input reads as missing, where a read parses every input. An engine `Objects.h`
 that is missing while the default header is read does not count, so a project that ships none stays on the fast path.
 
-- While the default header is read, an engine `Objects.h` that appears under another case than `Objects.h`, on a file system that
-  tells the two apart, is seen once another input changes. Touch the file or pass its text through the overlay.
+- While the default header is read, on a file system that tells cases apart, the cache watches only the engine path
+  that the load resolved. An engine `Objects.h` under another case, or one in an engine folder renamed only in case,
+  is seen once another input changes, such as the default header or the constants file; touching the new file does
+  not help. A compile always reads it.
 - A file replaced by one of the same size and last write time, as a copy that keeps the time does, is not seen on
   disk. A host that edits files that way touches the file or passes its text through the overlay.
 - The cache holds one environment, so a host that alternates between two projects keeps one cache for each.
