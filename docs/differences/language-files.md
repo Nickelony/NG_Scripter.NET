@@ -142,9 +142,16 @@ to misread:
 
 - a line of spaces or a tag alone, which counts as an empty string;
 - a bracketed line that is not one of the four section headers, which is a string;
-- a tag that is not upper-case letters, digits and `_` with at least one letter, such as `Note:` in
-  `Note: text`, which VB6 removes from the written text (`Module1.bas:2244-2263`). The warning names the fix:
-  a dummy tag in front, as in `T:Note: text`.
+- a tag that is not a label, such as `12:` in `12:30`, `Re-Do:` in `Re-Do:text` or the empty tag of `:Hello`,
+  which VB6 removes from the written text (`Module1.bas:2244-2263`). The warning names the fix: a dummy tag in
+  front, as in `T:12:30`.
+
+A label is an identifier of any case: an ASCII letter, then letters, digits and `_`, as in `QuestItem1:Amulet Of Horus`.
+The language files of a new TRNG or TR4 project label strings this way, and the game shows the text after the
+label, so removing a label is the use of the syntax and earns no warning. This holds for `Note: text` too: the text
+before the first `:` is removed whatever it holds, so the rule that never flags such a file is no warning for any
+identifier. A tag of digits only, an empty tag or a tag with another character is more likely prose or data, such as a
+time or a ratio, so those keep the warning.
 
 ## PD-64: the default main language
 

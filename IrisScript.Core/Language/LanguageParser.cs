@@ -358,8 +358,9 @@ internal sealed class LanguageParser
 	{
 		string trimmed = line.Trim(' ');
 
-		// VB6 removes any leading word that ends in ':' (Module1.bas:2244-2263), while its comment calls a tag upper case (:2168-2169).
-		if (specialTag.Length > 0 && !IsUpperCaseTag(specialTag.AsSpan(0, specialTag.Length - 1)))
+		// VB6 removes any leading word that ends in ':' (Module1.bas:2244-2263). A word that is an identifier, in any case, is a label
+		// of the string, as in 'QuestItem1:Amulet Of Horus', and is no surprise; any other word, such as 12 in '12:30', may be text.
+		if (specialTag.Length > 0 && !IsLabel(specialTag.AsSpan(0, specialTag.Length - 1)))
 		{
 			_diagnostics.Warning(
 				DiagnosticIds.TagRemovedFromText,
@@ -377,21 +378,20 @@ internal sealed class LanguageParser
 	}
 
 	/// <summary>
-	/// Determines whether a tag name is upper-case letters, digits and <c>_</c>, with at least one letter.
+	/// Determines whether a tag name is a label: an identifier of an ASCII letter, then letters, digits and <c>_</c>, in any case.
 	/// </summary>
-	private static bool IsUpperCaseTag(ReadOnlySpan<char> name)
+	private static bool IsLabel(ReadOnlySpan<char> name)
 	{
-		bool hasLetter = false;
+		if (name.IsEmpty || !char.IsAsciiLetter(name[0]))
+			return false;
 
-		foreach (char character in name)
+		foreach (char character in name[1..])
 		{
-			if (char.IsAsciiLetterUpper(character))
-				hasLetter = true;
-			else if (!char.IsAsciiDigit(character) && character != '_')
+			if (!char.IsAsciiLetterOrDigit(character) && character != '_')
 				return false;
 		}
 
-		return hasLetter;
+		return true;
 	}
 
 	/// <summary>

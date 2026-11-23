@@ -96,8 +96,12 @@ public sealed class LanguageParserTests
 	[DataRow("NOTE:", "The line 'NOTE:' counts as an empty string, which takes an index of its own")]
 	[DataRow("[Bracketed Note]", "The line '[Bracketed Note]' is not a section header, so it counts as a string")]
 	[DataRow(
-		"Note: text",
-		"'Note:' at the start of 'Note: text' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:Note: text'"
+		"2nd:text",
+		"'2nd:' at the start of '2nd:text' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:2nd:text'"
+	)]
+	[DataRow(
+		"Re-Do:text",
+		"'Re-Do:' at the start of 'Re-Do:text' is removed from the text as a tag; if the text is meant to start with it, put a dummy tag in front, as in 'T:Re-Do:text'"
 	)]
 	[DataRow(
 		"12:30",
@@ -110,7 +114,8 @@ public sealed class LanguageParserTests
 	public void LineThatReadsAsSomethingElse_Warns(string line, string expectedWarning)
 	{
 		// PD-59: VB6 counts a line of spaces and a tag alone as an empty string (Module1.bas:2012), a bracketed line other than a header as
-		// a string (:2015-2018), and removes any leading word that ends in ':' as a tag (:2244-2263), all without a word.
+		// a string (:2015-2018), and removes any leading word that ends in ':' as a tag (:2244-2263), all without a word. The port warns
+		// about a tag that is no identifier: digits first, an empty tag, or a character other than a letter, a digit and '_'.
 		(LanguageParser? parser, CompilerLog? logger) = CreateParser(out DiagnosticSink diagnostics);
 
 		LanguageData? data = parser.Parse("English.txt", $"[Strings]\nA\n{line}\nB\n");
@@ -125,13 +130,56 @@ public sealed class LanguageParserTests
 	[TestCategory("Fast")]
 	[DataRow("NOTE: text")]
 	[DataRow("T2_X: text")]
+	[DataRow("Note: text")]
+	[DataRow("QuestItem1:Amulet Of Horus")]
+	[DataRow("a:b")]
 	[DataRow("Plain text")]
-	public void UpperCaseTagOrPlainText_DoesNotWarn(string line)
+	[DataRow("Plain text: with a colon after a space")]
+	public void LabelOrPlainText_DoesNotWarn(string line)
 	{
+		// A tag that is an identifier, in any case, labels the string, so removing it is no surprise.
+
 		(LanguageParser? parser, CompilerLog _) = CreateParser(out DiagnosticSink diagnostics);
 
 		Assert.IsNotNull(parser.Parse("English.txt", $"[Strings]\n{line}\n"));
 		DiagnosticAssert.NoDiagnostics(diagnostics.Recorded);
+	}
+
+	[TestMethod]
+	[TestCategory("Fast")]
+	public void StringLabelsOfAnyCase_AreStrippedWithoutWarning()
+	{
+		// TRLE's language files label strings with identifiers of any case, as in "QuestItem1:Amulet Of Horus", and the label is not
+		// part of the written text (Module1.bas:2244-2263). Each of these lines is a label of a stock string.
+		string[] labels = ["QuestItem1", "QuestItem2", "QuestItem3", "QuestItem4", "QuestItem5", "QuestItem6", "RULES1", "BSELECT", "TEAM10"];
+		string[] texts = ["Amulet Of Horus", "Breast Plate", "Left Greave", "Right Greave", "Left Gauntlet", "Right Gauntlet", "Rules", "Select", "Pete"];
+
+		(LanguageParser? parser, CompilerLog logger) = CreateParser(out DiagnosticSink diagnostics);
+
+		string lines = string.Join('\n', labels.Zip(texts, (label, text) => $"{label}:{text}"));
+		LanguageData? data = parser.Parse("English.txt", $"[Strings]\n{lines}\n");
+
+		Assert.IsNotNull(data, logger.GetText());
+		DiagnosticAssert.NoDiagnostics(diagnostics.Recorded);
+
+		// Written as the texts alone: counts (9,0,0), sizes of the terminated strings, then one offset per string.
+		byte[][] written = [.. texts.Select(text => (byte[])[.. Encoding.ASCII.GetBytes(text).Select(value => (byte)(value ^ 0xA5)), 0x00])];
+		int size = written.Sum(bytes => bytes.Length);
+
+		var expected = new List<byte> { 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, (byte)size, (byte)(size >> 8), 0x00, 0x00, 0x00, 0x00 };
+		int offset = 0;
+
+		foreach (byte[] bytes in written)
+		{
+			expected.Add((byte)offset);
+			expected.Add((byte)(offset >> 8));
+			offset += bytes.Length;
+		}
+
+		expected.AddRange(written.SelectMany(bytes => bytes));
+
+		Assert.AreSequenceEqual(expected.ToArray(), UnitRun.EncodeLanguage(data));
+		Assert.AreEqual(0, data.FindStringIndex("QuestItem1:Amulet Of Horus"));
 	}
 
 	[TestMethod]
