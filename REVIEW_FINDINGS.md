@@ -540,3 +540,75 @@ The reviewer checked the range in five ways:
 
 Verified, with one nit. The rule is correct and minimal, it has one owner, and the tests pin it except for the ASCII limit.
 The branch is ready for the owner to merge into develop; finding 1 can follow or ride along.
+
+## Review: default Objects.h (tombide/objects-header)
+
+The review covered `develop..tombide/objects-header` (`92892e3`, `e226748`, `c00b1d4` on base `1bb6fb5`): the new
+`IrisScriptCompilerOptions.DefaultObjectsHeaderPath`, the `--objects-header` / `-oh` switch, the stamp change and the docs.
+
+How it was checked:
+
+- With `StanzaRepoRoot=none`, `dotnet build IrisScript.slnx` is clean (0 warnings). `dotnet test IrisScript.slnx` passes 2452
+  tests on net8.0 and on net10.0, with 9 skipped.
+- Mutations, each reverted afterwards (the tree is clean):
+  - M1: the default takes precedence over the engine file in `ChooseObjectsH`. Two tests fail:
+    `EngineFolderFile_WinsOverTheDefault` and `EnvironmentRereads_WhenAnEngineFolderFileAppearsAfterTheDefaultWasUsed`.
+  - M2: the engine file's stamp (`files[2]`) and its `ReadsAsMissing` clause are dropped. The "engine file appears" test fails.
+  - M3: the `Same(DefaultObjectsHeaderPath)` clause of `IsCurrent` is dropped. Nothing fails (finding 2).
+  - M4: `ChooseObjectsH` ignores the overlay for the engine path. Nothing fails (finding 1).
+  - M5: the default's stamp (`files[3]`) and its clause are dropped. Nothing fails (finding 3).
+- A throwaway probe test (deleted afterwards) checked these cases:
+  - An unsaved engine-folder `Objects.h` in the overlay wins over a default on disk.
+  - Closing that buffer makes the cache reload and read the default.
+  - A default held only in the overlay is read.
+  - A relative default follows the process working directory (finding 5).
+  - A default that equals the engine path, a blank default and a default that names a folder.
+- `irisc C:/x --dialect tr5 -oh y` prints the NG-layer error, the same as for tr4.
+- The diff and the commit messages were searched for references to game engine or original compiler sources. No added line
+  has one. The context lines next to the CLI change already cite NG Center files (`CommandLineParser.cs:221`, `:248`), as
+  `develop` did before. The range does not touch them.
+
+| Id | Severity | Summary | Status |
+| --- | --- | --- | --- |
+| 1 | low | The overlay rule is not pinned. Mutation M4 makes `ChooseObjectsH` (`EnvironmentPaths.cs:47`) ignore the overlay for the engine path, and every test still passes. Failure scenario: a refactor drops the `overlay` argument there. A TombIDE user then edits a new, unsaved engine-folder `Objects.h`, but the language service keeps reading the shipped default, and no test notices. The behavior is correct today (the probe confirmed it). Fix: add a `DefaultObjectsHeaderTests` case with the engine header only in the overlay and the default on disk. Assert `ENGINE_SLOT`, then call `GetEnvironment` without the overlay and assert a reload to `DEFAULT_SLOT`. | Open |
+| 2 | low | `EnvironmentIsNotCurrent_ForAnotherDefaultPath` (`DefaultObjectsHeaderTests.cs:161-171`) does not pin the clause it targets. It still passes after M3 removes `Same(DefaultObjectsHeaderPath)` from `IsCurrent` (`ProjectEnvironment.cs:104`). The workspace has no engine `Objects.h`, so `ReadsAsMissing` resolves the paths again and the stamp's path changes anyway. Failure scenario: the clause is deleted as "redundant". After that, an environment loaded with default A stays current for options that name default B while an engine file exists, and `_options` keeps the stale path. Fix: give the workspace an engine `Objects.h` (`WithObjectsH(EngineHeader)`) so that only the clause can fail the assertion. | Open |
+| 3 | nit | The default's own stamp is never needed. M5 removes `files[3]` (`EnvironmentStamp.cs:67`) and its clause (`:83`), and nothing fails. When the default is read, `files[1]` already stamps it. When the engine file exists, the default does not matter. When neither exists, `ObjectsH` reads as missing and the paths are resolved again. The extra clause also costs time: when an engine file exists and the configured default does not, every `IsCurrent` resolves every path again for nothing. The comment at `:64-65` ("a default that appears takes over from none") describes what the clause at `:81` already does. Fix: drop `files[3]` and the `:83` clause, or keep the stamp and drop only the clause, and correct the comment. | Open |
+| 4 | low | In the case this feature exists for, the slow path runs on every check. TombIDE projects have no engine `Objects.h` by design, so `_files[2]` is always `Missing`. `ReadsAsMissing` (`EnvironmentStamp.cs:82`) then makes every `IsCurrent` resolve the constants file, both headers and the plugin folder again, segment by segment. This already happened before the range for any project without `Objects.h`, but now it is the normal state of every TombIDE project. The figure in `LANGUAGE-SERVICE.md:182`, about half a millisecond, is for the fast path. This was not measured. Fix: when only the engine header reads as missing, resolve only that one path again; or measure it and document the cost. | Open |
+| 5 | low | The public docs do not say how a relative `DefaultObjectsHeaderPath` resolves (`IrisScriptCompilerOptions.cs:24-35`). `EnvironmentPaths.Resolve` (`EnvironmentPaths.cs:42`, `:61`) resolves it against the process's current directory. The probe confirmed that changing the working directory changes the file that is read. That is expected for `irisc`, but an IDE host's current directory is arbitrary, so a relative path that the host stores in a project setting reads a different file, or none, depending on how the IDE was started. The other path options behave the same way already. Fix: one sentence in the remark ("a relative path resolves against the current directory; pass a full path"). The CLI could also apply `Path.GetFullPath` at parse time, as `EngineDirectoryOf` does. | Open |
+| 6 | nit | The IRIS2006 text can name the same file twice (`ObjectsHCatalog.cs:50`). This happens when the default equals the engine path (the probe printed `... not found: X; the default Objects.h was not found either: X`). It also happens when the chosen default is deleted between `ChooseObjectsH` and `Load`, because `objectsHPath` is then the default itself. Fix: use the short form when `defaultObjectsHPath` equals `objectsHPath`, ignoring case. The frozen table already accepts both forms. | Open |
+| 7 | nit | `README.md:131` says "The compiled bytes do not depend on which of the two files a compile read". A reader can take that to mean that the content does not matter. What is meant, and what the test pins, is that the location does not matter. Fix: "The same header gives the same bytes from either place." | Open |
+| 8 | nit | Two docs edits break the wrap of their paragraphs. `docs/ARCHITECTURE.md:237` and `docs/LANGUAGE-SERVICE.md:182` now run far past the width of the lines around them. No guard test fails, but the prose no longer matches the file's wrap. Fix: re-wrap both paragraphs. | Open |
+| 9 | nit | The defaults `EngineObjectsH = ""` and `DefaultObjectsH = ""` (`EnvironmentInputs.cs:22-23`) have no caller: the only `new EnvironmentInputs(...)` passes all five values. With the defaults, a later construction can leave the engine path out without an error. The stamp would then never notice an engine file that appears. Fix: remove the defaults. | Open |
+
+Checked and sound:
+
+- Resolution order (`ChooseObjectsH`):
+  - The engine file wins when it exists on disk or in the overlay, even when it cannot be read (IRIS2007 names it).
+  - Otherwise the default is read when it exists.
+  - Otherwise the engine path is reported.
+  - A blank engine folder reads nothing, and a blank default is treated like `null`.
+- The language service and the compile take the same `EnvironmentInputs.Resolve` path and the same overlay.
+  - Compile path: `ScriptAnalyzer` calls `ProjectEnvironmentLoader.Load` with the run's resolver.
+  - Language service: the stamp is taken first and its inputs feed the read.
+  - The new analysis test and the byte-equality test agree with this.
+- Staleness:
+  - An engine file that appears or disappears, a default that appears or disappears, and a change to the default's content
+    or its overlay text all change the stamp, because `files[1]` and `files[2]` cover them. The probe also covered the
+    overlay case.
+  - A changed default path also fails `IsCurrent` through `Same`.
+- `ReadsAsMissing` uses indices 0-3, which match `Build`. Plugin stamps follow at index 4 and later, and none of the four
+  slots is skipped.
+- The frozen message table: the longer IRIS2006 text still matches `^Objects\.h\ was\ not\ found:\ (.*?)$`
+  (`FrozenMessageTable.cs:62`). The code is unchanged, and no host or doc parses that message.
+- Every finding about the default (IRIS2007, the item warnings) names the default's path. `DiagnosticsOfTheDefault_NameTheDefaultFile`
+  pins this.
+- TR4/TR5: `UnusedSwitchError` rejects `--objects-header` for every dialect without the NG layer, whatever the switch order.
+  The API ignores the option for those dialects, as documented.
+- Thread safety: the new code is static and pure over immutable options. `IrisScriptEnvironmentCache` still locks around
+  `IsCurrent` and the load, and `ProjectEnvironment` stays immutable.
+- Files: CRLF, ASCII and a trailing newline on every touched file. (The non-ASCII bytes in `CommandLineParserTests.cs` were
+  already on `develop`.) The help-text columns line up with the other options.
+
+Verified, with four low findings and five nits, none blocking. The behavior is correct as specified. The open items are two
+missing or weak tests (1, 2), one redundant stamp slot (3), the cost of the always-missing engine header in TombIDE projects
+(4), and wording.
