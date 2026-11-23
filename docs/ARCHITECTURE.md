@@ -233,8 +233,9 @@ purpose, the service tolerates what the compiler fails on: a header with spaces 
 
 `ProjectEnvironment`, in the `Project` layer, holds what a project gives besides its scripts: the constants file, the NG
 command definitions in it, `Objects.h` and the plugin scripts. `ProjectEnvironmentLoader` reads them once, as the dialect
-profile says. A dialect with the NG commands reads the constants file and `Objects.h`, which is the file of the engine folder or,
-when it has none, the `DefaultObjectsHeaderPath` of the options, and a dialect with plugins reads the plugin folder. A dialect without NG reads the constants file alone, which ships beside the application when the options
+profile says. A dialect with the NG commands reads the constants file and `Objects.h`, which is the file of the engine folder
+or, when it has none, the `DefaultObjectsHeaderPath` of the options. A dialect with plugins reads the plugin folder.
+A dialect without NG reads the constants file alone, which ships beside the application when the options
 name none, so an editor tells the NG commands apart.
 
 Each step writes to a `FindingJournal` of its own, which records the log lines and the diagnostics in the order they came, and a

@@ -178,10 +178,14 @@ generated script of 8,800 lines it took about 42 ms against 36 ms, because the l
 `IrisScriptEnvironmentCache` keeps the environment across requests and reads it again only when `IsCurrent`
 fails. It fails when a path of the options differs, compared without regard to case, or when the constants file,
 `Objects.h` or a plugin script changed its size or last write time on disk or its text in the overlay, or appeared
-or went, or when a plugin folder became unreadable or readable again. The engine folder's `Objects.h` and the default header
-both count, so a file that appears in the engine folder takes over from the default header. A check stats the inputs through the resolved paths of the load, which took about half a
-millisecond on the test machine, and resolves the paths again only when an input reads as missing, where a read parses every input.
+or went, or when a plugin folder became unreadable or readable again. The engine folder's `Objects.h` is stamped even while the
+default header is read, so a file that appears there takes over from the default header.
+A check stats the inputs through the resolved paths of the load, which took about half a millisecond on the test machine.
+It resolves the paths again only when an input reads as missing, where a read parses every input. An engine `Objects.h`
+that is missing while the default header is read does not count, so a project that ships none stays on the fast path.
 
+- While the default header is read, an engine `Objects.h` that appears under another case than `Objects.h`, on a file system that
+  tells the two apart, is seen once another input changes. Touch the file or pass its text through the overlay.
 - A file replaced by one of the same size and last write time, as a copy that keeps the time does, is not seen on
   disk. A host that edits files that way touches the file or passes its text through the overlay.
 - The cache holds one environment, so a host that alternates between two projects keeps one cache for each.
