@@ -45,11 +45,11 @@ internal sealed class EnvironmentStamp : IEquatable<EnvironmentStamp>
 	/// </param>
 	internal static EnvironmentStamp Take(IrisScriptCompilerOptions options, VirtualFileSystem? overlay, EnvironmentInputs? known = null)
 	{
-		EnvironmentInputs inputs = known ?? EnvironmentInputs.Resolve(options);
+		EnvironmentInputs inputs = known ?? EnvironmentInputs.Resolve(options, overlay: overlay);
 		EnvironmentStamp stamp = Build(overlay, inputs);
 
 		if (known is not null && stamp.ReadsAsMissing(overlay))
-			stamp = Build(overlay, EnvironmentInputs.Resolve(options));
+			stamp = Build(overlay, EnvironmentInputs.Resolve(options, overlay: overlay));
 
 		return stamp;
 	}
@@ -61,6 +61,11 @@ internal sealed class EnvironmentStamp : IEquatable<EnvironmentStamp>
 		files.Add(StampOf(inputs.ConstantsFile, overlay));
 		files.Add(StampOf(inputs.ObjectsH, overlay));
 
+		// The file that is read is the engine folder's or the default, so both are stamped: a file of the engine folder that appears
+		// takes over from the default, and a default that appears takes over from none.
+		files.Add(StampOf(inputs.EngineObjectsH, overlay));
+		files.Add(StampOf(inputs.DefaultObjectsH, overlay));
+
 		if (inputs.PluginFolder.Length > 0)
 			files.AddRange(PluginScripts(inputs.PluginFolder, overlay));
 
@@ -68,9 +73,14 @@ internal sealed class EnvironmentStamp : IEquatable<EnvironmentStamp>
 	}
 
 	/// <summary>Tells whether the constants file, <c>Objects.h</c> or the plugin folder that the options name is missing.</summary>
+	/// <remarks>
+	/// A missing engine <c>Objects.h</c> counts although a default header is read, because a file of another case may have appeared.
+	/// </remarks>
 	private bool ReadsAsMissing(VirtualFileSystem? overlay) =>
 		_files[0].Length == Missing
 		|| (Inputs.ObjectsH.Length > 0 && _files[1].Length == Missing)
+		|| (Inputs.EngineObjectsH.Length > 0 && _files[2].Length == Missing)
+		|| (Inputs.DefaultObjectsH.Length > 0 && _files[3].Length == Missing)
 		|| (Inputs.PluginFolder.Length > 0 && !VirtualFileSystem.DirectoryExists(Inputs.PluginFolder, overlay));
 
 	public bool Equals(EnvironmentStamp? other) => other is not null && _files.SequenceEqual(other._files);

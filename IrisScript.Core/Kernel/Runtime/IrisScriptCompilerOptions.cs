@@ -21,6 +21,19 @@ public sealed record IrisScriptCompilerOptions
 	/// </remarks>
 	public required string EngineDirectory { get; init; }
 
+	/// <summary>
+	/// Gets the path of the <c>Objects.h</c> that a TRNG run reads when <see cref="EngineDirectory"/> holds none, or
+	/// <see langword="null"/> for no fallback.
+	/// </summary>
+	/// <remarks>
+	/// An <c>Objects.h</c> in the engine folder always wins, because a project or a plugin may extend the stock header, so this
+	/// file is read only while the engine folder lacks one. A host that ships the stock header, such as an IDE whose projects
+	/// start without it, passes its path here instead of copying the header into the project. The run reports every finding about
+	/// the file it read with that file's path, and reports a missing header only when neither file exists, naming both paths.
+	/// A blank path counts as <see langword="null"/>. A dialect without the NG layer reads no <c>Objects.h</c> and ignores it.
+	/// </remarks>
+	public string? DefaultObjectsHeaderPath { get; init; }
+
 	/// <summary>Gets the path to the <c>scripter_constants.txt</c> file that defines NG command signatures.</summary>
 	/// <remarks>
 	/// A TRNG run needs it and fails with a blank path, so take it from <see cref="CreateDefaults(IrisScriptDialect, string, string?, MainLanguageSelector?)"/>.

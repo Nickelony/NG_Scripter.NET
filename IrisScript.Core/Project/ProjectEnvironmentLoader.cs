@@ -33,7 +33,7 @@ internal static class ProjectEnvironmentLoader
 	{
 		// The stamp comes first, so a file that changes while it is read makes the next request read it again.
 		EnvironmentStamp? stamp = takeStamp ? EnvironmentStamp.Take(options, overlay) : null;
-		EnvironmentInputs inputs = stamp?.Inputs ?? EnvironmentInputs.Resolve(options, paths);
+		EnvironmentInputs inputs = stamp?.Inputs ?? EnvironmentInputs.Resolve(options, paths, overlay);
 		var profile = DialectProfile.For(options.Dialect);
 
 		var journals = new Dictionary<EnvironmentStep, FindingJournal>();
@@ -88,7 +88,7 @@ internal static class ProjectEnvironmentLoader
 		var objectsH = new ObjectsHCatalog(journal.Log, journal.Diagnostics);
 
 		if (profile.Supports(DialectFeature.NgCommands) && CheckFolder(IrisScriptCompilerOptions.CheckEngineFolder(options.EngineDirectory, overlay), journals, EnvironmentStep.EngineCheck))
-			objectsH.Load(inputs.ObjectsH, overlay);
+			objectsH.Load(inputs.ObjectsH, overlay, inputs.DefaultObjectsH);
 
 		return objectsH;
 	}

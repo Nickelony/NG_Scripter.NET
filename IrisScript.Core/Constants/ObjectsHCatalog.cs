@@ -29,17 +29,27 @@ internal sealed partial class ObjectsHCatalog
 	internal int? SlotCount => _slotConstants.TryGetValue("NUMBER_OBJECTS", out int count) ? count : null;
 
 	/// <summary>Loads slot and static constants from <c>Objects.h</c>.</summary>
+	/// <param name="objectsHPath">The file to read, which is the engine folder's path when no file was chosen.</param>
+	/// <param name="overlay">The unsaved files of an editor, or <see langword="null"/> for the disk alone.</param>
+	/// <param name="defaultObjectsHPath">
+	/// The default header that the caller tried after the engine folder's, which the warning for a missing file names too, or
+	/// <see langword="null"/> or empty when there is none.
+	/// </param>
 	/// <remarks>
 	/// A missing or unreadable file, or an enum the file lacks, only warns, and leaves those names unknown.
 	/// </remarks>
-	internal void Load(string objectsHPath, VirtualFileSystem? overlay = null)
+	internal void Load(string objectsHPath, VirtualFileSystem? overlay = null, string? defaultObjectsHPath = null)
 	{
 		try
 		{
 			// The log line of a diagnostic without a line names no file, so the message keeps the path.
 			if (!VirtualFileSystem.FileExists(objectsHPath, overlay))
 			{
-				_diagnostics.Warning(DiagnosticIds.ObjectsHNotFound, $"Objects.h was not found: {objectsHPath}", SourceLocation.InFile(objectsHPath));
+				string message = string.IsNullOrEmpty(defaultObjectsHPath)
+					? $"Objects.h was not found: {objectsHPath}"
+					: $"Objects.h was not found: {objectsHPath}; the default Objects.h was not found either: {defaultObjectsHPath}";
+
+				_diagnostics.Warning(DiagnosticIds.ObjectsHNotFound, message, SourceLocation.InFile(objectsHPath));
 				return;
 			}
 

@@ -83,7 +83,7 @@ public sealed class ProjectEnvironment
 	}
 
 	/// <summary>
-	/// Tells whether the environment still holds what the options and the overlay give: the same dialect and three paths, and
+	/// Tells whether the environment still holds what the options and the overlay give: the same dialect and four paths, and
 	/// each input unchanged on disk or in the overlay.
 	/// </summary>
 	/// <exception cref="ArgumentNullException"><paramref name="options"/> is <see langword="null"/>.</exception>
@@ -101,6 +101,7 @@ public sealed class ProjectEnvironment
 			&& EnvironmentPaths.Same(options.ConstantsFilePath, _options.ConstantsFilePath)
 			&& EnvironmentPaths.Same(options.EngineDirectory, _options.EngineDirectory)
 			&& EnvironmentPaths.Same(options.PluginDirectory, _options.PluginDirectory)
+			&& EnvironmentPaths.Same(options.DefaultObjectsHeaderPath ?? string.Empty, _options.DefaultObjectsHeaderPath ?? string.Empty)
 			&& EnvironmentStamp.Take(options, overlay, Stamp.Inputs).Equals(Stamp);
 	}
 
